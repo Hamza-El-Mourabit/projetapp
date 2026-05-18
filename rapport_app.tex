@@ -1,0 +1,149 @@
+\documentclass[a4paper,12pt]{article}
+
+% -------------------------------------------------------
+% Packages
+% -------------------------------------------------------
+\usepackage[a4paper, top=2cm, bottom=2cm, left=2.5cm, right=2.5cm]{geometry}
+\usepackage{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{setspace}
+\usepackage{tikz}
+
+
+\usepackage{ragged2e}
+
+% -------------------------------------------------------
+% Couleurs (extraites du template)
+% -------------------------------------------------------
+\definecolor{bleuENSA}{HTML}{00B0F0}      % Bleu clair (lettres initiales TDI)
+\definecolor{bleuFonce}{HTML}{005A7A}     % Bleu foncé (reste des mots TDI)
+\definecolor{bleuSep}{HTML}{00B0F0}       % Couleur des filets séparateurs
+\definecolor{rouge}{HTML}{FF0000}         % N° d'ordre X en rouge
+\definecolor{grisTexte}{HTML}{404040}
+
+% -------------------------------------------------------
+% Pas de numérotation de page
+% -------------------------------------------------------
+\pagestyle{empty}
+
+% -------------------------------------------------------
+% Macro : filet bleu horizontal épais
+% -------------------------------------------------------
+\newcommand{\filetbleu}{%
+  \noindent\textcolor{bleuSep}{\rule{\linewidth}{2.5pt}}%
+}
+
+\begin{document}
+
+% ===============================================================
+%  EN-TÊTE : Logo ENSA  |  Texte université
+% ===============================================================
+\begin{minipage}[c]{0.32\linewidth}
+  \includegraphics[width=\linewidth]{logo_ensa.jpeg}
+\end{minipage}%
+\hfill
+\begin{minipage}[c]{0.65\linewidth}
+  \centering
+  {\large Université Sultan Moulay Slimane}\\[4pt]
+  {\large\bfseries Ecole Nationale des Sciences Appliquées}\\[4pt]
+  {\large\bfseries Béni Mellal}
+\end{minipage}
+
+\vspace{4pt}
+\filetbleu
+
+% -------------------------------------------------------
+% N° d'ordre (aligné à droite)
+% -------------------------------------------------------
+\vspace{4pt}
+\begin{flushright}
+  \textbf{N° d'ordre : TDI-{\color{rouge}X}/2026}
+\end{flushright}
+
+\vspace{10pt}
+
+% ===============================================================
+%  CORPS DE LA PAGE DE GARDE
+% ===============================================================
+\begin{center}
+
+% --- Diplôme ---
+{\large Projet de Fin d'Etudes pour l'obtention du diplôme :}\\[8pt]
+{\large Ingénieur d'État en}\\[10pt]
+
+% --- Filière TDI avec couleurs ---
+{\fontfamily{lmss}\selectfont\fontsize{20}{24}\selectfont
+  {\color{bleuENSA}\textbf{T}}{\color{bleuFonce}\textbf{ransformation}}
+  \;
+  {\color{bleuENSA}\textbf{D}}{\color{bleuFonce}\textbf{igitale}}
+  \;
+  {\color{bleuENSA}\textbf{I}}{\color{bleuFonce}\textbf{ndustrielle}}
+}
+
+\vspace{12pt}
+
+% --- Thème ---
+{\large Sous le thème :}
+
+\end{center}
+
+\vspace{6pt}
+\filetbleu
+\vspace{12pt}
+
+% --- Titre du projet ---
+\begin{center}
+  {\fontfamily{lmss}\selectfont\fontsize{22}{28}\selectfont\bfseries
+    TITRE DU PROJET ICI !!
+  }
+\end{center}
+
+\vspace{12pt}
+\filetbleu
+\vspace{14pt}
+
+% --- Réalisé par ---
+\begin{center}
+  {\large Réalisé par :}\\[10pt]
+  {\large\bfseries S … …}\\[16pt]
+
+  {\large Encadré par :}\\[12pt]
+
+  {\large\bfseries
+    Mme/M. … \textit{(Nom de l'organisme d'accueil (lieu de stage))}\\[6pt]
+    Pr. … … \textit{(ENSA Beni Mellal)}
+  }
+\end{center}
+
+\vspace{16pt}
+
+% --- Jury ---
+\noindent{\large\bfseries Soutenue le {\color{rouge}xx} juin 2026 devant le jury composé de :}
+
+\vspace{10pt}
+
+\noindent
+\begin{tabular}{@{} l @{\hspace{1.5cm}} l @{\hspace{1.5cm}} l @{}}
+  Pr.     & ENSA Beni Mellal                              & Rapporteur (Président) \\[4pt]
+  Mme/M.  & Nom de l'organisme d'accueil (lieu de stage) & Encadrant              \\[4pt]
+  Pr.     & ENSA Beni Mellal                              & Rapporteur             \\[4pt]
+  Pr. …   & ENSA Beni Mellal                              & Encadrant              \\
+\end{tabular}
+
+\vspace{16pt}
+
+% --- Année universitaire ---
+\begin{center}
+  Année universitaire : \textbf{2025-2026}
+\end{center}
+
+\vspace{6pt}
+\filetbleu
+
+\end{document}

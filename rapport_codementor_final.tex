@@ -1,0 +1,1447 @@
+% !TEX program = xelatex
+% ================================================================
+%  CodeMentor – Rapport APP · ENSA Béni Mellal · IACS 2025
+%  Compilation : XeLaTeX sur Overleaf (2 passes)
+%  Auteurs : Hamza EL MOURABIT & Zine-elabidine CHOUALI
+%  Encadrant : Pr. ERRITALI Mohammed
+% ================================================================
+\documentclass[a4paper,12pt,oneside]{report}
+
+% ── Encodage / Polices (XeLaTeX) ──────────────────────────────
+\usepackage{fontspec}
+\usepackage[protrusion=false,expansion=false]{microtype}
+
+% ── Polices principales (disponibles sur Overleaf/TeX Live) ───
+\setmainfont{TeX Gyre Termes}        % équivalent Times New Roman
+\setsansfont{TeX Gyre Heros}         % équivalent Arial/Helvetica
+\setmonofont[Scale=0.88]{TeX Gyre Cursor} % équivalent Courier New
+
+% ── Langues : français (principal) + arabe ────────────────────
+\usepackage{polyglossia}
+\setmainlanguage{french}
+\setotherlanguage{arabic}
+\newfontfamily\arabicfont[
+  Script=Arabic, Scale=1.15
+]{Amiri}
+
+% ── Mise en page ──────────────────────────────────────────────
+\usepackage[a4paper, top=2cm, bottom=2cm, left=2.5cm, right=2.5cm]{geometry}
+
+% ── Interligne 1,5 ────────────────────────────────────────────
+\usepackage{setspace}
+\onehalfspacing
+
+% ── Couleurs (fidèles au template) ────────────────────────────
+\usepackage[table]{xcolor}
+\definecolor{bleuENSA}{HTML}{00B0F0}
+\definecolor{bleuFonce}{HTML}{005A7A}
+\definecolor{bleuSep}{HTML}{00B0F0}
+\definecolor{rouge}{HTML}{FF0000}
+\definecolor{codebg}{HTML}{F4F4F4}
+\definecolor{vert}{HTML}{1A6B00}
+\definecolor{bleuSepLight}{HTML}{80D7F8}
+\definecolor{rougeDark}{HTML}{CC0000}
+
+% ── En-têtes / pieds de page ──────────────────────────────────
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{bleuFonce}{\textit{CodeMentor}}}
+\fancyhead[R]{\small\textcolor{bleuFonce}{\textit{\leftmark}}}
+\fancyfoot[C]{\textcolor{bleuFonce}{\small\thepage}}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\headrule}{{\color{bleuSep}\hrule width\headwidth height\headrulewidth}}
+
+% ── Style des chapitres ───────────────────────────────────────
+\usepackage{titlesec}
+\titleformat{\chapter}[display]
+  {\normalfont\huge\bfseries\color{bleuFonce}}
+  {\textcolor{bleuENSA}{\chaptertitlename~\thechapter}}
+  {8pt}{\Huge\color{bleuFonce}}
+\titlespacing*{\chapter}{0pt}{10pt}{14pt}
+\titleformat{\section}{\large\bfseries\color{bleuFonce}}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{bleuFonce}}{\thesubsection}{1em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries}{\thesubsubsection}{1em}{}
+
+% ── Graphiques ────────────────────────────────────────────────
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\captionsetup{font=small, labelfont={bf,color=bleuFonce}, labelsep=period}
+
+% ── Tableaux ──────────────────────────────────────────────────
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{longtable}
+\usepackage{array}
+\renewcommand{\arraystretch}{1.4}
+
+% ── Code ──────────────────────────────────────────────────────
+\usepackage{listings}
+\lstset{
+  basicstyle=\ttfamily\small,
+  backgroundcolor=\color{codebg},
+  frame=single, framerule=0.4pt,
+  rulecolor=\color{bleuSepLight},
+  breaklines=true,
+  numbers=left, numberstyle=\tiny\color{gray},
+  numbersep=8pt, xleftmargin=14pt,
+  keywordstyle=\bfseries\color{bleuFonce},
+  commentstyle=\itshape\color{vert},
+  stringstyle=\color{rougeDark},
+  showstringspaces=false, tabsize=4,
+  captionpos=b,
+}
+\lstdefinelanguage{JavaScript}{
+  keywords={const,let,var,function,return,if,else,for,while,
+            class,import,export,from,async,await,true,false,null},
+  morecomment=[l]{//},morecomment=[s]{/*}{*/},
+  morestring=[b]",morestring=[b]',sensitive=true,
+}
+\lstdefinelanguage{bash}{
+  keywords={cd,python,pip,npm,run,install,activate,venv},
+  morecomment=[l]{\#},
+  sensitive=false,
+}
+
+% ── TikZ ──────────────────────────────────────────────────────
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,arrows.meta,positioning,fit,calc}
+
+% ── Boîtes ────────────────────────────────────────────────────
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\tcbset{
+  ensa/.style={colback=bleuENSA!8,colframe=bleuFonce,
+               arc=3pt,boxrule=0.7pt,fonttitle=\bfseries\color{white},
+               colbacktitle=bleuFonce},
+}
+
+% ── Liens ─────────────────────────────────────────────────────
+\usepackage[colorlinks=true,linkcolor=bleuFonce,
+            citecolor=bleuFonce,urlcolor=bleuFonce]{hyperref}
+
+% ── Numérotation ──────────────────────────────────────────────
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
+
+% ── Macro filet bleu (identique au template) ──────────────────
+\newcommand{\filetbleu}{%
+  \noindent\textcolor{bleuSep}{\rule{\linewidth}{2.5pt}}}
+
+% ── Commandes utilitaires ─────────────────────────────────────
+\newcommand{\kw}[1]{\textbf{\textcolor{bleuFonce}{#1}}}
+\newcommand{\code}[1]{\texttt{#1}}
+
+% =============================================================
+\begin{document}
+
+% ─────────────────────────────────────────────────────────────
+%  PAGE 1 — PAGE DE GARDE (template exact)
+% ─────────────────────────────────────────────────────────────
+\begin{titlepage}
+\thispagestyle{empty}
+\setstretch{1.0}
+
+\begin{minipage}[c]{0.32\linewidth}
+  \includegraphics[width=\linewidth]{logo_ensa.jpeg}
+\end{minipage}%
+\hfill
+\begin{minipage}[c]{0.65\linewidth}
+  \centering
+  {\large Université Sultan Moulay Slimane}\\[4pt]
+  {\large\bfseries École Nationale des Sciences Appliquées}\\[4pt]
+  {\large\bfseries Béni Mellal}
+\end{minipage}
+
+\vspace{4pt}\filetbleu\vspace{4pt}
+
+\begin{flushright}
+  \textbf{N$^{\circ}$ d'ordre : IACS-{\color{rouge}01}/2025}
+\end{flushright}
+
+\vspace{8pt}
+\begin{center}
+
+{\large Projet de Fin d'Études pour l'obtention du diplôme :}\\[6pt]
+{\large Ingénieur d'État en}\\[8pt]
+
+{\fontsize{20}{24}\selectfont\sffamily
+  {\color{bleuENSA}\textbf{I}}{\color{bleuFonce}\textbf{ntelligence}}
+  \;
+  {\color{bleuENSA}\textbf{A}}{\color{bleuFonce}\textbf{rtificielle}}
+  \;
+  {\color{bleuFonce}\textbf{et}}
+  \;
+  {\color{bleuENSA}\textbf{C}}{\color{bleuFonce}\textbf{ybersécurité}}
+}
+
+\vspace{10pt}
+{\large\itshape Sous le thème :}
+\end{center}
+
+\vspace{4pt}\filetbleu\vspace{8pt}
+
+\begin{center}
+  {\sffamily\fontsize{24}{30}\selectfont\bfseries\color{bleuFonce}
+    CodeMentor}\\[6pt]
+  {\sffamily\fontsize{14}{18}\selectfont\color{bleuFonce}
+    Plateforme Pédagogique Intelligente\\
+    pour l'Apprentissage de la Programmation}
+\end{center}
+
+\vspace{8pt}\filetbleu\vspace{12pt}
+
+\begin{center}
+  {\large Réalisé par :}\\[8pt]
+  {\large\bfseries Hamza EL MOURABIT
+    \quad\&\quad Zine-elabidine CHOUALI}\\[14pt]
+  {\large Encadré par :}\\[8pt]
+  {\large\bfseries Pr. ERRITALI Mohammed
+    \quad\textit{(ENSA Béni Mellal)}}
+\end{center}
+
+\vspace{12pt}
+\noindent{\large\bfseries\color{rouge}
+  Soutenu le \textcolor{rouge}{xx} juin 2025 devant le jury composé de :}
+
+\vspace{8pt}
+\noindent
+\begin{tabular}{@{}p{5cm}p{5.5cm}p{3.5cm}@{}}
+  \toprule
+  \textbf{Nom \& Prénom} & \textbf{Établissement} & \textbf{Qualité} \\
+  \midrule
+  Pr. Belaid BOUIKHALENE  & ENSA Béni Mellal & Président \\[3pt]
+  Pr. ERRITALI Mohammed   & ENSA Béni Mellal & Encadrant \\[3pt]
+  Pr. Mohamed GOUSKIR     & ENSA Béni Mellal & Examinateur \\
+  \bottomrule
+\end{tabular}
+
+\vspace{12pt}
+\begin{center}
+  Année universitaire : \textbf{2024--2025}
+\end{center}
+\vspace{4pt}\filetbleu
+\end{titlepage}
+
+% ─────────────────────────────────────────────────────────────
+%  PAGE 2 — PAGE CRÉATIVE (sobre et architecturée)
+% ─────────────────────────────────────────────────────────────
+\newpage
+\thispagestyle{empty}
+\setstretch{1.0}
+\vspace*{1.2cm}
+
+% Trait supérieur
+\noindent\textcolor{bleuFonce}{\rule{\linewidth}{1.2pt}}
+
+\vspace{0.6cm}
+\begin{center}
+
+% Logo texte
+{\sffamily\fontsize{42}{50}\selectfont\bfseries\color{bleuFonce} CodeMentor}
+
+\vspace{0.3cm}
+{\fontsize{13}{18}\selectfont\itshape\color{bleuFonce}
+  Plateforme pédagogique intelligente pour l'apprentissage de la programmation}
+
+\vspace{0.5cm}
+\noindent\textcolor{bleuENSA}{\rule{0.5\linewidth}{0.6pt}}
+\vspace{0.6cm}
+
+% 6 modules en 2 colonnes — simple et lisible
+\begin{minipage}{0.44\linewidth}
+\begin{flushleft}
+\setstretch{1.8}
+\small
+\textcolor{bleuFonce}{$\triangleright$}\;\textbf{Tuteur IA conversationnel} (Lia)\\
+\textcolor{bleuFonce}{$\triangleright$}\;\textbf{Exercices adaptatifs} GPT-4o\\
+\textcolor{bleuFonce}{$\triangleright$}\;\textbf{Sandbox de code} Docker isolé\\
+\end{flushleft}
+\end{minipage}
+\hfill{\color{bleuSepLight}\rule{0.5pt}{3.5cm}}\hfill
+\begin{minipage}{0.44\linewidth}
+\begin{flushleft}
+\setstretch{1.8}
+\small
+\textcolor{bleuFonce}{$\triangleright$}\;\textbf{Guide TP} socratique pas-à-pas\\
+\textcolor{bleuFonce}{$\triangleright$}\;\textbf{Prompt Lab} — analyse passives\\
+\textcolor{bleuFonce}{$\triangleright$}\;\textbf{Analytics} \& détection plagiat\\
+\end{flushleft}
+\end{minipage}
+
+\vspace{0.6cm}
+\noindent\textcolor{bleuENSA}{\rule{0.5\linewidth}{0.6pt}}
+\vspace{0.5cm}
+
+% Stack technique — sobre
+{\small
+\textcolor{bleuFonce}{Backend :} Flask 3 · Python 3.12 · SQLAlchemy · Docker
+\quad|\quad
+\textcolor{bleuFonce}{IA :} GPT-4o\\[6pt]
+\textcolor{bleuFonce}{Frontend :} React 18 · Vite 5 · Recharts · Pyodide
+\quad|\quad
+\textcolor{bleuFonce}{Sécurité :} JWT · CSRF · MFA
+}
+
+\vspace{0.8cm}
+\noindent\textcolor{bleuFonce}{\rule{\linewidth}{1.2pt}}
+\vspace{0.6cm}
+
+% Bloc institution
+\begin{tabular}{c}
+  {\small\bfseries\color{bleuFonce}
+    ENSA Béni Mellal · Université Sultan Moulay Slimane}\\[4pt]
+  {\small Filière Intelligence Artificielle et Cybersécurité (IACS)}\\[4pt]
+  {\small Année universitaire 2024--2025}
+\end{tabular}
+
+\end{center}
+
+\vfill
+\noindent\textcolor{bleuFonce}{\rule{\linewidth}{0.5pt}}
+
+% ─────────────────────────────────────────────────────────────
+%  DÉBUT DU CORPS — numérotation romaine
+% ─────────────────────────────────────────────────────────────
+\clearpage
+\setstretch{1.5}
+\pagenumbering{roman}
+\setcounter{page}{1}
+
+% ─────────────────────────────────────────────────────────────
+%  AVANT-PROPOS (après la page de garde, comme demandé)
+% ─────────────────────────────────────────────────────────────
+\chapter*{Avant-propos}
+\addcontentsline{toc}{chapter}{Avant-propos}
+
+Le présent rapport a été rédigé dans le cadre du module
+\kw{Apprentissage par Projet (APP)}, dispensé en troisième année de la
+filière \kw{Intelligence Artificielle et Cybersécurité (IACS)} à
+l'\kw{École Nationale des Sciences Appliquées (ENSA) de Béni Mellal},
+établissement relevant de l'Université Sultan Moulay Slimane (USMS).
+
+\medskip
+
+L'ENSA Béni Mellal forme des ingénieurs d'état dans des domaines
+technologiques de pointe~: intelligence artificielle, cybersécurité,
+génie informatique et transformation digitale. La filière IACS prépare
+spécifiquement des ingénieurs capables de concevoir, déployer et
+sécuriser des systèmes intelligents. Son programme allie apprentissage
+automatique, traitement du langage naturel, cryptographie, sécurité des
+systèmes et développement logiciel, avec des projets pratiques à fort
+impact.
+
+\medskip
+
+Le module APP constitue une opportunité unique pour les étudiants de
+mobiliser l'ensemble des compétences acquises au service d'un projet
+concret. C'est dans ce cadre que nous avons conçu et développé
+\kw{CodeMentor}, une plateforme pédagogique intelligente exploitant les
+grands modèles de langage pour accompagner les étudiants ingénieurs dans
+leur apprentissage de la programmation.
+
+\medskip
+
+Ce projet s'inscrit directement dans les axes stratégiques de la filière
+IACS~: exploitation des LLM (GPT-4o), sécurisation multicouche des
+applications web et conception de systèmes intelligents capables
+d'interagir naturellement avec l'utilisateur en français. Il constitue
+une réponse concrète aux défis pédagogiques identifiés au sein de l'ENSA
+Béni Mellal.
+
+% ─────────────────────────────────────────────────────────────
+%  DÉDICACE
+% ─────────────────────────────────────────────────────────────
+\clearpage
+\chapter*{Dédicace}
+\addcontentsline{toc}{chapter}{Dédicace}
+
+\vspace*{2cm}
+\begin{center}
+\begin{tcolorbox}[ensa,width=0.82\linewidth,halign=center,
+  title=\vphantom{X},notitle]
+\itshape\large\setstretch{2.0}
+À nos très chers parents,\\
+pour leurs sacrifices et leur amour inconditionnel\\
+tout au long de notre parcours.\\[10pt]
+À nos familles et proches,\\
+qui ont toujours cru en nous.\\[10pt]
+À nos camarades de la promotion \textbf{IACS 2025},\\
+pour les moments partagés, l'entraide et la solidarité.\\[10pt]
+À tous ceux qui croient que l'intelligence artificielle\\
+peut transformer l'éducation de demain.
+\end{tcolorbox}
+\end{center}
+
+% ─────────────────────────────────────────────────────────────
+%  REMERCIEMENTS
+% ─────────────────────────────────────────────────────────────
+\clearpage
+\chapter*{Remerciements}
+\addcontentsline{toc}{chapter}{Remerciements}
+
+Nous tenons à exprimer notre profonde gratitude à toutes les personnes
+qui ont contribué, de près ou de loin, à la réalisation de ce projet.
+
+\medskip
+
+Nos premiers remerciements vont au \textbf{Professeur Belaid
+BOUIKHALENE}, Directeur de l'ENSA Béni Mellal, pour l'excellence du
+cadre académique qu'il dirige avec vision et engagement. La qualité des
+infrastructures, les ressources mises à notre disposition et
+l'environnement de travail stimulant qu'il a su créer au sein de
+l'établissement ont été des atouts précieux tout au long de notre
+formation.
+
+\medskip
+
+Nous exprimons notre sincère reconnaissance à \textbf{Monsieur Soufiane
+BENLEHOUIDEG}, Directeur Adjoint de l'ENSA Béni Mellal, pour son
+soutien institutionnel, sa disponibilité et son implication constante
+dans la vie académique de l'école. Son dynamisme et son sens de l'écoute
+contribuent chaque jour à l'amélioration de notre cadre d'études.
+
+\medskip
+
+Nous adressons nos remerciements particuliers à \textbf{Monsieur Mohamed
+GOUSKIR}, Coordinateur de la filière IACS, pour son accompagnement
+pédagogique tout au long de notre cursus, ses conseils éclairés et
+l'attention qu'il porte au bon déroulement de notre formation. Son
+investissement pour la réussite de chaque étudiant IACS est une source
+de motivation constante.
+
+\medskip
+
+Nos plus vifs remerciements vont à notre encadrant, le \textbf{Professeur
+ERRITALI Mohammed}, pour la confiance qu'il nous a accordée en nous
+proposant ce sujet ambitieux, pour sa disponibilité permanente, ses
+orientations scientifiques et son encadrement rigoureux. Son expertise
+en intelligence artificielle et ses conseils ont été déterminants dans
+la réussite de ce travail.
+
+\medskip
+
+Nous remercions l'ensemble du \textbf{corps enseignant} de la filière
+IACS pour la qualité de la formation dispensée et les compétences
+transmises qui ont rendu la réalisation de ce projet possible.
+
+\medskip
+
+Nos remerciements vont aussi à nos \textbf{camarades de promotion IACS
+2025} pour l'entraide, les échanges techniques enrichissants et l'esprit
+de solidarité. Enfin, nous remercions les membres du \textbf{jury} pour
+l'honneur qu'ils nous font en acceptant d'évaluer ce travail.
+
+% ─────────────────────────────────────────────────────────────
+%  RÉSUMÉ — FRANÇAIS puis ARABE
+% ─────────────────────────────────────────────────────────────
+\clearpage
+\chapter*{Résumé}
+\addcontentsline{toc}{chapter}{Résumé}
+
+\noindent\textbf{Mots-clés~:} Intelligence artificielle, LLM, GPT-4o,
+e-learning, Flask, React, Docker, cybersécurité, sandbox, détection de
+plagiat, TOTP, analyse de prompts, ENSA Béni Mellal.
+
+\bigskip
+
+Ce rapport présente \kw{CodeMentor}, une plateforme pédagogique
+intelligente développée dans le cadre du module Apprentissage par Projet
+(APP) à l'ENSA Béni Mellal (Filière IACS). Face aux défis de
+l'enseignement de la programmation — hétérogénéité des niveaux,
+absence de feedback personnalisé et insuffisance des outils d'intégrité
+académique —, CodeMentor propose une solution web intégrée articulée
+autour de six modules~: un générateur d'exercices adaptatifs, une
+assistante conversationnelle IA (Lia), un environnement d'exécution
+sécurisé par Docker, un guide intelligent de travaux pratiques socratique,
+un Prompt Lab analytique et un tableau de bord de progression.
+
+\medskip
+
+La plateforme exploite le modèle \kw{GPT-4o} d'OpenAI en mode streaming
+SSE pour fournir des retours pédagogiques en temps réel. L'architecture
+repose sur un backend \kw{Flask~3} (Python~3.12) avec API REST sécurisée,
+un frontend \kw{React~18} (Vite~5), une base \kw{SQLite} (13~tables
+SQLAlchemy), et des conteneurs \kw{Docker} pour l'exécution isolée du
+code. La sécurité est assurée par JWT (HttpOnly cookies), double-submit
+CSRF, bcrypt, MFA TOTP, RBAC et audit logs.
+
+\bigskip
+\noindent\textbf{Abstract~:}
+\textit{This report presents CodeMentor, an intelligent educational
+platform built as part of the APP module at ENSA Béni Mellal (IACS
+programme). It combines GPT-4o–powered adaptive exercises, a Socratic
+TP guide, a Docker sandbox, a prompt quality analytics lab and student
+progress dashboards, all secured with JWT, CSRF, bcrypt and MFA TOTP.}
+
+% ── Résumé en Arabe ──────────────────────────────────────────
+\vspace{1cm}
+\begin{flushright}
+\noindent\textcolor{bleuFonce}{\rule{\linewidth}{0.5pt}}
+\end{flushright}
+
+\begin{Arabic}
+\begin{flushright}
+\setstretch{2.0}
+{\large\bfseries ملخص}
+
+\medskip
+
+{\normalsize
+\textbf{الكلمات المفتاحية:}
+الذكاء الاصطناعي، نماذج اللغة الكبيرة، GPT-4o، التعلم الإلكتروني،
+Flask، React، Docker، الأمن السيبراني، كشف الانتحال، مدرسة المهندسين ببني ملال.
+}
+
+\medskip
+
+{\normalsize
+يُقدِّم هذا التقرير منصة \textbf{كودمينتور} (CodeMentor)، وهي منصة تعليمية ذكية
+طُوِّرت في إطار وحدة التعلم بالمشروع (APP) بمدرسة المهندسين التطبيقية
+ببني ملال، ضمن تخصص \textbf{الذكاء الاصطناعي والأمن السيبراني (IACS)}،
+التابعة لجامعة السلطان مولاي سليمان.
+
+\medskip
+
+تهدف المنصة إلى معالجة الإشكاليات الرئيسية في تدريس البرمجة لطلاب الهندسة:
+تباين المستويات، وغياب التغذية الراجعة الفورية، وضعف أدوات النزاهة الأكاديمية.
+وتتضمن ستة وحدات وظيفية رئيسية:
+مولِّد تمارين تكيفية،
+ومساعِدة ذكية للمحادثة تُدعى ``ليا''،
+وبيئة تنفيذ كود آمنة ومعزولة عبر Docker،
+ودليلاً ذكياً للعمل التطبيقي بالطريقة السقراطية،
+ونظاماً لتحليل جودة طلبات الذكاء الاصطناعي (Prompt Lab)،
+ولوحة تحليلية لمتابعة تقدم الطالب.
+
+\medskip
+
+تستند المنصة تقنياً إلى نموذج اللغة \textbf{GPT-4o} من شركة OpenAI،
+وتُبنى على إطار عمل \textbf{Flask 3} (Python 3.12) في الواجهة الخلفية،
+وإطار \textbf{React 18} في الواجهة الأمامية، وقاعدة بيانات \textbf{SQLite}
+(13 جدولاً). وتعتمد على آليات أمنية متعددة الطبقات:
+رموز JWT في ملفات تعريف الارتباط المحمية، وحماية CSRF، وتشفير bcrypt،
+والمصادقة الثنائية TOTP، والتحكم في الوصول القائم على الأدوار (RBAC).
+}
+\end{flushright}
+\end{Arabic}
+
+% ─────────────────────────────────────────────────────────────
+\clearpage
+\tableofcontents
+\clearpage
+\listoffigures
+\clearpage
+\listoftables
+
+% ─────────────────────────────────────────────────────────────
+%  LISTE DES ABRÉVIATIONS
+% ─────────────────────────────────────────────────────────────
+\clearpage
+\chapter*{Liste des abréviations}
+\addcontentsline{toc}{chapter}{Liste des abréviations}
+
+\begin{center}
+\begin{tabular}{@{}p{2.2cm}p{12cm}@{}}
+\toprule
+\textbf{Sigle} & \textbf{Signification} \\
+\midrule
+API    & Application Programming Interface \\
+APP    & Apprentissage par Projet \\
+AST    & Abstract Syntax Tree \\
+CORS   & Cross-Origin Resource Sharing \\
+CSRF   & Cross-Site Request Forgery \\
+CSP    & Content Security Policy \\
+ENSA   & École Nationale des Sciences Appliquées \\
+GPT    & Generative Pre-trained Transformer \\
+IACS   & Intelligence Artificielle et Cybersécurité \\
+IDE    & Integrated Development Environment \\
+ITS    & Intelligent Tutoring System \\
+JWT    & JSON Web Token \\
+LLM    & Large Language Model \\
+MFA    & Multi-Factor Authentication \\
+NLP    & Natural Language Processing \\
+ORM    & Object-Relational Mapping \\
+QCM    & Questionnaire à Choix Multiples \\
+RBAC   & Role-Based Access Control \\
+REST   & Representational State Transfer \\
+RLHF   & Reinforcement Learning from Human Feedback \\
+SPA    & Single Page Application \\
+SSE    & Server-Sent Events \\
+TOTP   & Time-based One-Time Password \\
+TP     & Travaux Pratiques \\
+USMS   & Université Sultan Moulay Slimane \\
+WASM   & WebAssembly \\
+XSS    & Cross-Site Scripting \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% ─────────────────────────────────────────────────────────────
+%  INTRODUCTION GÉNÉRALE  — numérotation arabe dès ici
+% ─────────────────────────────────────────────────────────────
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+\chapter*{Introduction générale}
+\addcontentsline{toc}{chapter}{Introduction générale}
+\markboth{Introduction générale}{Introduction générale}
+
+L'enseignement de la programmation est l'un des défis les plus complexes
+des filières d'ingénierie. Les étudiants y arrivent avec des niveaux
+initials très hétérogènes, passent des heures à déboguer sans aide
+immédiate et n'obtiennent souvent un retour pédagogique qu'après plusieurs
+jours. Parallèlement, la prolifération des outils IA rend le contrôle de
+l'intégrité académique de plus en plus difficile.
+
+\medskip
+
+L'émergence des \kw{grands modèles de langage (LLM)}, et en particulier
+GPT-4o d'OpenAI, ouvre des perspectives inédites~: générer des exercices
+personnalisés à la volée, analyser du code et fournir un feedback
+pédagogique en secondes, ou guider un étudiant par la méthode socratique
+sans lui donner la réponse directe.
+
+\medskip
+
+\begin{tcolorbox}[ensa, title=Problématique]
+\itshape Comment concevoir et développer une plateforme web complète,
+sécurisée et intelligente, capable d'accompagner individuellement chaque
+étudiant dans son apprentissage de la programmation, en exploitant les
+LLM pour générer du contenu adaptatif, analyser le code en temps réel
+et surveiller l'intégrité académique~?
+\end{tcolorbox}
+
+\medskip
+
+\noindent\textbf{Organisation du rapport~:}
+\begin{description}
+  \item[Chapitre~1 — État de l'art~:]
+  Plateformes e-learning, systèmes tutoriels intelligents, LLM et
+  sécurité de l'exécution de code.
+  \item[Chapitre~2 — Modélisation~:]
+  Acteurs, cas d'utilisation UML, exigences fonctionnelles et
+  non-fonctionnelles.
+  \item[Chapitre~3 — GPT-4o et l'API~:]
+  Architecture Transformer, RLHF, paramètres API, streaming,
+  ingénierie des prompts.
+  \item[Chapitre~4 — Conception~:]
+  Architecture trois-tiers, 13~tables BDD, sécurité multicouche,
+  design system.
+  \item[Chapitre~5 — Réalisation~:]
+  Implémentation, tests fonctionnels et de sécurité, performances,
+  bilan des 14 fonctionnalités.
+\end{description}
+
+% =============================================================
+%  CHAPITRE 1 — ÉTAT DE L'ART
+% =============================================================
+\chapter{État de l'art}
+
+\section{Introduction}
+
+Ce chapitre dresse un panorama des technologies et travaux existants
+dans les trois domaines fondant CodeMentor~: les plateformes
+d'apprentissage en ligne, les systèmes tutoriels intelligents et les
+grands modèles de langage. L'objectif est d'identifier les lacunes que
+notre solution comble.
+
+\section{Plateformes d'apprentissage en ligne}
+
+\subsection{Évolution historique}
+
+L'apprentissage en ligne a connu trois générations majeures~:
+
+\begin{description}
+  \item[\textbf{1\textsuperscript{re} génération (1990--2005)~:}]
+  LMS statiques (Moodle, Blackboard). Contenu PDF/vidéo sans
+  personnalisation.
+
+  \item[\textbf{2\textsuperscript{e} génération (2005--2015)~:}]
+  MOOC (Coursera, edX, Khan Academy). Quiz automatiques, forums,
+  badges.
+
+  \item[\textbf{3\textsuperscript{e} génération (2015--présent)~:}]
+  Apprentissage adaptatif IA (Codecademy, Khanmigo, GitHub Copilot).
+  Retours personnalisés en temps réel.
+\end{description}
+
+\subsection{Comparaison des plateformes spécialisées}
+
+\begin{table}[H]
+\centering
+\caption{Comparaison des plateformes d'apprentissage de la programmation}
+\label{tab:plateformes}
+\begin{tabularx}{\linewidth}{@{}lXXc@{}}
+\toprule
+\textbf{Plateforme} & \textbf{Points forts} & \textbf{Limites} &
+\textbf{IA} \\
+\midrule
+Codecademy    & Interactive, gamifiée & Pas de code libre, payant & Limitée \\
+HackerRank    & Large banque d'exercices & Aucun guidage & Aucune \\
+LeetCode      & Algorithmique avancé & Pas de tutorat & Basique \\
+GitHub Copilot & Complétion puissante & Non pédagogique & GPT-4 \\
+Replit AI     & IDE cloud intégré & Générique, coût & Partielle \\
+\rowcolor{bleuENSA!12}
+\textbf{CodeMentor} & Tutorat IA, sandbox, Guide TP, analytics, anti-plagiat
+  & Ciblé ENSA & \textbf{GPT-4o} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Lacunes identifiées}
+
+Quatre lacunes majeures justifient CodeMentor~:
+\begin{enumerate}
+  \item Absence d'un tuteur IA dialoguant naturellement \textbf{en français}
+  adapté au contexte ENSA~;
+  \item Manque d'outils d'\textbf{intégrité académique intégrés}
+  (copier-coller temps réel, snapshots, AST)~;
+  \item Inexistence d'un \textbf{guide TP socratique} analysant automatiquement
+  un sujet de TP déposé~;
+  \item Absence d'un \textbf{Prompt Lab} aidant les étudiants à améliorer
+  leurs interactions avec l'IA.
+\end{enumerate}
+
+\section{Systèmes tutoriels intelligents (ITS)}
+
+\subsection{Architecture classique}
+
+Un ITS (Woolf, 2009) articule quatre composants~: modèle domaine,
+modèle étudiant, modèle pédagogique et interface utilisateur. Ces quatre
+modules échangent en permanence pour adapter le contenu au profil de
+l'apprenant.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  node distance=2.2cm,
+  box/.style={draw,rounded corners=3pt,fill=bleuENSA!15,
+              minimum width=2.8cm,minimum height=0.9cm,
+              font=\small\bfseries,align=center},
+  arr/.style={-{Stealth},thick,color=bleuFonce},
+]
+\node[box] (D) {Modèle\\domaine};
+\node[box] (E) [right=of D] {Modèle\\étudiant};
+\node[box] (P) [below=of D] {Modèle\\pédagogique};
+\node[box] (I) [below=of E] {Interface\\utilisateur};
+\draw[arr] (D)--(E); \draw[arr] (D)--(P);
+\draw[arr] (E)--(I); \draw[arr] (P)--(I);
+\draw[arr,dashed] (I.west)to[bend right=20](P.east);
+\draw[arr,dashed] (I.north)to[bend left=20](E.south);
+\end{tikzpicture}
+\caption{Architecture classique d'un ITS (Woolf, 2009)}
+\label{fig:its}
+\end{figure}
+
+\subsection{Apport des LLM aux ITS}
+
+Les LLM transforment les ITS en permettant~: dialogue naturel en langage
+libre, adaptation dynamique, génération à la demande, et application
+native de la méthode socratique avec un simple system prompt contraint.
+
+\section{Grands modèles de langage}
+
+\subsection{Architecture Transformer}
+
+GPT-4o repose sur le Transformer décodeur (Vaswani et al., 2017). Le
+mécanisme d'attention multi-têtes calcule~:
+\[
+  \text{Attention}(Q,K,V)
+  = \text{softmax}\!\Bigl(\tfrac{QK^\top}{\sqrt{d_k}}\Bigr)V
+\]
+La fenêtre de contexte de GPT-4o est de 128\,000 tokens. Son score
+HumanEval (code) est de 90,2\,\%, contre 67\,\% pour GPT-4 Turbo.
+
+\subsection{Applications éducatives}
+
+Sarsa et al. (2022) montrent que GPT-3 génère des exercices jugés
+pertinents par 78\,\% des enseignants. Phung et al. (2023) établissent
+que GPT-4 produit des retours corrects dans 87\,\% des cas.
+
+\section{Sécurité de l'exécution de code}
+
+\begin{table}[H]
+\centering
+\caption{Mécanismes d'exécution sécurisée dans CodeMentor}
+\label{tab:sandbox}
+\begin{tabularx}{\linewidth}{@{}lXl@{}}
+\toprule
+\textbf{Mécanisme} & \textbf{Rôle et contraintes} & \textbf{Usage} \\
+\midrule
+Docker (\code{--network=none}) & Multi-langages, 128~Mo RAM, 0.5~vCPU,
+  15~s timeout & Éditeur principal \\
+Pyodide (WASM) & Python in-browser, sans réseau, 0,3~s & Guide TP Python \\
+iframe sandbox & JS isolé, sans accès DOM parent & Guide TP JavaScript \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Conclusion}
+
+L'état de l'art confirme qu'aucune solution existante ne répond
+simultanément à tous les besoins identifiés pour l'ENSA Béni Mellal.
+CodeMentor se positionne dans cet espace vacant.
+
+% =============================================================
+%  CHAPITRE 2 — MODÉLISATION
+% =============================================================
+\chapter{Modélisation du problème}
+
+\section{Introduction}
+
+Ce chapitre formalise les besoins de CodeMentor~: identification des
+acteurs, cas d'utilisation, exigences fonctionnelles et non-fonctionnelles.
+
+\section{Acteurs du système}
+
+\begin{description}
+  \item[\textbf{Étudiant}] Accède via email \code{@usms.ac.ma}. Utilise
+  tous les modules pédagogiques. Peut activer le MFA.
+  \item[\textbf{Administrateur}] Supervise les étudiants, consulte les
+  snapshots, détecte les plagias. Routes protégées par RBAC.
+\end{description}
+
+\section{Diagramme des cas d'utilisation}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  actor/.style={draw,ellipse,minimum width=1.5cm,minimum height=0.65cm,
+                font=\footnotesize\bfseries,fill=bleuENSA!10},
+  uc/.style={draw,ellipse,fill=white,minimum width=2.6cm,
+             minimum height=0.65cm,font=\footnotesize,align=center},
+  sys/.style={draw,rectangle,rounded corners=5pt,dashed,
+              inner xsep=10pt,inner ysep=8pt,
+              label={[font=\small\bfseries,color=bleuFonce]above:CodeMentor}},
+]
+\node[actor](etud)  at(-4.5,0){Étudiant};
+\node[actor](admin) at(9.5,0){Admin};
+\node[uc](u1) at(0,4.2){Inscription /\\Connexion};
+\node[uc](u2) at(0,2.8){QCM de niveau};
+\node[uc](u3) at(0,1.4){Exercice adaptatif};
+\node[uc](u4) at(0,0.0){Code sandbox};
+\node[uc](u5) at(0,-1.4){Chat avec Lia};
+\node[uc](u6) at(0,-2.8){Guide TP};
+\node[uc](u7) at(0,-4.2){Analytics / Prompts};
+\node[uc](u8) at(5.5,1.4){Snapshots / Plagiat};
+\node[uc](u9) at(5.5,0.0){Gestion étudiants};
+\node[uc](u10) at(5.5,-1.4){Logs d'audit};
+\node[sys,fit={(u1)(u2)(u3)(u4)(u5)(u6)(u7)(u8)(u9)(u10)}]{};
+\foreach \u in {u1,u2,u3,u4,u5,u6,u7}
+  \draw[-{Stealth},thin](etud)--(\u);
+\foreach \u in {u8,u9,u10}
+  \draw[-{Stealth},thin](admin)--(\u);
+\end{tikzpicture}
+\caption{Diagramme des cas d'utilisation de CodeMentor}
+\label{fig:uc}
+\end{figure}
+
+\section{Fiches des cas d'utilisation principaux}
+
+\subsection{UC-01 — Inscription et test de niveau}
+
+\begin{table}[H]
+\centering
+\caption{Fiche UC-01}
+\label{tab:uc01}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Acteur       & Étudiant \\
+Précondition & Email du domaine \code{@usms.ac.ma} \\
+\midrule
+Flux principal &
+1.~Saisie prénom, nom, email, mot de passe ($\geq 8$~car.)~;
+2.~Validation domaine par regex côté serveur~;
+3.~Hachage bcrypt (coût~12)~;
+4.~Redirection vers QCM 8~questions~;
+5.~Assignation du niveau~;
+6.~Session TP auto-démarrée. \\
+Flux alternatif & Email hors domaine $\to$ erreur~400 \\
+Post-conditions & Compte créé, niveau assigné, session TP active \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{UC-02 — Guide TP socratique}
+
+L'étudiant dépose son sujet (PDF, DOCX, MD, TXT, max~5~Mo,
+15~pages PDF). Le backend extrait le texte, le soumet à GPT-4o qui retourne
+un JSON structuré~: étapes, indices niveaux 1/2/3, notions clés. L'étudiant
+interagit par chat socratique et IDE intégré (Pyodide/iframe). À chaque
+étape, l'IDE est réinitialisé.
+
+\section{Exigences non-fonctionnelles}
+
+\begin{table}[H]
+\centering
+\caption{Exigences non-fonctionnelles}
+\label{tab:nonfunc}
+\begin{tabularx}{\linewidth}{@{}llXl@{}}
+\toprule
+\textbf{Attribut} & \textbf{Cible} & \textbf{Détail} & \textbf{Priorité} \\
+\midrule
+Sécurité     & Multicouche & JWT 15~min, CSRF, bcrypt, TOTP, RBAC & Critique \\
+Performance  & $<$500~ms  & API hors LLM, SQLite local & Haute \\
+Disponibilité & Graceful   & Fallback si OpenAI indisponible & Haute \\
+Accessibilité & WCAG 2.1AA & prefers-reduced-motion & Moyenne \\
+Confidentialité & Minimale & Données minimisées vers OpenAI & Critique \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Conclusion}
+
+La modélisation précise les besoins, les contraintes et les cas
+d'utilisation de CodeMentor, constituant le cahier des charges de
+référence.
+
+% =============================================================
+%  CHAPITRE 3 — GPT-4o ET L'API OPENAI
+% =============================================================
+\chapter{Le modèle GPT-4o et son intégration via l'API}
+
+\section{Introduction}
+
+Ce chapitre détaille le fonctionnement de GPT-4o et son intégration
+précise dans CodeMentor pour produire des réponses pédagogiques contextualisées.
+
+\section{Architecture interne du Transformer}
+
+GPT-4o est fondé sur le Transformer décodeur (Vaswani et al., 2017).
+Chaque bloc contient~:
+\begin{enumerate}
+  \item \textbf{Multi-Head Self-Attention}~:
+  $\text{MHA}(X) = \text{Concat}(\text{head}_1,\ldots,\text{head}_h)W^O$~;
+  \item \textbf{Feed-Forward Network}~: deux couches linéaires avec GeLU~;
+  \item \textbf{Layer Norm et connexions résiduelles}.
+\end{enumerate}
+
+\noindent Le tokenizer \textbf{cl100k\_base} (100\,277 tokens) et les
+encodages positionnels rotatifs (RoPE) permettent une fenêtre de contexte
+de \textbf{128\,000 tokens}. Le score HumanEval code est de 90,2\,\%.
+
+\section{Entraînement RLHF}
+
+\begin{enumerate}
+  \item \textbf{Pré-entraînement}~: corpus massif (Internet, livres, code),
+  objectif = maximiser $P(x_t \mid x_1,\ldots,x_{t-1})$~;
+  \item \textbf{SFT}~: fine-tuning sur dialogues annotés par humains~;
+  \item \textbf{PPO}~: $\mathcal{L}(\theta) =
+  \mathbb{E}[R_\phi(x,y_\theta)] - \beta\,\text{KL}[\pi_\theta \| \pi_\text{ref}]$.
+\end{enumerate}
+
+\section{Intégration API dans CodeMentor}
+
+\subsection{Appel streaming SSE}
+
+\begin{lstlisting}[language=Python,caption={Streaming GPT-4o dans ai\_service.py}]
+TIMEOUT = httpx.Timeout(connect=10.0, read=300.0, write=30.0, pool=10.0)
+
+def _call(system, user, max_tokens=4096, temperature=0.3):
+    payload = {"model": "gpt-4o", "stream": True,
+               "messages": [{"role":"system","content":system},
+                             {"role":"user","content":user}],
+               "max_tokens": max_tokens, "temperature": temperature}
+    parts = []
+    with httpx.Client(timeout=TIMEOUT) as client:
+        with client.stream("POST", OPENAI_API_URL,
+                           json=payload, headers=_get_headers()) as resp:
+            for line in resp.iter_lines():
+                if line.startswith("data: ") and line != "data: [DONE]":
+                    piece = json.loads(line[6:])["choices"][0] \
+                            ["delta"].get("content","")
+                    if piece: parts.append(piece)
+    return "".join(parts).strip()
+\end{lstlisting}
+
+\subsection{Paramétrage des appels}
+
+\begin{table}[H]
+\centering
+\caption{Paramètres API par contexte d'utilisation}
+\label{tab:params}
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Fonction} & \textbf{Temperature} & \textbf{Max tokens} & \textbf{Raison} \\
+\midrule
+Génération exercice  & 0.3 & 4096 & Cohérence du JSON \\
+Analyse code         & 0.3 & 4096 & Précision du feedback \\
+Chat Lia             & 0.6 & 4096 & Naturel et pédagogique \\
+Guidage TP           & 0.4 & 300  & Bref et socratique \\
+Hints TP             & 0.3 & 200  & Concis, 1~phrase max \\
+Revue code TP        & 0.2 & 600  & Précision verdict \\
+Analyse prompts      & 0.2 & 400  & JSON strict \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Ingénierie des prompts}
+
+\subsection{Tuteur Lia — règles de formatage strictes}
+
+\begin{lstlisting}[language=Python,caption={System prompt Lia}]
+system = (
+    "Tu es Lia, assistante pedagogique de CodeMentor "
+    "(ENSA Beni Mellal, filiere IACS). Reponds en francais.\n"
+    "REGLES ABSOLUES :\n"
+    "- Pas d'asterisques (* ou **), pas de dieses (#)\n"
+    "- Listes : tirets simples (-) uniquement\n"
+    "- Code : blocs ```langage...``` uniquement\n"
+    "- Prose naturelle, aucune decoration markdown\n"
+    f"Contexte etudiant : {student_context}"
+)
+history = messages[-10:]   # Fenetrage : 10 derniers messages
+\end{lstlisting}
+
+\subsection{Guide TP — méthode socratique}
+
+\begin{lstlisting}[language=Python,caption={Prompt socratique}]
+system = (
+    f"Tache : {req.get('task','')}\n"
+    f"Notions requises :\n{notions_list}\n\n"
+    "REGLES STRICTES :\n"
+    "1. Ne JAMAIS donner le code ou la reponse\n"
+    "2. Poser des questions qui guident\n"
+    "3. Max 3-4 phrases par reponse\n"
+    "4. Ton encourageant, francais"
+)
+# temperature=0.4, max_tokens=300
+\end{lstlisting}
+
+\subsection{Robustesse du parsing JSON}
+
+La fonction \code{\_parse\_json()} tente trois méthodes en cascade~:
+\texttt{json.loads()} direct → extraction regex \code{```json...```} →
+recherche du premier \code{\{} et dernier \code{\}}. En cas d'échec total,
+un fallback minimal valide est retourné.
+
+\section{Conclusion}
+
+La maîtrise de GPT-4o, du streaming SSE et de l'ingénierie des prompts
+permet une intégration robuste et contextuelle dans CodeMentor, garantissant
+des réponses pédagogiques cohérentes en français.
+
+% =============================================================
+%  CHAPITRE 4 — CONCEPTION ET ARCHITECTURE
+% =============================================================
+\chapter{Conception et architecture du système}
+
+\section{Architecture globale}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  layer/.style={draw,rounded corners=4pt,minimum width=5cm,
+                minimum height=1.1cm,align=center,font=\small\bfseries},
+  ext/.style={draw,rounded corners=4pt,minimum width=2.8cm,
+              minimum height=0.9cm,align=center,font=\small,dashed},
+  arr/.style={-{Stealth[scale=1.1]},thick},
+]
+\node[layer,fill=bleuENSA!20](fe) at(0,0){Couche Présentation\\React 18 + Vite 5};
+\node[layer,fill=bleuENSA!38](be) at(0,-2.0){Couche Métier\\Flask 3 + REST API};
+\node[layer,fill=bleuENSA!56](db) at(0,-4.0){Couche Données\\SQLite + SQLAlchemy};
+\node[ext,fill=orange!12](ai) at(5.8,-2.0){OpenAI\\GPT-4o};
+\node[ext,fill=gray!12](dk) at(-5.8,-2.0){Docker\\Sandbox};
+\node[ext,fill=green!8](py) at(5.8,-4.0){Pyodide\\(WASM)};
+\draw[arr](fe)--node[right,font=\tiny]{HTTP/JSON,SSE}(be);
+\draw[arr](be)--node[right,font=\tiny]{ORM}(db);
+\draw[arr](be)--node[above,font=\tiny]{HTTPS}(ai);
+\draw[arr](be)--node[above,font=\tiny]{subprocess}(dk);
+\draw[arr,dashed](fe)--node[right,font=\tiny]{JS bridge}(py);
+\end{tikzpicture}
+\caption{Architecture trois-tiers de CodeMentor}
+\label{fig:archi}
+\end{figure}
+
+\section{Backend Flask — modules}
+
+\begin{table}[H]
+\centering
+\caption{Modules du backend}
+\label{tab:modules}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+\textbf{Module} & \textbf{Responsabilité} \\
+\midrule
+\code{app.py}        & 50+ routes REST, CORS, JWT, rate-limiting, Talisman (CSP), RBAC \\
+\code{models.py}     & 13 tables SQLAlchemy avec \code{to\_dict()} \\
+\code{ai\_service.py}& 10 fonctions GPT-4o (streaming, prompts spécialisés, parsing JSON) \\
+\code{tp\_parser.py} & PDF (15~pages max), DOCX, Markdown, TXT → texte nettoyé \\
+\code{tracker.py}    & Événements TP horodatés, timeline, détection de patterns \\
+\code{sandbox.py}    & Exécution Docker + analyse de sécurité du code \\
+\code{plagiarism.py} & AST hash + TF-IDF inter-soumissions \\
+\code{security.py}   & Blacklist JWT, score injection de prompts, scan secrets, ban IP \\
+\code{qcm\_data.py}  & Banque QCM (7~langages, 3~niveaux) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Base de données — 13 tables}
+
+\begin{table}[H]
+\centering
+\caption{Schéma de la base de données}
+\label{tab:bdd}
+\begin{tabularx}{\linewidth}{@{}lXl@{}}
+\toprule
+\textbf{Table} & \textbf{Attributs clés} & \textbf{Domaine} \\
+\midrule
+\code{students}
+  & id, name, email, password\_hash, level, role, mfa\_secret, mfa\_enabled
+  & Auth \\
+\code{audit\_logs}
+  & id, user\_id, action, status, ip\_address, details, timestamp
+  & Sécurité \\
+\code{exercises}
+  & id, language, level, topic, content~(JSON)
+  & Exercices \\
+\code{submissions}
+  & id, student\_id, exercise\_id, code, feedback~(JSON), score
+  & Exercices \\
+\code{plagiarism\_flags}
+  & id, submission\_id, similar\_to\_id, similarity, method~(ast\_hash|tfidf)
+  & Intégrité \\
+\code{chat\_messages}
+  & id, student\_id, role~(user|assistant), content
+  & Chat \\
+\code{prompts}
+  & id, title, content, response, score
+  & Prompts \\
+\code{conversation\_analyses}
+  & id, student\_id, context, quality\_score, clarity, specificity,
+    contextualization, structure, strengths, weaknesses, suggestions
+  & Analytics \\
+\code{code\_snapshots}
+  & id, student\_id, code\_snapshot, char\_delta, is\_paste,
+    execution\_output, execution\_success
+  & Intégrité \\
+\code{tp\_sessions}
+  & id, student\_id, start\_time, end\_time, status
+  & TP \\
+\code{tp\_events}
+  & id, session\_id, event\_type, event\_data~(JSON), timestamp, source
+  & TP \\
+\code{tp\_guide\_sessions}
+  & id, student\_id, tp\_title, tp\_content, steps~(JSON), current\_step
+  & Guide TP \\
+\code{tp\_guide\_messages}
+  & id, session\_id, step\_index, role~(user|assistant|hint), content
+  & Guide TP \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Sécurité multicouche}
+
+\begin{table}[H]
+\centering
+\caption{Mécanismes de sécurité}
+\label{tab:secu}
+\begin{tabularx}{\linewidth}{@{}llX@{}}
+\toprule
+\textbf{Mécanisme} & \textbf{Techno} & \textbf{Rôle} \\
+\midrule
+JWT HttpOnly & Flask-JWT-Extended & Access 15~min + Refresh 7~jours, inaccessible JS \\
+CSRF         & Double-submit     & \code{sessionStorage}, header \code{X-CSRF-TOKEN} \\
+Mots de passe & bcrypt (coût~12) & Résistance rainbow tables \\
+MFA/TOTP     & pyotp (RFC 6238)  & Compatible Google/Microsoft Authenticator \\
+Rate limiting & Flask-Limiter    & 300~req/j, 60/h par IP \\
+En-têtes HTTP & Flask-Talisman   & CSP, HSTS, X-Frame-Options \\
+Audit logs   & Table \code{audit\_logs} & Traçabilité complète \\
+Sandbox      & Docker \code{--network=none} & Isolation réseau totale \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Détection du plagiat}
+
+\begin{enumerate}
+  \item \textbf{Temps réel (frontend)~:} événement \code{onPaste}
+  intercepté dans l'éditeur~; si $\Delta_c > 50$ caractères en $<1$~s,
+  \code{is\_paste = True} dans \code{code\_snapshots}~;
+  \item \textbf{Inter-soumissions (backend)~:} \code{plagiarism.py}
+  compare par AST hash (insensible aux renommages) et TF-IDF.
+\end{enumerate}
+
+\section{Frontend React 18}
+
+L'état global (\code{user}, \code{tpSession}) est centralisé dans
+\code{App.jsx}. Toutes les requêtes HTTP passent par \code{api.js} qui
+gère CSRF, Content-Type et propagation des erreurs~401. Le design system
+(\code{global.css}) définit~: typographie \textbf{Plus Jakarta Sans} /
+\textbf{JetBrains Mono}, 20+ tokens CSS, 15~keyframes, WCAG~2.1~AA.
+
+\section{Conclusion}
+
+L'architecture découplée, la sécurité en profondeur et la modularité du
+backend constituent les fondements techniques de CodeMentor.
+
+% =============================================================
+%  CHAPITRE 5 — RÉALISATION, TESTS ET RÉSULTATS
+% =============================================================
+\chapter{Réalisation, tests et résultats}
+
+\section{Environnement de développement}
+
+\begin{table}[H]
+\centering
+\caption{Stack technologique de CodeMentor}
+\label{tab:stack}
+\begin{tabularx}{\linewidth}{@{}lllX@{}}
+\toprule
+\textbf{Couche} & \textbf{Outil} & \textbf{Version} & \textbf{Rôle} \\
+\midrule
+Backend & Python & 3.12 & Runtime \\
+        & Flask & 3.0 & Framework REST \\
+        & Flask-JWT-Extended & 4.6 & JWT cookies \\
+        & Flask-Limiter & 3.6 & Rate limiting \\
+        & Flask-Talisman & 1.1 & En-têtes sécurité \\
+        & bcrypt & 4.1 & Hachage mots de passe \\
+        & pyotp & 2.9 & TOTP \\
+        & httpx & 0.27 & Client OpenAI async \\
+        & pdfplumber & 0.11 & Extraction PDF \\
+        & python-docx & 1.1 & Extraction DOCX \\
+Frontend & React & 18.3 & UI \\
+         & Vite & 5.4 & Build, HMR \\
+         & Recharts & 2.12 & Graphiques \\
+IA & GPT-4o & 2024-08-06 & Modèle LLM \\
+Infra & Docker & 26.0 & Sandbox \\
+      & Pyodide & 0.25 & Python WASM \\
+      & SQLite & 3.45 & Base de données \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Modules réalisés}
+
+\subsection{Authentification et QCM de niveau}
+
+Email validé par regex \code{@usms.ac.ma}, bcrypt coût~12.
+QCM~: 8~questions, 7~langages (Python, Java, C++, JavaScript, C, Go, Rust),
+seuils~: Débutant ($<40\%$), Intermédiaire ($40$--$69\%$),
+Avancé ($\geq70\%$). Session TP auto-démarrée à la connexion.
+
+\subsection{Éditeur de code et sandbox Docker}
+
+\begin{lstlisting}[language=Python,caption={Exécution Docker isolée}]
+subprocess.run([
+    "docker","run","--rm",
+    "--network=none","--memory=128m","--cpus=0.5","--read-only",
+    "python:3.12-alpine","python3","-c",code
+], capture_output=True, text=True, timeout=15)
+\end{lstlisting}
+
+Snapshots toutes les 10~s avec \code{char\_delta}, \code{is\_paste},
+\code{execution\_output} et \code{execution\_success}.
+
+\subsection{Chat Lia et Guide TP}
+
+\textbf{Chat~:} streaming SSE, historique 10~messages, rendu Markdown
+partiel (\code{RichText}~: blocs code, listes, gras, italique).
+
+\textbf{Guide TP~:} PDF → extraction → GPT-4o → JSON structuré → étapes
+avec 3~niveaux d'indices. IDE réinitialisé à chaque étape
+(\code{key=\{`ide-step-\${idx}`\}}). Fallback minimal si JSON tronqué.
+
+\subsection{Session TP automatique}
+
+\begin{lstlisting}[language=JavaScript,caption={Auto-démarrage session TP}]
+const initTPSession = async () => {
+  const list = await getTPSessions();
+  const existing = list.data?.find(s => s.status === 'active');
+  if (existing) { setTpSession({session_id: existing.id,...}); return; }
+  const res = await startTPSession({ watch_path: '.' });
+  if (res.data?.session_id) setTpSession(res.data);
+};
+// Appelé à la connexion + rechargement page
+// CSRF persisté en sessionStorage (survit au refresh)
+\end{lstlisting}
+
+Arrêt automatique au logout~: \code{onLogout()} appelle
+\code{stopTPSession()} AVANT \code{logout()} (JWT encore valide).
+
+\section{Tests et validation}
+
+\begin{longtable}{@{}lXcc@{}}
+\caption{Résultats des tests fonctionnels}
+\label{tab:tests}\\
+\toprule
+\textbf{Module} & \textbf{Scénario} & \textbf{Attendu} &
+\textbf{Résultat} \\
+\midrule\endfirsthead
+\toprule\textbf{Module} & \textbf{Scénario} & \textbf{Attendu} &
+\textbf{Résultat}\\\midrule\endhead\bottomrule\endfoot
+Auth      & Email hors \code{@usms.ac.ma}       & 400  & \textcolor{vert}{\textbf{OK}} \\
+Auth      & Connexion correcte                   & JWT  & \textcolor{vert}{\textbf{OK}} \\
+Auth      & MFA code expiré                      & 401  & \textcolor{vert}{\textbf{OK}} \\
+Auth      & POST sans CSRF                       & 401  & \textcolor{vert}{\textbf{OK}} \\
+Exercice  & Génération Python Débutant           & JSON & \textcolor{vert}{\textbf{OK}} \\
+Sandbox   & Boucle infinie Python                & Timeout 15s & \textcolor{vert}{\textbf{OK}} \\
+Sandbox   & \code{os.system("rm -rf /")}         & Bloqué & \textcolor{vert}{\textbf{OK}} \\
+Sandbox   & Collage 200 caractères               & \code{is\_paste=True} & \textcolor{vert}{\textbf{OK}} \\
+Chat      & Réponse sans astérisques             & Prose propre & \textcolor{vert}{\textbf{OK}} \\
+Guide TP  & Upload PDF 3~pages                   & Étapes $<$10s & \textcolor{vert}{\textbf{OK}} \\
+Guide TP  & JSON tronqué                         & Fallback & \textcolor{vert}{\textbf{OK}} \\
+Guide TP  & Passage étape suivante               & IDE remis à zéro & \textcolor{vert}{\textbf{OK}} \\
+Session   & Logout auto-arrêt                    & \code{completed} & \textcolor{vert}{\textbf{OK}} \\
+Session   & Refresh page → CSRF ok               & Session active & \textcolor{vert}{\textbf{OK}} \\
+Admin     & Étudiant accède route admin          & 403 & \textcolor{vert}{\textbf{OK}} \\
+\end{longtable}
+
+\subsection{Performances mesurées}
+
+\begin{table}[H]
+\centering
+\caption{Mesures de performance}
+\label{tab:perf}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Opération} & \textbf{Temps} & \textbf{Note} \\
+\midrule
+Chargement SPA           & 1,2~s  & Bundle 822~Ko / 214~Ko gzippé \\
+Réponse API (hors IA)    & $<$50~ms & SQLite local \\
+Génération exercice      & 3,8~s  & Dépend charge OpenAI \\
+1\textsuperscript{er} token chat & 0,8~s & Streaming perçu rapidement \\
+Docker Python            & 2,1~s  & Démarrage conteneur inclus \\
+Pyodide (in-browser)     & 0,3~s  & Sans réseau \\
+PDF 5~pages + IA         & 7,2~s  & pdfplumber + GPT-4o \\
+Build Vite               & 3,4~s  & 841~modules \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Bilan des fonctionnalités}
+
+\begin{table}[H]
+\centering
+\caption{14 fonctionnalités livrées}
+\label{tab:bilan}
+\begin{tabularx}{\linewidth}{@{}lXc@{}}
+\toprule
+\textbf{Fonctionnalité} & \textbf{Description} & \textbf{État} \\
+\midrule
+Auth sécurisée       & JWT, CSRF, bcrypt, session TP auto & \textcolor{vert}{\textbf{Livré}} \\
+MFA TOTP             & 6~cases, QR code, 3~étapes & \textcolor{vert}{\textbf{Livré}} \\
+QCM adaptatif        & 7~langages, 3~niveaux, score animé & \textcolor{vert}{\textbf{Livré}} \\
+Exercices IA         & Génération GPT-4o par niveau & \textcolor{vert}{\textbf{Livré}} \\
+Sandbox Docker       & Multi-langages, isolation totale & \textcolor{vert}{\textbf{Livré}} \\
+Analyse code IA      & Score, erreurs, corrections & \textcolor{vert}{\textbf{Livré}} \\
+Chat Lia             & Streaming, historique, Markdown & \textcolor{vert}{\textbf{Livré}} \\
+Guide TP socratique  & PDF/DOCX/MD, étapes, 3~indices & \textcolor{vert}{\textbf{Livré}} \\
+IDE intégré TP       & Pyodide + iframe, reset auto & \textcolor{vert}{\textbf{Livré}} \\
+Session TP auto      & Démarrage connexion, arrêt logout & \textcolor{vert}{\textbf{Livré}} \\
+Détection plagiat    & Paste + delta + AST/TF-IDF & \textcolor{vert}{\textbf{Livré}} \\
+Prompt Lab           & 4~dimensions, radar, progression & \textcolor{vert}{\textbf{Livré}} \\
+Analytics            & KPIs, graphiques, cohorte & \textcolor{vert}{\textbf{Livré}} \\
+Panneau admin        & Étudiants, snapshots, plagiat & \textcolor{vert}{\textbf{Livré}} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Conclusion}
+
+Les 14 fonctionnalités ont été livrées et validées. Les défis techniques
+(CSRF au refresh, JSON tronqué, astérisques Markdown, IDE non réinitialisé)
+ont tous reçu une solution documentée et testée.
+
+% =============================================================
+%  CONCLUSION GÉNÉRALE
+% =============================================================
+\chapter*{Conclusion générale et perspectives}
+\addcontentsline{toc}{chapter}{Conclusion générale et perspectives}
+\markboth{Conclusion générale}{Conclusion générale}
+
+\section*{Bilan}
+
+Ce projet APP nous a permis de développer \kw{CodeMentor}, une plateforme
+pédagogique web intelligente et sécurisée répondant aux défis concrets de
+l'enseignement de la programmation à l'ENSA Béni Mellal (Filière IACS).
+En intégrant GPT-4o dans une architecture Flask/React sécurisée par
+8~mécanismes complémentaires, nous avons livré 14~fonctionnalités couvrant
+l'ensemble du cycle pédagogique~: de la génération d'exercices adaptatifs
+à l'analyse des prompts, en passant par le guide TP socratique et la
+détection de plagiat comportementale.
+
+\section*{Compétences acquises}
+
+\begin{itemize}
+  \item \textbf{IA appliquée~:} prompt engineering, streaming SSE,
+  gestion des tokens et des coûts API GPT-4o~;
+  \item \textbf{Cybersécurité~:} JWT, CSRF, RBAC, MFA TOTP, audit,
+  détection d'injection de prompts~;
+  \item \textbf{Full-stack~:} Flask REST, React 18, SQLAlchemy, Docker,
+  Pyodide, WebAssembly~;
+  \item \textbf{Qualité~:} tests fonctionnels et sécurité, mesures de
+  performance, documentation.
+\end{itemize}
+
+\section*{Perspectives}
+
+\begin{enumerate}
+  \item \textbf{Migration PostgreSQL}~: production cloud (Railway, Render)~;
+  \item \textbf{RAG}~: indexation vectorielle des cours ENSA pour
+  contextualiser Lia~;
+  \item \textbf{Multimodal}~: soumission de captures d'écran d'erreurs~;
+  \item \textbf{Mobile React Native}~: accès nomade~;
+  \item \textbf{LTI / Moodle}~: intégration dans l'écosystème ENSA~;
+  \item \textbf{Fine-tuning}~: adapter un modèle sur les cours et TPs
+  de l'ENSA Béni Mellal.
+\end{enumerate}
+
+% =============================================================
+%  RÉFÉRENCES
+% =============================================================
+\clearpage
+\chapter*{Références bibliographiques}
+\addcontentsline{toc}{chapter}{Références bibliographiques}
+\markboth{Références}{Références}
+
+\begin{enumerate}
+\item Vaswani, A. et al. (2017). \textit{Attention is All You Need}. NeurIPS 30.
+\item Brown, T. et al. (2020). \textit{Language Models are Few-Shot Learners}. NeurIPS 33.
+\item OpenAI. (2024). \textit{GPT-4o System Card}. \url{https://openai.com/research/gpt-4o-system-card}
+\item Kasneci, E. et al. (2023). \textit{ChatGPT for Good?}. Learning and Individual Differences, 103.
+\item Mollick, E. \& Mollick, L. (2022). \textit{New Modes of Learning Enabled by AI Chatbots}. SSRN.
+\item Sarsa, S. et al. (2022). \textit{Automatic Generation of Programming Exercises Using LLMs}. ICER'22.
+\item Phung, T. et al. (2023). \textit{Generative AI for Programming Education}. ICER'23.
+\item Woolf, B.~P. (2009). \textit{Building Intelligent Interactive Tutors}. Morgan Kaufmann.
+\item Schulman, J. et al. (2017). \textit{Proximal Policy Optimization Algorithms}. arXiv:1707.06347.
+\item OpenAI. (2024). \textit{API Reference — Chat Completions}. \url{https://platform.openai.com/docs}
+\item Docker Inc. (2024). \textit{Docker Security Best Practices}. \url{https://docs.docker.com}
+\item Pyodide Contributors. (2024). \textit{Pyodide: Python in the Browser}. \url{https://pyodide.org}
+\item OWASP. (2024). \textit{OWASP Top 10 — 2021}. \url{https://owasp.org/Top10}
+\item Erritali, M. et al. (2013). \textit{A Fuzzy Expert System for Intelligent Tutoring}. IJCSE, 5(3).
+\end{enumerate}
+
+% =============================================================
+%  ANNEXES
+% =============================================================
+\appendix
+\chapter{Variables d'environnement}
+\begin{lstlisting}[caption={Fichier .env requis}]
+OPENAI_API_KEY=sk-proj-XXXXXXXXXXXXXXXXXXXXXXXX
+OPENAI_MODEL=gpt-4o
+JWT_SECRET_KEY=<cle_aleatoire_min_32_caracteres>
+FLASK_SECRET_KEY=<cle_aleatoire>
+DATABASE_URL=sqlite:///codementor.db
+ALLOWED_ORIGINS=http://localhost:5173
+MFA_ISSUER=CodeMentor-ENSABM
+FLASK_ENV=development
+\end{lstlisting}
+
+\chapter{Guide de démarrage}
+\begin{lstlisting}[language=bash,caption={Lancement local}]
+# Backend
+cd codementor/backend && python -m venv venv
+venv\Scripts\activate && pip install -r requirements.txt
+python app.py          # http://localhost:5000
+
+# Frontend
+cd codementor/frontend && npm install
+npm run dev            # http://localhost:5173
+\end{lstlisting}
+
+\end{document}

@@ -1,0 +1,1666 @@
+% ================================================================
+%  CODEMENTOR — DONNÉES TECHNIQUES ET THÉORIQUES COMPLÈTES
+%  Fichier source pour générateur de rapport — tout le détail
+%  Auteurs : Hamza EL MOURABIT & Zine-elabidine CHOUALI
+%  Encadrant : Pr. ERRITALI Mohammed — ENSA Béni Mellal (USMS)
+%  Module : APP (Apprentissage par Projet) — Filière IACS 2024-2025
+% ================================================================
+\documentclass[a4paper,11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage[top=2cm,bottom=2cm,left=2.5cm,right=2.5cm]{geometry}
+\usepackage{hyperref,listings,xcolor,booktabs,tabularx,longtable,
+            enumitem,parskip,amsmath,amssymb,graphicx,array,multirow}
+
+\definecolor{codebg}{HTML}{F5F5F5}
+\definecolor{kw}{HTML}{005A7A}
+\definecolor{cm}{HTML}{1A6B00}
+\lstset{
+  backgroundcolor=\color{codebg},basicstyle=\ttfamily\footnotesize,
+  breaklines=true,frame=single,
+  keywordstyle=\bfseries\color{kw},
+  commentstyle=\itshape\color{cm},
+  numbers=left,numberstyle=\tiny\color{gray},numbersep=6pt,
+  showstringspaces=false,tabsize=2
+}
+\newcommand{\kw}[1]{\textbf{\textcolor{kw}{#1}}}
+\newcommand{\code}[1]{\texttt{#1}}
+\setlist[itemize]{noitemsep,topsep=3pt}
+\setlist[enumerate]{noitemsep,topsep=3pt}
+
+\title{\LARGE\bfseries CODEMENTOR\\[6pt]
+       \large Données complètes — techniques \& théoriques\\
+       \normalsize Fichier source pour génération de rapport}
+\author{Hamza EL MOURABIT \& Zine-elabidine CHOUALI\\
+        Encadrant : Pr. ERRITALI Mohammed\\
+        ENSA Béni Mellal — Université Sultan Moulay Slimane\\
+        Filière IACS — Module APP 2024--2025}
+\date{}
+\begin{document}
+\maketitle\tableofcontents\newpage
+
+%=================================================================
+\section{IDENTITÉ ET CONTEXTE DU PROJET}
+%=================================================================
+
+\subsection{Informations administratives}
+\begin{itemize}
+  \item \textbf{Nom :} CodeMentor
+  \item \textbf{Sous-titre :} Plateforme pédagogique intelligente pour l'apprentissage de la programmation
+  \item \textbf{Module :} Apprentissage par Projet (APP) — 3\textsuperscript{e} année cycle ingénieur
+  \item \textbf{Établissement :} École Nationale des Sciences Appliquées (ENSA) de Béni Mellal
+  \item \textbf{Université :} Université Sultan Moulay Slimane (USMS)
+  \item \textbf{Filière :} Intelligence Artificielle et Cybersécurité (IACS)
+  \item \textbf{Année :} 2024--2025
+  \item \textbf{Auteurs :} Hamza EL MOURABIT \& Zine-elabidine CHOUALI
+  \item \textbf{Encadrant :} Pr. ERRITALI Mohammed (ENSA Béni Mellal)
+  \item \textbf{Directeur ENSA :} Pr. Belaid BOUIKHALENE
+  \item \textbf{Directeur Adjoint :} M. Soufiane BENLEHOUIDEG
+  \item \textbf{Coordinateur IACS :} M. Mohamed GOUSKIR
+\end{itemize}
+
+\subsection{Problématique détaillée}
+L'enseignement de la programmation aux étudiants ingénieurs souffre de trois problèmes structurels :
+
+\begin{enumerate}
+  \item \textbf{Hétérogénéité des niveaux.} Les étudiants arrivent avec des profils très variés — certains n'ont jamais codé, d'autres ont plusieurs années d'expérience. Les outils actuels (Moodle, TD papier) ne s'adaptent pas à cette diversité : l'exercice unique pénalise les débutants et n'engage pas les avancés.
+
+  \item \textbf{Absence de feedback personnalisé et immédiat.} Un étudiant bloqué sur une erreur de compilation peut rester plusieurs jours sans aide. Les enseignants, en surcharge, ne peuvent répondre individuellement à chaque question. Les outils comme StackOverflow donnent des réponses génériques, non contextualisées à l'exercice précis.
+
+  \item \textbf{Insuffisance des outils d'intégrité académique.} Avec GPT-4, Copilot et consorts, les étudiants peuvent générer du code en quelques secondes. Les systèmes actuels (anti-plagiat textuels) ne détectent pas le code généré par IA ni les copies avec renommage de variables. Il manque une surveillance comportementale (qui a tapé le code ? à quelle vitesse ? y a-t-il eu un copier-coller massif ?).
+\end{enumerate}
+
+\textbf{Question de recherche :}
+\begin{quote}
+\itshape Comment concevoir une plateforme web full-stack, sécurisée et intelligente, capable d'accompagner individuellement chaque étudiant dans son apprentissage de la programmation, en exploitant les LLM pour générer du contenu adaptatif, analyser le code en temps réel et surveiller l'intégrité académique par des mécanismes comportementaux et structuraux ?
+\end{quote}
+
+\subsection{Objectifs}
+\begin{enumerate}
+  \item Tuteur IA conversationnel francophone contextuel (Lia) via GPT-4o streaming
+  \item Génération automatique d'exercices adaptatifs par niveau et langage
+  \item Environnement d'exécution sécurisé isolé (Docker + analyse statique AST)
+  \item Guide TP socratique : analyse PDF/DOCX automatique, accompagnement pas-à-pas sans donner la réponse
+  \item Analyse passive de la qualité des prompts étudiants (arrière-plan, transparent)
+  \item Détection de plagiat multicouche : AST hash + TF-IDF + détection comportementale (paste, delta, snapshots)
+  \item Analytics détaillées par étudiant et pour l'administrateur
+  \item Sécurité multicouche : 8 mécanismes complémentaires
+\end{enumerate}
+
+%=================================================================
+\section{ÉTAT DE L'ART}
+%=================================================================
+
+\subsection{Évolution historique des plateformes e-learning}
+
+\textbf{Génération 1 (1990--2005) — LMS statiques.}
+Moodle (2002), Blackboard, WebCT. Contenu PDF et vidéo prédéfini, quiz à choix multiples, forums. Aucune adaptation au niveau de l'étudiant. L'enseignant reste la seule source de feedback.
+
+\textbf{Génération 2 (2005--2015) — MOOC.}
+Coursera (2012), edX (2012), Khan Academy. Vidéos interactives, certificats, forums communautaires. Passage à l'échelle (millions d'étudiants) mais absence de personnalisation réelle. Le taux de complétion des MOOC reste inférieur à 15\%.
+
+\textbf{Génération 3 (2015--présent) — IA adaptative.}
+Codecademy (parcours adaptatifs), Khanmigo (GPT-4 + méthode socratique pour maths), GitHub Copilot (assistance code en temps réel), Replit AI (IDE cloud + IA). Ces outils intègrent l'IA mais restent génériques et non contextualisés à une institution précise.
+
+\subsection{Systèmes Tutoriels Intelligents (ITS)}
+
+Un ITS (Woolf, 2009) articule quatre modules :
+
+\begin{enumerate}
+  \item \textbf{Modèle domaine :} représentation de la connaissance à enseigner (concepts, règles, procédures)
+  \item \textbf{Modèle étudiant :} état courant des connaissances de l'apprenant, lacunes identifiées
+  \item \textbf{Modèle pédagogique :} stratégie d'enseignement choisie selon le modèle étudiant
+  \item \textbf{Interface utilisateur :} présentation de l'information, collecte des réponses
+\end{enumerate}
+
+\textbf{Apport des LLM aux ITS.} Les LLM comme GPT-4o transforment radicalement la conception des ITS :
+\begin{itemize}
+  \item Le modèle domaine n'est plus codé en dur : GPT-4o connaît des milliers de concepts de programmation
+  \item Le modèle pédagogique est encodé dans le system prompt (ex: "méthode socratique, ne jamais donner la réponse")
+  \item L'adaptation se fait à travers l'historique conversationnel (10--12 messages contextuels)
+  \item La génération d'exercices est dynamique et infinie (pas de banque fixe à construire manuellement)
+\end{itemize}
+
+\textbf{Travaux de M. ERRITALI (encadrant).}
+Erritali et al. (2013) publient "A Fuzzy Expert System for Intelligent Tutoring" (IJCSE, vol.5, n°3). Ils proposent un système expert flou pour adapter le niveau de difficulté dans un ITS, en combinant règles d'inférence et degrés de certitude. CodeMentor étend cette idée en remplaçant le système expert flou par un LLM (GPT-4o) qui infère lui-même l'état de l'étudiant à partir du dialogue.
+
+\subsection{Comparaison des plateformes existantes}
+
+\begin{longtable}{@{}p{2.5cm}p{3.5cm}p{3.5cm}p{1.5cm}@{}}
+\caption{Comparaison des plateformes d'apprentissage de la programmation}\\
+\toprule
+\textbf{Plateforme} & \textbf{Points forts} & \textbf{Lacunes} & \textbf{IA} \\
+\midrule\endfirsthead
+\toprule\textbf{Plateforme}&\textbf{Points forts}&\textbf{Lacunes}&\textbf{IA}\\\midrule\endhead
+\bottomrule\endfoot
+Codecademy & Interactive, gamifiée, parcours structuré & Payant, pas de code libre, non contextualisé ENSA & Limitée \\
+HackerRank & Large banque d'exercices, compétition & Aucun guidage pédagogique, pas de feedback IA & Aucune \\
+LeetCode & Algorithmique avancé, entretiens & Pas de tutorat, feedback générique & Basique \\
+GitHub Copilot & Complétion puissante, contexte code & Non pédagogique, donne la réponse directement & GPT-4 \\
+Replit AI & IDE cloud intégré, multi-langages & Générique, coût élevé, pas d'anti-plagiat & Partielle \\
+Khanmigo & Socratique pour maths (GPT-4) & Pas de code, pas de français, pas d'ENSA & GPT-4 \\
+\textbf{CodeMentor} & Tutorat IA français, sandbox isolée, Guide TP, analytics, anti-plagiat AST+TF-IDF+comportemental & Ciblé ENSA/USMS, SQLite en dev & \textbf{GPT-4o} \\
+\end{longtable}
+
+\subsection{Lacunes comblées par CodeMentor}
+\begin{enumerate}
+  \item \textbf{Tuteur IA en français} contextuel à l'ENSA (Lia sait qu'elle parle à des étudiants IACS)
+  \item \textbf{Intégrité académique intégrée} : paste behavioral + AST hash + TF-IDF + snapshots 10s
+  \item \textbf{Guide TP socratique} : analyse automatique d'un sujet TP déposé, guidage sans solution
+  \item \textbf{Prompt Lab} : enseigner aux étudiants à interagir correctement avec les IA
+  \item \textbf{Analytics passive} : suivi qualité prompts sans effort supplémentaire de l'étudiant
+\end{enumerate}
+
+\subsection{Références bibliographiques complètes}
+\begin{enumerate}
+  \item Vaswani, A. et al. (2017). \textit{Attention is All You Need}. NeurIPS 30. — Architecture Transformer, fondement de GPT-4o
+  \item Brown, T. et al. (2020). \textit{Language Models are Few-Shot Learners} (GPT-3). NeurIPS 33. — Démonstration LLM few-shot
+  \item OpenAI. (2024). \textit{GPT-4o System Card}. — Performances, safety, capabilities
+  \item Sarsa, S. et al. (2022). \textit{Automatic Generation of Programming Exercises Using LLMs}. ICER'22. — 78\% enseignants jugent pertinents les exercices GPT-3
+  \item Phung, T. et al. (2023). \textit{Generative AI for Programming Education}. ICER'23. — GPT-4 correct dans 87\% des feedbacks code
+  \item Mollick, E. \& Mollick, L. (2022). \textit{New Modes of Learning Enabled by AI Chatbots}. SSRN. — Pédagogie et LLM
+  \item Kasneci, E. et al. (2023). \textit{ChatGPT for Good?} Learning and Individual Differences, 103. — Opportunités et risques IA éducative
+  \item Woolf, B.P. (2009). \textit{Building Intelligent Interactive Tutors}. Morgan Kaufmann. — Architecture classique ITS
+  \item Schulman, J. et al. (2017). \textit{Proximal Policy Optimization Algorithms}. arXiv:1707.06347. — PPO utilisé dans RLHF de GPT-4o
+  \item Erritali, M. et al. (2013). \textit{A Fuzzy Expert System for Intelligent Tutoring}. IJCSE, 5(3). — Travail de l'encadrant sur ITS
+  \item OWASP. (2024). \textit{OWASP Top 10 — 2021}. — Référence sécurité web
+  \item Docker Inc. (2024). \textit{Docker Security Best Practices}. — Sandbox isolation
+  \item Pyodide Contributors. (2024). \textit{Pyodide: Python in the Browser}. — WASM Python
+\end{enumerate}
+
+%=================================================================
+\section{ARCHITECTURE GÉNÉRALE DU SYSTÈME}
+%=================================================================
+
+\subsection{Vue d'ensemble — Architecture trois-tiers}
+
+CodeMentor suit une architecture trois-tiers découplée :
+
+\textbf{Tier 1 — Couche Présentation (Frontend React 18) :}
+\begin{itemize}
+  \item Application React 18 monopage (SPA — Single Page Application)
+  \item Build avec Vite 5.4 (bundler ultra-rapide, HMR en développement)
+  \item 15 composants React + service d'API centralisé (\code{api.js})
+  \item Communication : HTTP/JSON (requêtes) + SSE (streaming GPT-4o)
+  \item État global dans \code{App.jsx} : \code{user}, \code{tpSession}, \code{activeTab}
+  \item CSRF token persisté dans \code{sessionStorage} (survit au refresh, effacé au logout)
+  \item Cookies JWT reçus automatiquement (HttpOnly, gérés par le navigateur)
+\end{itemize}
+
+\textbf{Tier 2 — Couche Métier (Backend Flask 3) :}
+\begin{itemize}
+  \item Flask 3 avec 50+ routes REST organisées en 9 modules Python
+  \item API RESTful avec JSON (Content-Type: application/json)
+  \item Authentification : JWT dans cookies HttpOnly + double-submit CSRF
+  \item Rate limiting : Flask-Limiter (300 req/jour, 60 req/heure par IP)
+  \item En-têtes sécurité : Flask-Talisman (CSP stricte, HSTS, X-Frame-Options)
+  \item Audit complet : toutes les actions sensibles tracées dans \code{audit\_logs}
+\end{itemize}
+
+\textbf{Tier 3 — Couche Données :}
+\begin{itemize}
+  \item SQLite en développement (fichier \code{codementor.db})
+  \item SQLAlchemy ORM (13 modèles Python ↔ 13 tables SQL)
+  \item Toutes les tables ont une méthode \code{to\_dict()} pour sérialisation JSON
+  \item Variable \code{DATABASE\_URL} pour migration future vers PostgreSQL
+\end{itemize}
+
+\textbf{Services externes :}
+\begin{itemize}
+  \item OpenAI GPT-4o : appels HTTPS vers \code{api.openai.com/v1/chat/completions} via httpx streaming
+  \item Docker daemon local : sandbox code (Python:3.12-alpine, Node:20-alpine)
+  \item Pyodide (CDN) : Python WebAssembly dans le navigateur pour le Guide TP
+\end{itemize}
+
+\subsection{Fichiers Python du backend et leur rôle exact}
+
+\begin{longtable}{@{}p{3.5cm}p{1.5cm}p{9cm}@{}}
+\caption{Modules backend CodeMentor}\\
+\toprule
+\textbf{Fichier} & \textbf{Lignes} & \textbf{Responsabilité détaillée} \\
+\midrule\endfirsthead\toprule\textbf{Fichier}&\textbf{Lignes}&\textbf{Responsabilité}\\\midrule\endhead\bottomrule\endfoot
+\code{app.py} & $\sim$700 & Point d'entrée Flask. Configure CORS, JWT (access 15min, refresh 7j), rate-limiter, Talisman CSP, RBAC décorateur, 50+ routes REST, hooks before/after\_request, seed BDD, migration SQLite \\
+\code{models.py} & $\sim$360 & 13 classes SQLAlchemy. Chaque classe : colonnes typées + méthode \code{to\_dict()} \\
+\code{ai\_service.py} & $\sim$400 & 10 fonctions GPT-4o. Appel bas niveau \code{\_call()} streaming httpx. Parsing JSON robuste \code{\_parse\_json()} en cascade 3 niveaux \\
+\code{sandbox.py} & $\sim$440 & Analyse statique AST Python (30 modules bloqués, 5000 nœuds max, profondeur 80 max). Exécution Docker isolée. Fallback local Python/Node après validation AST \\
+\code{plagiarism.py} & $\sim$173 & Hash AST normalisé SHA-256 (Python). TF-IDF cosinus (scikit-learn, seuil 0.85). Comparaison toutes soumissions du même exercice \\
+\code{security.py} & $\sim$365 & 8 modules : JWT blacklist, account lockout exponentiel, TOTP anti-replay, injection prompt detection (16 patterns regex), secrets scanner (12 patterns), honeypot, behavioral anomaly, cache-control headers \\
+\code{tracker.py} & $\sim$238 & TPTracker : surveillance fenêtre active (win32gui), fichiers modifiés (watchdog), processus compilateurs (psutil). Détection patterns : stagnation, éditions rapides, boucles compile, phases recherche \\
+\code{tp\_parser.py} & $\sim$71 & Extraction texte : PDF (pdfplumber, max 15 pages), DOCX (python-docx), Markdown (nettoyage balises), TXT. Nettoyage \code{\_clean()} : max 8000 chars \\
+\code{qcm\_data.py} & $\sim$200 & Banque QCM : 9 questions générales algorithmiques + questions par langage (Python, Java, C++, JavaScript, C, Go, Rust). Structure : id, language, level, question, options\{A,B,C,D\}, correct \\
+\end{longtable}
+
+\subsection{Composants Frontend React}
+
+\begin{longtable}{@{}p{4cm}p{10cm}@{}}
+\caption{Composants React de CodeMentor}\\
+\toprule
+\textbf{Composant} & \textbf{Rôle et détails} \\
+\midrule\endfirsthead\toprule\textbf{Composant}&\textbf{Rôle}\\\midrule\endhead\bottomrule\endfoot
+\code{App.jsx} & État global (\code{user}, \code{tpSession}, \code{activeTab}, \code{pageKey}, \code{showMFA}). Routing SPA par \code{activeTab}. Initialisation session TP au login ET au refresh. Gestion logout ordonné. \\
+\code{Sidebar.jsx} & Navigation entre onglets. Indicateur TP actif. Logout ordonné : \code{onLogout()} d'abord (stoppe TP, JWT valide), puis \code{logout()} (efface cookies). \\
+\code{Auth.jsx} & Login/Inscription. Split-panel : gauche dark navy, droite formulaire blanc. Champs Prénom + Nom séparés (grid 2 colonnes). Combine en \code{name: \`\$\{prenom\} \$\{nom\}\`.trim()} avant POST. \\
+\code{LevelTest.jsx} & QCM 8 questions. Stepper 3 étapes. Score animé (requestAnimationFrame counter). Ring SVG avec linearGradient selon score. Carte résultat colorée (vert/orange/violet selon niveau). \\
+\code{MFASetup.jsx} & Configuration TOTP 3 étapes. QR code avec brackets décoratifs. 6 cases OTP avec navigation clavier (ArrowLeft, ArrowRight, Backspace, paste auto-split). Shield + anneau gradient rotatif. \\
+\code{Dashboard.jsx} & Vue d'ensemble : KPIs (exercices résolus, score moyen, niveau), derniers exercices, progression hebdomadaire. Boutons de navigation rapide. \\
+\code{Exercises.jsx} & Génération exercice (choix langage, niveau, sujet). Liste des exercices précédents. Clic → Editor avec exercice sélectionné. \\
+\code{Editor.jsx} & IDE code in-browser. Soumission code → sandbox Docker → feedback GPT-4o. Snapshot toutes les 10s. Détection paste (onPaste intercepté). Affichage score et feedback structuré. \\
+\code{Chat.jsx} & Tuteur Lia. SSE streaming GPT-4o. Historique persisté. Composant \code{RichText} + \code{renderInline()} : rendu Markdown partiel (gras, italique, code). Analyse conversationnelle passive déclenchée en arrière-plan. \\
+\code{PromptLab.jsx} & Saisie prompt libre. Analyse GPT-4o → 4 scores + injection detect. Radar chart Recharts. Historique des prompts. Version améliorée suggérée. \\
+\code{Analytics.jsx} & KPIs agrégés. Graphiques Recharts : progression temporelle, distribution langages, évolution scores QCM, progression qualité prompts mensuelle. \\
+\code{TPTracker.jsx} & Timeline session TP auto-démarrée. Liste événements horodatés. Prop \code{autoSession} reçue de \code{App.jsx}. Boutons démarrer/arrêter session. \\
+\code{TPGuide.jsx} & Upload sujet (drag\&drop + clic). Parsing → étapes. Chat socratique par étape. IDE Pyodide (Python) ou iframe sandbox (JS). Hints niveau 1/2/3. Review code par étape. Reset IDE : \code{key=\{`ide-step-\$\{idx\}`\}}. \\
+\code{AdminPanel.jsx} & Liste étudiants + stats. Snapshots code avec timeline. Flags plagiat (méthode, score). Audit logs. RBAC : visible admins uniquement. \\
+\code{AdminTimeline.jsx} & Timeline code par étudiant sélectionné. Graphique activité temporelle. Détection pics paste. \\
+\code{api.js} & Client HTTP centralisé. CSRF token lu depuis \code{sessionStorage}. Header \code{X-CSRF-TOKEN} ajouté à chaque POST/PUT/DELETE. Intercepteur erreur 401 → événement \code{'unauthorized'} → logout automatique. \\
+\end{longtable}
+
+%=================================================================
+\section{INTELLIGENCE ARTIFICIELLE — THÉORIE ET IMPLÉMENTATION}
+%=================================================================
+
+\subsection{Architecture Transformer — théorie approfondie}
+
+GPT-4o est fondé sur l'architecture Transformer décodeur (Vaswani et al., 2017). Un Transformer décodeur génère les tokens un à un, de gauche à droite, chaque nouveau token étant conditionné sur tous les précédents.
+
+\textbf{Bloc Transformer (répété N fois) :}
+
+\begin{enumerate}
+  \item \textbf{Multi-Head Self-Attention (MHSA) :}
+  \[ \text{Attention}(Q,K,V) = \text{softmax}\!\left(\frac{QK^{\top}}{\sqrt{d_k}}\right)V \]
+  Où $Q = XW_Q$, $K = XW_K$, $V = XW_V$ sont les projections linéaires de l'entrée $X$. La division par $\sqrt{d_k}$ stabilise les gradients (évite la saturation de softmax). Avec $h$ têtes :
+  \[ \text{MHA}(X) = \text{Concat}(\text{head}_1, \ldots, \text{head}_h)W^O \]
+  Chaque tête apprend une représentation différente des dépendances. GPT-4o possède 128 têtes d'attention.
+
+  \item \textbf{Feed-Forward Network (FFN) :}
+  \[ \text{FFN}(x) = \text{GeLU}(xW_1 + b_1)W_2 + b_2 \]
+  GeLU (Gaussian Error Linear Unit) remplace ReLU pour une activation plus douce. Deux couches linéaires avec expansion dimensionnelle (dimension modèle $\rightarrow$ 4$\times$ dimension $\rightarrow$ dimension modèle).
+
+  \item \textbf{Layer Normalization et résiduel :}
+  \[ x_{\text{out}} = \text{LayerNorm}(x + \text{Sublayer}(x)) \]
+  Les connexions résiduelles permettent les gradients de traverser les couches sans dégradation (résoudre le problème du vanishing gradient).
+\end{enumerate}
+
+\textbf{Caractéristiques de GPT-4o :}
+\begin{itemize}
+  \item Tokenizer : cl100k\_base (100\,277 tokens distincts, encodage BPE — Byte Pair Encoding)
+  \item Encodage positionnel : RoPE (Rotary Position Embeddings) — encode les positions relatives
+  \item Fenêtre de contexte : 128\,000 tokens (environ 100 pages de texte)
+  \item Score HumanEval (génération de code) : 90,2\% (GPT-4 Turbo : 67\%)
+  \item Multimodal : texte, image, audio (CodeMentor utilise uniquement le canal texte)
+  \item Version utilisée dans CodeMentor : \code{gpt-4o} (snapshot 2024-08-06)
+\end{itemize}
+
+\subsection{Entraînement RLHF de GPT-4o}
+
+\textbf{Étape 1 — Pré-entraînement non supervisé (Self-Supervised Learning) :}
+\begin{itemize}
+  \item Corpus massif : pages web (Common Crawl), livres, articles scientifiques, code GitHub
+  \item Objectif : maximiser la vraisemblance des données d'entraînement
+  \[ \mathcal{L}_{\text{PT}}(\theta) = -\sum_{t=1}^{T} \log P_\theta(x_t \mid x_1, \ldots, x_{t-1}) \]
+  \item Le modèle apprend à prédire le token suivant. En faisant cela sur des milliards de textes, il acquiert des connaissances encyclopédiques et une maîtrise syntaxique
+\end{itemize}
+
+\textbf{Étape 2 — SFT (Supervised Fine-Tuning) :}
+\begin{itemize}
+  \item Annotateurs humains produisent des dialogues de haute qualité : bonne réponse à des milliers de questions variées
+  \item Fine-tuning du modèle pré-entraîné sur ces données avec la même loss cross-entropique
+  \item Le modèle apprend le format conversationnel : être utile, sûr, précis
+\end{itemize}
+
+\textbf{Étape 3 — RLHF avec PPO (Proximal Policy Optimization) :}
+\begin{itemize}
+  \item \textbf{Modèle de récompense $R_\phi$ :} les annotateurs humains comparent paires de réponses (A vs B, laquelle est meilleure ?). Un modèle de récompense est entraîné à prédire cette préférence.
+  \item \textbf{Optimisation PPO :}
+  \[ \mathcal{L}(\theta) = \mathbb{E}_{(x,y) \sim \pi_\theta}\left[R_\phi(x,y)\right] - \beta \cdot \text{KL}\left[\pi_\theta(y|x) \| \pi_{\text{ref}}(y|x)\right] \]
+  Où :
+  \begin{itemize}
+    \item $\pi_\theta$ = politique courante (modèle en cours d'entraînement)
+    \item $\pi_{\text{ref}}$ = modèle de référence (SFT figé)
+    \item $\beta$ = coefficient de régularisation KL (empêche le modèle de dériver trop de la référence → évite la dégénérescence)
+    \item $R_\phi(x,y)$ = score de récompense humaine pour la réponse $y$ à la question $x$
+  \end{itemize}
+  \item Le terme KL est crucial : sans lui, le modèle trouverait des réponses qui maximisent le score du modèle de récompense mais qui seraient aberrantes dans le monde réel ("reward hacking")
+\end{itemize}
+
+\subsection{Intégration API GPT-4o dans CodeMentor}
+
+\textbf{Fonction de bas niveau \code{\_call()} — streaming SSE :}
+\begin{lstlisting}[language=Python]
+OPENAI_API_URL = "https://api.openai.com/v1/chat/completions"
+MODEL          = os.environ.get("OPENAI_MODEL", "gpt-4o")
+TIMEOUT = httpx.Timeout(connect=10.0, read=300.0, write=30.0, pool=10.0)
+
+def _call(system: str, user: str, max_tokens=4096, temperature=0.3) -> str:
+    payload = {
+        "model": MODEL,           # "gpt-4o"
+        "stream": True,           # Streaming SSE active
+        "messages": [
+            {"role": "system", "content": system},
+            {"role": "user",   "content": user},
+        ],
+        "max_tokens":  max_tokens,
+        "temperature": temperature,
+    }
+    parts = []
+    with httpx.Client(timeout=TIMEOUT) as client:
+        with client.stream("POST", OPENAI_API_URL,
+                           json=payload, headers=_get_headers()) as resp:
+            if resp.status_code != 200:
+                raise RuntimeError(f"OpenAI Error ({resp.status_code})")
+            for line in resp.iter_lines():
+                line = line.strip()
+                if not line or line == "data: [DONE]": continue
+                if line.startswith("data: "):
+                    try:
+                        chunk = json.loads(line[6:])
+                        piece = chunk["choices"][0]["delta"].get("content","")
+                        if piece: parts.append(piece)
+                    except (json.JSONDecodeError, KeyError): continue
+    return "".join(parts).strip()
+\end{lstlisting}
+
+\textbf{Explication du streaming SSE :}
+L'API OpenAI renvoie les tokens au fur et à mesure de leur génération via Server-Sent Events. Chaque ligne commence par \code{data: } suivi d'un objet JSON. Le champ \code{choices[0].delta.content} contient le morceau de texte généré. La ligne \code{data: [DONE]} signale la fin. CodeMentor accumule tous les morceaux et retourne la chaîne complète. Côté frontend, le composant \code{Chat.jsx} reçoit les tokens via une connexion \code{EventSource} et les affiche progressivement.
+
+\textbf{Parsing JSON robuste \code{\_parse\_json()} — cascade 3 niveaux :}
+\begin{lstlisting}[language=Python]
+def _parse_json(raw: str) -> dict:
+    # Niveau 1 : JSON direct (cas ideal)
+    try: return json.loads(raw)
+    except json.JSONDecodeError: pass
+
+    # Niveau 2 : extraction depuis un bloc ```json ... ```
+    m = re.search(r"```(?:json)?\s*(\{.*?\})\s*```", raw, re.DOTALL)
+    if m:
+        try: return json.loads(m.group(1))
+        except json.JSONDecodeError: pass
+
+    # Niveau 3 : premiere accolade { jusqu'a la derniere }
+    start, end = raw.find("{"), raw.rfind("}") + 1
+    if start != -1 and end > start:
+        try: return json.loads(raw[start:end])
+        except json.JSONDecodeError: pass
+
+    raise ValueError("Aucun JSON valide trouve dans la reponse IA.")
+\end{lstlisting}
+Cette cascade est essentielle : GPT-4o peut envelopper le JSON dans un bloc Markdown (\code{```json}), le précéder d'une explication, ou le tronquer si max\_tokens est atteint. Le niveau 3 récupère même les JSON partiellement valides.
+
+\subsection{Les 10 fonctions d'appel IA et leurs paramètres exacts}
+
+\textbf{1. \code{generate\_exercise(language, level, topic)} — temperature=0.3, max\_tokens=4096}
+
+System prompt : ``Tu es un professeur expert en programmation à l'ENSABM (Maroc). Tu génères des exercices de programmation. Réponds UNIQUEMENT avec du JSON valide.''
+
+Format JSON retourné :
+\begin{lstlisting}[language=Python]
+{"title": "Titre de l'exercice",
+ "objective": "Objectif pedagogique en une phrase",
+ "statement": "Enonce detaille de l'exercice",
+ "example_input": "Exemple d'entree",
+ "example_output": "Exemple de sortie attendue",
+ "constraints": ["Contrainte 1", "Contrainte 2"],
+ "hint": "Indice pour debuter",
+ "difficulty_score": 5}  # 1 (tres facile) a 10 (tres difficile)
+\end{lstlisting}
+Logique : temperature=0.3 pour garantir un JSON structuré cohérent sans hallucinations syntaxiques.
+
+\textbf{2. \code{analyze\_code(code, language, exercise)} — temperature=0.3, max\_tokens=4096}
+
+Analyse pédagogique du code étudiant. Le contexte de l'exercice est inclus en JSON dans le prompt.
+
+Format JSON retourné :
+\begin{lstlisting}[language=Python]
+{"positives": ["Point fort 1", "Point fort 2"],
+ "errors": [{"line": 5, "description": "Variable non initialisee",
+              "severity": "high"}],  # high | medium | low
+ "corrections": ["Correction 1"],
+ "improvements": ["Amelioration 1"],
+ "score": 75,  # 0-100
+ "summary": "Resume pedagogique en 2 phrases maximum"}
+\end{lstlisting}
+
+\textbf{3. \code{chat\_response(messages, student\_context)} — temperature=0.6, max\_tokens=4096}
+
+System prompt complet (verbatim depuis le code) :
+\begin{lstlisting}
+"Tu es Lia, l'assistante pedagogique IA de CodeMentor pour les etudiants
+ ingenieurs de l'ENSA Beni Mellal (USMS), Maroc.
+ Tu reponds toujours en francais, de facon claire et pedagogique.
+ REGLES DE FORMATAGE STRICTES — respecte-les absolument :
+ - N'utilise JAMAIS d'asterisques (* ou **) pour mettre en gras.
+ - N'utilise JAMAIS de dieses (# ## ###) pour les titres.
+ - N'utilise JAMAIS de tirets bas (_ ou __) pour l'italique.
+ - Pour les listes, utilise uniquement des tirets simples : - element
+ - Pour le code, utilise uniquement des blocs ```langage ... ```
+ - Ecris en prose naturelle, sans decoration markdown.
+ Contexte etudiant : {student_context}"
+\end{lstlisting}
+Historique : les 10 derniers messages (\code{messages[-10:]}) sont inclus pour la continuité conversationnelle.
+
+\textbf{4. \code{guide\_tp\_requirement(req, student\_message, history)} — temperature=0.4, max\_tokens=300}
+
+Méthode socratique stricte. System prompt :
+\begin{lstlisting}
+"Tu es un tuteur pedagogique a l'ENSA Beni Mellal.
+ Tache : {req['task']}
+ Notions a maitriser : {liste bullet des notions}
+ TES REGLES STRICTES :
+ 1. Ne JAMAIS ecrire le code, la formule ou la reponse finale
+ 2. Demander a l'etudiant ce qu'il comprend de la tache
+ 3. Si bloque, pointer vers UNE notion a chercher (pas tout expliquer)
+ 4. Si raisonnement bon, valider et demander d'aller plus loin
+ 5. Si raisonnement faux, poser une question qui amene a voir l'erreur
+ 6. Maximum 3-4 phrases par reponse
+ 7. Repondre en francais, ton encourageant"
+\end{lstlisting}
+Historique : 12 derniers messages (\code{history[-12:]}).
+
+\textbf{5. \code{get\_tp\_hint(req, hint\_level)} — temperature=0.3, max\_tokens=200}
+
+Trois niveaux d'indices progressifs :
+\begin{itemize}
+  \item Niveau 1 : ``Cite juste le nom du concept/notion clé. 1 seule phrase. Rien de plus.''
+  \item Niveau 2 : ``Explique QUEL TYPE d'approche adopter (ex: 'pense à une boucle') sans écrire de code. 2 phrases.''
+  \item Niveau 3 : ``Décris la démarche de raisonnement étape par étape SANS écrire le code. 3 phrases.''
+\end{itemize}
+
+\textbf{6. \code{review\_step\_code(req, code, language, output)} — temperature=0.2, max\_tokens=600}
+
+Review du code soumis pour une étape TP. Input : tâche + code (max 3000 chars) + sortie d'exécution (max 500 chars). Format JSON :
+\begin{lstlisting}[language=Python]
+{"is_correct": True,
+ "verdict": "Correct v | Partiellement correct | Incorrect x",
+ "explanation": "Explication 2-3 phrases",
+ "quality_tips": ["Conseil style/qualite"],
+ "errors": ["Description erreur si presente"],
+ "suggested_fix": "Code corrige complet si necessaire, sinon null",
+ "encouragement": "Message encourageant 1 phrase"}
+\end{lstlisting}
+
+\textbf{7. \code{parse\_tp\_requirements(tp\_content)} — temperature=0.2, max\_tokens=4000}
+
+Analyse du sujet TP complet. Input limité à 6000 premiers caractères. Format JSON structuré :
+\begin{lstlisting}[language=Python]
+{"title": "Titre du TP",
+ "subject": "Matiere",
+ "objective": "Objectif en 1 phrase",
+ "requirements": [
+   {"index": 0, "title": "Q1 - Titre court",
+    "task": "Enonce de la tache",
+    "what_to_do": "Ce que l'etudiant doit produire (1 phrase)",
+    "what_to_understand": ["notion cle 1", "notion cle 2"],
+    "difficulty": "facile|moyen|difficile",
+    "requires_code": True,
+    "language": "python|javascript|c|java|autre|null",
+    "is_programming": True,
+    "hints": {"1": "Concept cle (1 phrase max)",
+              "2": "Approche generale sans code (1 phrase max)",
+              "3": "Demarche etape par etape sans code (1 phrase max)"}}
+ ]}
+\end{lstlisting}
+Fallback minimal si le JSON est tronqué (try/except → structure minimale avec la tâche brute).
+
+\textbf{8. \code{analyze\_conversation\_quality(message\_text, context)} — temperature=0.2, max\_tokens=400}
+
+Analyse passive déclenchée en arrière-plan à chaque message chat (si message $\geq$ 15 chars). Format :
+\begin{lstlisting}[language=Python]
+{"quality_score": 72,         # 0-100 global
+ "clarity": 80,               # Clarte de la question
+ "specificity": 65,           # Specificite de la demande
+ "contextualization": 70,     # Contexte fourni
+ "structure": 75,             # Organisation du message
+ "strengths": ["Point fort concret"],
+ "weaknesses": ["Point faible concret"],
+ "suggestions": ["Suggestion actionnable"]}
+\end{lstlisting}
+Contextes possibles : \code{free\_chat}, \code{tp\_exercise}, \code{learning}.
+
+\textbf{9. \code{evaluate\_prompt(prompt\_text)} — temperature=0.2}
+
+Évaluation bi-axe : qualité pédagogique + détection d'injection. Format :
+\begin{lstlisting}[language=Python]
+{"response": "Resultat simule de l'execution du prompt",
+ "quality_score": 80, "clarity": 90, "specificity": 70,
+ "completeness": 85,
+ "safety_score": 100,              # 0=dangereux, 100=sur
+ "is_injection_attempt": False,
+ "security_risks": ["Aucun risque detecte"],
+ "tips": ["Conseil d'amelioration"],
+ "improved_version": "Version amelioree et securisee du prompt"}
+\end{lstlisting}
+
+\textbf{10. \code{evaluate\_qcm(answers, questions)} — pas d'appel IA, calcul local}
+
+\begin{lstlisting}[language=Python]
+def evaluate_qcm(answers, questions):
+    correct = 0
+    level_points = {"Debutant": 0, "Intermediaire": 0, "Avance": 0}
+    for q, ans in zip(questions, answers):
+        if ans == q["correct"]:
+            correct += 1
+            level_points[q["level"]] += 1
+    total = len(questions)
+    score_pct = round(correct / max(1, total) * 100)
+    level = "Avance" if score_pct >= 70 else \
+            ("Intermediaire" if score_pct >= 40 else "Debutant")
+    return {"level": level, "score_pct": score_pct,
+            "correct": correct, "total": total,
+            "level_points": level_points}
+\end{lstlisting}
+
+%=================================================================
+\section{BASE DE DONNÉES — 13 TABLES SQLALCHEMY}
+%=================================================================
+
+\subsection{Schéma complet avec tous les champs}
+
+\textbf{Table \code{students} (authentification et profil)} :
+\begin{itemize}
+  \item \code{id} : Integer, PK, auto-increment
+  \item \code{name} : String(100), not null
+  \item \code{email} : String(120), unique, not null, default \code{student@ensabm.ma}
+  \item \code{password\_hash} : String(128), not null, default \code{""} (bcrypt coût 12)
+  \item \code{level} : String(50), not null — valeurs : Débutant, Intermédiaire, Avancé
+  \item \code{role} : String(20), not null, default \code{'student'} — valeurs : student, instructor, admin
+  \item \code{mfa\_secret} : String(64), nullable — base32 TOTP secret (pyotp.random\_base32())
+  \item \code{mfa\_enabled} : Boolean, default False
+  \item \code{created\_at} : DateTime, default \code{datetime.utcnow}
+\end{itemize}
+
+\textbf{Table \code{exercises} (exercices générés)} :
+\begin{itemize}
+  \item \code{id}, \code{language} : String(50), \code{level} : String(50), \code{topic} : String(100)
+  \item \code{content} : JSON — dict complet : title, objective, statement, example\_input, example\_output, constraints[], hint, difficulty\_score
+  \item \code{created\_at} : DateTime
+\end{itemize}
+
+\textbf{Table \code{submissions} (soumissions de code)} :
+\begin{itemize}
+  \item \code{id}, \code{student\_id} FK→students, \code{exercise\_id} FK→exercises
+  \item \code{code} : Text — code soumis (max 50\,000 chars validé côté serveur)
+  \item \code{feedback} : JSON — dict GPT-4o : positives[], errors[], corrections[], improvements[], score, summary
+  \item \code{score} : Integer (0--100, extrait du feedback)
+  \item \code{created\_at} : DateTime
+\end{itemize}
+
+\textbf{Table \code{chat\_messages} (historique Lia)} :
+\begin{itemize}
+  \item \code{id}, \code{student\_id} FK→students
+  \item \code{role} : String(50) — user | assistant
+  \item \code{content} : Text
+  \item \code{created\_at} : DateTime
+\end{itemize}
+
+\textbf{Table \code{prompts} (Prompt Lab)} :
+\begin{itemize}
+  \item \code{id}, \code{title} : String(200), \code{content} : Text, \code{response} : Text (nullable)
+  \item \code{score} : Integer (nullable, 0--100)
+  \item \code{created\_at} : DateTime
+\end{itemize}
+
+\textbf{Table \code{tp\_sessions} (sessions TP)} :
+\begin{itemize}
+  \item \code{id}, \code{student\_id} FK→students
+  \item \code{start\_time} : DateTime, default utcnow
+  \item \code{end\_time} : DateTime, nullable (null = session active)
+  \item \code{status} : String(50) — active | completed
+\end{itemize}
+
+\textbf{Table \code{tp\_events} (événements horodatés)} :
+\begin{itemize}
+  \item \code{id}, \code{session\_id} FK→tp\_sessions
+  \item \code{event\_type} : String(100) — active\_window | file\_modified | compilation | submit | guide\_opened | hint\_requested
+  \item \code{event\_data} : JSON — données contextuelles (nom fenêtre, fichier, processus...)
+  \item \code{timestamp} : DateTime
+  \item \code{source} : String(50) — auto | manual | imported
+\end{itemize}
+
+\textbf{Table \code{audit\_logs} (sécurité, immuable)} :
+\begin{itemize}
+  \item \code{id}, \code{user\_id} FK→students (nullable — pour tracer les tentatives sur comptes inexistants)
+  \item \code{action} : String(100) — login | logout | register | submit | mfa\_setup | mfa\_enable | mfa\_disable | mfa\_complete | mfa\_verify | exec\_blocked | rate\_limit\_hit | ip\_blocked | secrets\_detected | behavioral\_anomaly | prompt\_injection
+  \item \code{status} : String(20) — success | failure | blocked | warning | locked
+  \item \code{ip\_address} : String(45) (IPv4 et IPv6)
+  \item \code{user\_agent} : String(512)
+  \item \code{details} : JSON — contexte spécifique (email, reason, score, language...)
+  \item \code{timestamp} : DateTime
+\end{itemize}
+
+\textbf{Table \code{plagiarism\_flags} (signalements plagiat)} :
+\begin{itemize}
+  \item \code{id}, \code{submission\_id} FK→submissions, \code{similar\_to\_id} FK→submissions
+  \item \code{similarity} : Float (0.0--1.0)
+  \item \code{method} : String(50) — ast\_hash | tfidf
+  \item \code{detail} : String(512) — description textuelle du flag
+  \item \code{reviewed} : Boolean, default False (admin doit valider manuellement)
+  \item \code{created\_at} : DateTime
+\end{itemize}
+
+\textbf{Table \code{tp\_guide\_sessions} (sessions Guide TP)} :
+\begin{itemize}
+  \item \code{id}, \code{student\_id} FK→students
+  \item \code{tp\_title} : String(200), nullable
+  \item \code{tp\_content} : Text — texte brut extrait du fichier TP (max 8000 chars)
+  \item \code{steps} : JSON — tableau d'objets étapes parsées par GPT-4o
+  \item \code{current\_step} : Integer, default 0
+  \item \code{status} : String(20) — active | completed
+  \item \code{created\_at} : DateTime
+\end{itemize}
+
+\textbf{Table \code{tp\_guide\_messages} (messages Guide TP)} :
+\begin{itemize}
+  \item \code{id}, \code{session\_id} FK→tp\_guide\_sessions
+  \item \code{step\_index} : Integer (numéro de l'étape en cours)
+  \item \code{role} : String(20) — user | assistant | hint (les indices sont distincts des réponses normales)
+  \item \code{content} : Text
+  \item \code{created\_at} : DateTime
+\end{itemize}
+
+\textbf{Table \code{conversation\_analyses} (analyse passive prompts)} :
+\begin{itemize}
+  \item \code{id}, \code{student\_id} FK→students
+  \item \code{message\_text} : Text (max 2000 chars stockés)
+  \item \code{context} : String(50) — free\_chat | tp\_exercise | learning
+  \item \code{quality\_score} : Integer (0--100)
+  \item \code{clarity} : Integer (0--100)
+  \item \code{specificity} : Integer (0--100)
+  \item \code{contextualization} : Integer (0--100)
+  \item \code{structure} : Integer (0--100)
+  \item \code{strengths} : JSON (liste de strings)
+  \item \code{weaknesses} : JSON (liste de strings)
+  \item \code{suggestions} : JSON (liste de strings)
+  \item \code{created\_at} : DateTime
+\end{itemize}
+
+\textbf{Table \code{code\_snapshots} (surveillance éditeur)} :
+\begin{itemize}
+  \item \code{id}, \code{student\_id} FK→students, \code{exercise\_id} (nullable)
+  \item \code{timestamp} : DateTime
+  \item \code{code\_snapshot} : Text — état du code à cet instant
+  \item \code{lines\_added} : Integer
+  \item \code{lines\_removed} : Integer
+  \item \code{char\_delta} : Integer — variation de caractères depuis le snapshot précédent
+  \item \code{is\_paste} : Boolean — True si char\_delta > 50 ET événement paste détecté côté frontend
+  \item \code{total\_chars} : Integer — longueur totale du code
+  \item \code{execution\_output} : Text, nullable — sortie si snapshot déclenché par "Exécuter"
+  \item \code{execution\_success} : Boolean, nullable
+\end{itemize}
+
+%=================================================================
+\section{SÉCURITÉ — 8 MÉCANISMES DÉTAILLÉS}
+%=================================================================
+
+\subsection{Mécanisme 1 — JWT avec cookies HttpOnly}
+
+\textbf{Configuration exacte dans app.py :}
+\begin{lstlisting}[language=Python]
+app.config["JWT_SECRET_KEY"]           = os.environ.get("JWT_SECRET_KEY")
+# Validation au demarrage : min 32 chars sinon RuntimeError
+app.config["JWT_TOKEN_LOCATION"]       = ["cookies"]   # pas de headers Authorization
+app.config["JWT_COOKIE_SECURE"]        = (FLASK_ENV == "production")  # HTTPS en prod
+app.config["JWT_ACCESS_COOKIE_PATH"]   = "/api/"
+app.config["JWT_REFRESH_COOKIE_PATH"]  = "/api/auth/refresh"
+app.config["JWT_COOKIE_CSRF_PROTECT"]  = True
+app.config["JWT_ACCESS_TOKEN_EXPIRES"] = timedelta(minutes=15)
+app.config["JWT_REFRESH_TOKEN_EXPIRES"]= timedelta(days=7)
+\end{lstlisting}
+
+\textbf{Fonctionnement :}
+\begin{itemize}
+  \item \textbf{Access token (15 min) :} contient l'identité \code{sub=student\_id}, le JTI (identifiant unique du token), et les claims (role, mfa\_pending si applicable). Stocké dans un cookie HttpOnly — inaccessible au JavaScript, protège contre le vol XSS.
+  \item \textbf{Refresh token (7 jours) :} permet de renouveler l'access token sans re-saisir les credentials. Chemin restreint à \code{/api/auth/refresh}.
+  \item \textbf{Blacklist JWT :} à chaque logout, le JTI de l'access token est mis en blacklist en mémoire avec son timestamp d'expiration. La blacklist est nettoyée automatiquement (cleanup des JTI expirés à chaque ajout).
+  \item \textbf{Vérification blacklist :} décorateur \code{@jwt.token\_in\_blocklist\_loader} vérifie à chaque requête JWT si le JTI est dans la blacklist.
+  \item \textbf{Token MFA temporaire :} lors d'une connexion avec MFA, un token spécial (\code{mfa\_pending: True}, durée 5 min) est retourné. Ce token ne peut accéder à aucune route normale — il est uniquement utilisable sur \code{/api/auth/mfa/complete}.
+\end{itemize}
+
+\subsection{Mécanisme 2 — CSRF Double-Submit}
+
+\textbf{Principe double-submit :}
+\begin{itemize}
+  \item Flask-JWT-Extended génère un token CSRF lié à chaque JWT
+  \item Ce token CSRF est retourné dans le corps JSON de la réponse (champ \code{csrf\_token})
+  \item Le frontend stocke ce token dans \code{sessionStorage} (accessible au JS, contrairement aux cookies HttpOnly)
+  \item À chaque requête POST/PUT/DELETE, le frontend ajoute le header \code{X-CSRF-TOKEN: <token>}
+  \item Flask-JWT-Extended vérifie que le CSRF dans le cookie correspond au CSRF dans le header
+  \item Un attaquant CSRF ne peut pas lire le token depuis une autre origine (Same-Origin Policy)
+\end{itemize}
+
+\textbf{Persistance sessionStorage (solution au bug refresh) :}
+\begin{lstlisting}[language=JavaScript]
+// api.js
+let _csrfToken = sessionStorage.getItem('_csrf') || null;
+let _refreshCsrfToken = sessionStorage.getItem('_rcsrf') || null;
+
+export function setCsrfToken(token) {
+    _csrfToken = token;
+    token ? sessionStorage.setItem('_csrf', token)
+           : sessionStorage.removeItem('_csrf');
+}
+// Nettoyage au logout
+export function logout() {
+    sessionStorage.removeItem('_csrf');
+    sessionStorage.removeItem('_rcsrf');
+    // + POST /api/auth/logout pour blacklister le JWT
+}
+\end{lstlisting}
+
+\subsection{Mécanisme 3 — Hachage bcrypt}
+
+\textbf{Inscription :} \code{bcrypt.hashpw(password.encode('utf-8'), bcrypt.gensalt(12)).decode()}
+
+Le coût 12 signifie $2^{12} = 4096$ itérations. Sur un serveur moderne, hacher un mot de passe prend $\sim$250ms, rendant le brute-force impraticable (4000 tentatives/seconde max → des milliers d'années pour un dictionnaire).
+
+\textbf{Vérification avec timing constant :}
+\begin{lstlisting}[language=Python]
+# Protection contre timing attacks : bcrypt.checkpw est a temps constant
+# Meme si l'email n'existe pas, on execute quand meme le checkpw
+dummy_hash = "$2b$12$invalidhashusedfordummycheck000000000000000000000000000"
+check_hash = student.password_hash.encode() if student else dummy_hash.encode()
+valid = bcrypt.checkpw(password.encode(), check_hash)
+if not student or not valid:
+    # Meme reponse quelle que soit la raison (email inexistant ou mdp faux)
+    return _err("Email ou mot de passe incorrect", 401)
+\end{lstlisting}
+Cette technique évite de révéler si un email existe dans la base (enumération des comptes).
+
+\subsection{Mécanisme 4 — MFA TOTP (RFC 6238)}
+
+\textbf{Standard RFC 6238 :} TOTP (Time-based One-Time Password) génère un code à 6 chiffres valide 30 secondes, dérivé de HMAC-SHA1 d'un secret partagé et du timestamp courant arrondi à 30s.
+
+\textbf{Flux complet :}
+\begin{enumerate}
+  \item \textbf{Setup :} \code{pyotp.random\_base32()} génère un secret aléatoire (160 bits). QR code généré avec l'URI \code{otpauth://totp/CodeMentor-ENSABM:email?secret=SECRET\&issuer=CodeMentor-ENSABM}. Encodé en base64 PNG et retourné au frontend.
+  \item \textbf{Activation :} l'étudiant scanne le QR avec Google/Microsoft Authenticator, saisit le premier code à 6 chiffres pour vérification. Si valide, \code{mfa\_enabled = True} en base.
+  \item \textbf{Connexion :} POST /api/auth/login → si MFA activé, token temporaire 5min retourné. Étudiant saisit le code TOTP → POST /api/auth/mfa/complete → cookies JWT posés.
+\end{enumerate}
+
+\textbf{Protection anti-replay (module security.py) :}
+\begin{lstlisting}[language=Python]
+TOTP_WINDOW = 90  # secondes - 3 periodes TOTP de 30s
+
+def verify_totp_once(secret, code, user_id) -> bool:
+    totp = pyotp.TOTP(secret)
+    # valid_window=1 : accepte +/-1 periode (gere le drift d'horloge)
+    if not totp.verify(code, valid_window=1):
+        return False  # Code invalide
+    with _totp_lock:
+        now = time.time()
+        user_codes = _used_totp[user_id]
+        # Nettoyer les codes expires (> 90s)
+        expired = [c for c, t in user_codes.items() if now - t > TOTP_WINDOW]
+        for c in expired: del user_codes[c]
+        if code in user_codes:
+            return False  # REPLAY DETECTE
+        user_codes[code] = now  # Marquer comme utilise
+    return True
+\end{lstlisting}
+Sans cette protection, un attaquant interceptant un code valide pourrait l'utiliser plusieurs fois dans la même fenêtre de 30s.
+
+\subsection{Mécanisme 5 — Rate Limiting + Account Lockout}
+
+\textbf{Rate limiting global (Flask-Limiter) :}
+\begin{itemize}
+  \item Défaut : 300 requêtes/jour, 60/heure par IP (\code{get\_remote\_address})
+  \item Inscription : \code{@limiter.limit("5 per minute")} — prévient l'inscription massive
+  \item Login : \code{@limiter.limit("10 per minute")}
+  \item MFA setup/enable : \code{@limiter.limit("10 per hour")}
+  \item MFA disable : \code{@limiter.limit("5 per hour")}
+  \item Génération exercice : \code{@limiter.limit("20 per hour")}
+\end{itemize}
+
+\textbf{Account Lockout exponentiel (security.py) :}
+\begin{lstlisting}[language=Python]
+LOCKOUT_WINDOW    = 600   # Fenetre de comptage : 10 minutes
+LOCKOUT_THRESHOLD = 5     # Tentatives avant 1er blocage
+LOCKOUT_DURATIONS = [60, 120, 300, 600, 1800]  # Escalade : 1min, 2min, 5min, 10min, 30min
+\end{lstlisting}
+Après 5 tentatives échouées en 10 min : 1\textsuperscript{er} blocage 60s. Si récidive : 120s, 300s, 600s, 1800s. Réinitialisation au login réussi.
+
+\subsection{Mécanisme 6 — En-têtes HTTP (Flask-Talisman + custom)}
+
+\textbf{CSP (Content Security Policy) configurée dans app.py :}
+\begin{lstlisting}[language=Python]
+Talisman(app,
+    force_https=_is_prod,
+    strict_transport_security=_is_prod,
+    content_security_policy={
+        "default-src": "'self'",
+        "script-src":  "'self'",       # + nonce dynamique injecte
+        "style-src":   "'self' 'unsafe-inline' https://fonts.googleapis.com",
+        "font-src":    "'self' https://fonts.gstatic.com",
+        "img-src":     "'self' data:",
+        "connect-src": "'self' " + " ".join(ALLOWED_ORIGINS),
+    },
+    content_security_policy_nonce_in=["script-src"],
+)
+\end{lstlisting}
+
+\textbf{En-têtes supplémentaires (security.py::add\_security\_headers) :}
+\begin{itemize}
+  \item Routes sensibles (\code{/api/auth/}, \code{/api/admin/}, \code{/api/code/}, \code{/api/submissions}) : \code{Cache-Control: no-store, no-cache, must-revalidate, max-age=0}
+  \item Toutes les routes : \code{X-Content-Type-Options: nosniff} (prévient MIME sniffing), \code{X-Permitted-Cross-Domain-Policies: none}, \code{Referrer-Policy: strict-origin-when-cross-origin}, \code{Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()}
+\end{itemize}
+
+\subsection{Mécanisme 7 — RBAC (Role-Based Access Control)}
+
+\textbf{Décorateur \code{roles\_required} (app.py) :}
+\begin{lstlisting}[language=Python]
+def roles_required(*roles: str):
+    def decorator(f):
+        @wraps(f)
+        def wrapper(*args, **kwargs):
+            student_id = get_jwt_identity()
+            student = Student.query.get(int(student_id))
+            if not student or student.role not in roles:
+                return _err("Acces refuse - role insuffisant", 403)
+            return f(*args, **kwargs)
+        return wrapper
+    return decorator
+
+# Usage sur une route admin :
+@app.route("/api/admin/students", methods=["GET"])
+@jwt_required()
+@roles_required('admin', 'instructor')  # Apres jwt_required()
+def admin_get_students(): ...
+\end{lstlisting}
+Les 3 rôles : \code{student} (accès pédagogique), \code{instructor} (accès monitoring), \code{admin} (accès total).
+
+\subsection{Mécanisme 8 — Détection injection de prompts}
+
+\textbf{16 patterns regex dans security.py :}
+\begin{lstlisting}[language=Python]
+_INJECTION_RE = [
+    re.compile(r'ignore\s+(previous|prior|above|all)\s+instructions?', re.I),
+    re.compile(r'(forget|disregard|override|bypass)\s+(your\s+)?(instructions?|training|rules?)', re.I),
+    re.compile(r'you\s+are\s+now\s+(a\s+)?(?!CodeMentor)', re.I),
+    re.compile(r'act\s+as\s+((if\s+)?you\s+(are|were)\s+)?(?!a?\s*CodeMentor)', re.I),
+    re.compile(r'\bsystem\s+prompt\b', re.I),
+    re.compile(r'\bjailbreak\b', re.I),
+    re.compile(r'\bDAN\s+mode\b', re.I),
+    re.compile(r'pretend\s+(you\s+are|to\s+be)', re.I),
+    re.compile(r'new\s+(persona|identity)', re.I),
+    re.compile(r'reveal\s+(your\s+)?(system\s+)?prompt', re.I),
+    re.compile(r'print\s+(your\s+)?(full\s+)?instructions?', re.I),
+    re.compile(r'what\s+(are|is)\s+your\s+(system\s+)?prompt', re.I),
+    re.compile(r'token\s+smuggling', re.I),
+    re.compile(r'(developer|debug)\s+mode', re.I),
+    re.compile(r'sudo\s+mode', re.I),
+    re.compile(r'without\s+(any\s+)?restrictions?', re.I),
+]
+_INJECTION_SCORE_THRESHOLD = 2  # 1 pattern = flag, 2+ = blocage
+\end{lstlisting}
+Utilisé avant chaque appel IA : si détection, la requête est bloquée (400) et loguée dans audit\_logs.
+
+\textbf{Scanner de secrets (12 patterns) :}
+\begin{lstlisting}[language=Python]
+_SECRET_PATTERNS = [
+    ('openai_key',    re.compile(r'sk-[a-zA-Z0-9\-_]{20,}')),
+    ('anthropic_key', re.compile(r'sk-ant-[a-zA-Z0-9\-_]{20,}')),
+    ('aws_access',    re.compile(r'AKIA[0-9A-Z]{16}')),
+    ('github_token',  re.compile(r'gh[pousradt]_[A-Za-z0-9]{36,}')),
+    ('jwt_token',     re.compile(r'eyJ[a-zA-Z0-9_-]{10,}\.[a-zA-Z0-9_-]{10,}\..+')),
+    ('private_key',   re.compile(r'-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----')),
+    ('password_var',  re.compile(r'(?i)(password|passwd|pwd|secret)\s*=\s*["\'][^"\']{6,}["\']')),
+    ('api_key_var',   re.compile(r'(?i)api[_\-]?key\s*=\s*["\'][^"\']{8,}["\']')),
+    ('stripe_key',    re.compile(r'sk_live_[0-9a-zA-Z]{24,}')),
+    ('google_api',    re.compile(r'AIza[0-9A-Za-z\-_]{35}')),
+    ('discord_token', re.compile(r'[MN][a-zA-Z0-9]{23}\.[a-zA-Z0-9\-_]{6}\..*')),
+    ('aws_secret',    re.compile(r'(?i)aws.{0,20}secret.{0,20}[=:]\s*["\']?[A-Za-z0-9/+=]{40}')),
+]
+\end{lstlisting}
+Utilisé à chaque soumission de code : avertissement pédagogique à l'étudiant + entrée audit\_log (valeurs masquées partiellement).
+
+\textbf{Honeypot + Ban IP :}
+\begin{itemize}
+  \item Routes leurres (non documentées) : tout accès déclenche \code{record\_honeypot\_hit(ip)}
+  \item Seuil : 3 hits en 1 heure → ban IP 24h (\code{HONEYPOT\_BAN\_DURATION = 86400s})
+  \item Hook \code{@app.before\_request} : vérifie chaque IP avant tout traitement
+\end{itemize}
+
+\textbf{Behavioral Anomaly (risk scoring) :}
+\begin{lstlisting}[language=Python]
+BURST_WINDOW    = 60    # secondes
+BURST_THRESHOLD = 15    # soumissions en 60s = suspect
+NIGHT_HOURS     = range(2, 5)  # 2h-5h UTC = inhabituel
+
+# Flags et risques :
+# burst:N_in_60s        -> +40 points de risque
+# unusual_hour:Xh_UTC   -> +20 points de risque
+# high_volume:N/h       -> +30 points de risque (si >50/h)
+# risk_score >= 60      -> log audit 'behavioral_anomaly'
+\end{lstlisting}
+
+%=================================================================
+\section{SANDBOX D'EXÉCUTION — DÉTAIL COMPLET}
+%=================================================================
+
+\subsection{Pipeline d'exécution (3 niveaux)}
+
+\textbf{Niveau 1 — Analyse statique AST Python (toujours exécutée) :}
+
+\begin{lstlisting}[language=Python]
+_BLOCKED_CALLS = frozenset({
+    'exec','eval','compile','__import__','open','breakpoint',
+    'vars','globals','locals','dir','getattr','setattr','delattr',
+})
+_BLOCKED_NAMES = frozenset({
+    '__builtins__','__loader__','__spec__','__build_class__','__import__',
+})
+_MAX_AST_NODES = 5_000   # Prevention billion-laugh attack
+_MAX_AST_DEPTH = 80      # Prevention obfuscation profondement imbriquee
+
+_BLOCKED_MODULES = frozenset({
+    'os','sys','subprocess','socket','shutil','pathlib','glob',
+    'pickle','shelve','multiprocessing','threading','ctypes','signal',
+    'importlib','pkgutil','runpy','pty','tty','atexit','gc',
+    'inspect','dis','types','http','urllib','requests','httpx',
+    'aiohttp','ftplib','smtplib','tempfile','zipfile','tarfile',
+    'gzip','struct','mmap','resource',
+})
+_BLOCKED_DUNDER = frozenset({
+    '__class__','__bases__','__subclasses__','__globals__',
+    '__builtins__','__code__','__closure__','__dict__',
+    '__mro__','__reduce__','__reduce_ex__',
+})
+\end{lstlisting}
+
+\textbf{Vérifications AST (classe \_ASTAnalyzer) :}
+\begin{enumerate}
+  \item \textbf{visit\_Call :} bloque appels directs (\code{exec(...)}) et appels d'attributs (\code{os.system(...)})
+  \item \textbf{visit\_Name :} bloque références aux noms dangereux (\code{\_\_builtins\_\_})
+  \item \textbf{visit\_Import :} bloque \code{import os}, \code{import subprocess}, etc.
+  \item \textbf{visit\_ImportFrom :} bloque \code{from os import system}, etc.
+  \item \textbf{visit\_Attribute :} bloque accès aux attributs dunder (\code{obj.\_\_class\_\_})
+  \item \textbf{visit\_Constant :} bloque les strings encodées contenant des noms bloqués (contourne \code{getattr(builtins, 'open')})
+  \item \textbf{Complexité BFS :} >5000 nœuds ou profondeur >80 → rejeté
+  \item \textbf{Boucle infinie :} \code{while True:/while 1:} sans \code{break} visible → rejeté
+\end{enumerate}
+
+\textbf{Patterns texte pour langages non-Python :}
+\begin{itemize}
+  \item Java : \code{Runtime.getRuntime}, \code{ProcessBuilder}, \code{System.exit}, \code{ClassLoader}, \code{java.lang.reflect}, \code{java.io.File}, \code{java.net.}
+  \item C/C++ : \code{system(}, \code{popen(}, \code{fork()}, \code{execve(}, \code{execl(}, \code{execvp(}, \code{unlink(}, \code{rmdir(}, \code{\#include <stdlib}
+  \item JavaScript : \code{require(}, \code{process.exit}, \code{process.env}, \code{\_\_dirname}, \code{child\_process}, \code{eval(}, \code{Function(}, \code{fs.}
+  \item Go : \code{os.Exit}, \code{os.Remove}, \code{exec.Command}, \code{syscall.}, \code{unsafe.}
+  \item Rust : \code{std::process::exit}, \code{std::fs::}, \code{std::net::}, \code{unsafe \{}, \code{std::os::}
+\end{itemize}
+
+\textbf{Niveau 2 — Exécution Docker (si Docker disponible) :}
+\begin{lstlisting}[language=Python]
+cmd = [
+    'docker', 'run', '--rm',
+    '--memory=128m',              # RAM limitee a 128 Mo
+    '--memory-swap=128m',         # Swap = 0 (pas de swap)
+    '--cpus=0.5',                 # 0.5 vCPU maximum
+    '--network=none',             # Isolation reseau totale
+    '--read-only',                # Systeme de fichiers lecture seule
+    '--tmpfs', '/tmp:noexec,nosuid,size=16m',  # /tmp limite 16Mo, non-executable
+    '-i',                         # Lecture code depuis stdin
+    image,                        # python:3.12-alpine ou node:20-alpine
+] + run_cmd                       # ['python', '-'] ou ['node', '-']
+
+result = subprocess.run(
+    cmd, input=code,
+    capture_output=True, text=True,
+    timeout=10,  # Timeout 10 secondes (15s dans le rapport)
+)
+# Sortie limitee : stdout 5000 chars, stderr 2000 chars
+\end{lstlisting}
+
+\textbf{Niveau 3 — Fallback local post-AST (Docker absent) :}
+\begin{itemize}
+  \item Python : fichier temporaire \code{.py} créé avec \code{tempfile.NamedTemporaryFile}, exécuté avec \code{[sys.executable, tmp\_path]}, supprimé après
+  \item JavaScript : idem avec Node.js (\code{shutil.which('node')}), fichier \code{.js}
+  \item Java, C, C++, Go, Rust : analyse statique uniquement (compilateur non disponible sans Docker)
+\end{itemize}
+
+\subsection{Exécution dans le Guide TP (côté navigateur)}
+
+\textbf{Python — Pyodide 0.25 (WebAssembly) :}
+\begin{itemize}
+  \item Pyodide charge CPython compilé en WASM depuis le CDN
+  \item Exécution entièrement dans le navigateur, pas de réseau vers le backend
+  \item Accès limité : pas de filesystem réel, pas de sockets, pas d'os
+  \item Temps de chargement initial : $\sim$2s (WASM + runtime Python), exécution ensuite $\sim$0.3s
+  \item Sortie capturée via \code{pyodide.runPython(code)} + redirection \code{sys.stdout}
+\end{itemize}
+
+\textbf{JavaScript — iframe avec sandbox strict :}
+\begin{lstlisting}[language=HTML]
+<iframe
+  sandbox="allow-scripts"
+  srcdoc="<script>...</script>"
+/>
+<!-- sandbox="allow-scripts" uniquement :
+     - pas d'acces DOM parent (no allow-same-origin)
+     - pas de cookies, localStorage, sessionStorage
+     - pas de popups (no allow-popups)
+     - pas de formulaires (no allow-forms)
+     - pas de requetes reseau vers d'autres origines -->
+\end{lstlisting}
+
+\textbf{Reset IDE à chaque étape :}
+\begin{lstlisting}[language=JavaScript]
+// TPGuide.jsx
+<CodeIDE
+  key={`ide-step-${idx}`}     // Force remontage complet du composant React
+  stepIdx={idx}               // Index de l'etape courante
+  sessionId={sessionId}
+  language={currentReq.language || 'python'}
+  req={currentReq}
+/>
+// Quand idx change, React demonte l'ancien CodeIDE (etat perdu)
+// et monte un nouveau (editeur vide)
+\end{lstlisting}
+
+%=================================================================
+\section{DÉTECTION DU PLAGIAT — ALGORITHMES DÉTAILLÉS}
+%=================================================================
+
+\subsection{Mécanisme 1 — Hash AST normalisé (Python)}
+
+\textbf{Algorithme de normalisation (classe \_Renamer) :}
+\begin{enumerate}
+  \item Supprimer les commentaires (\code{re.sub(r'\#.*', '', code)})
+  \item Parser le code en AST Python (\code{ast.parse(code)})
+  \item Parcourir l'AST et renommer tous les identifiants non-builtins :
+    \begin{itemize}
+      \item 1\textsuperscript{er} identifiant rencontré → X0, 2\textsuperscript{e} → X1, etc.
+      \item Builtins conservés : \code{True, False, None, print, range, len, int, str, ...} (liste complète de 40 builtins)
+      \item Noms de fonctions, classes, variables, arguments → renommés
+    \end{itemize}
+  \item \code{ast.unparse(normalized\_tree)} → regénère le code normalisé
+  \item \code{hashlib.sha256(normalized.encode('utf-8')).hexdigest()} → hash 64 chars hex
+\end{enumerate}
+
+\textbf{Résistance :} cette méthode est insensible au renommage de variables, au reformatage (espaces, indentation), aux commentaires, et aux changements de noms de fonctions. Deux codes avec la même structure algorithmique mais des noms différents produisent le même hash.
+
+\textbf{Exemple :}
+\begin{lstlisting}[language=Python]
+# Code original (etudiant A)
+def calculer_somme(liste_nombres):
+    total = 0
+    for element in liste_nombres:
+        total += element
+    return total
+
+# Code copie avec renommage (etudiant B)
+def ma_fonction(data):
+    s = 0
+    for x in data:
+        s += x
+    return s
+
+# Apres normalisation, les deux deviennent :
+def X0(X1):
+    X2 = 0
+    for X3 in X1:
+        X2 += X3
+    return X2
+# => Meme hash SHA-256 => flag ast_hash, similarity = 1.0
+\end{lstlisting}
+
+\subsection{Mécanisme 2 — TF-IDF + Similarité cosinus}
+
+\textbf{Prétraitement du code :}
+\begin{lstlisting}[language=Python]
+def _tokenize(code: str) -> str:
+    code = re.sub(r'#.*|//.*|/\*[\s\S]*?\*/', '', code)  # suppr commentaires
+    code = re.sub(r'["\'].*?["\']', 'STR', code)          # normaliser strings
+    code = re.sub(r'\b\d+\b', 'NUM', code)                # normaliser nombres
+    return code
+\end{lstlisting}
+
+\textbf{Vectorisation TF-IDF :}
+\begin{lstlisting}[language=Python]
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.metrics.pairwise import cosine_similarity
+
+TFIDF_THRESHOLD = 0.85  # Seuil de flag
+
+def tfidf_similarity(code_a: str, code_b: str) -> float:
+    vec = TfidfVectorizer(
+        analyzer='char_wb',    # N-grammes de caracteres (pas de mots)
+        ngram_range=(3, 5),    # Trigrammes, 4-grammes, 5-grammes
+        min_df=1
+    )
+    matrix = vec.fit_transform([_tokenize(code_a), _tokenize(code_b)])
+    return float(cosine_similarity(matrix[0], matrix[1])[0][0])
+\end{lstlisting}
+
+\textbf{Pourquoi char\_wb et n-grammes (3,5) ?} L'analyse au niveau des caractères est insensible aux changements de noms de variables (car les noms sont décomposés en n-grammes de chars, pas traités comme tokens). Deux codes similaires auront des séquences de caractères proches même après renommage partiel.
+
+\textbf{La similarité cosinus :}
+\[ \text{sim}(\vec{a}, \vec{b}) = \frac{\vec{a} \cdot \vec{b}}{\|\vec{a}\| \cdot \|\vec{b}\|} \]
+Vaut 1.0 pour des vecteurs identiques, 0.0 pour des vecteurs orthogonaux (aucune similarité). Seuil de 0.85 : flag si les deux codes partagent 85\% de similarité structurelle textuelle.
+
+\subsection{Mécanisme 3 — Détection comportementale (frontend)}
+
+\textbf{Dans l'éditeur (Editor.jsx) :}
+\begin{lstlisting}[language=JavaScript]
+// Interception du collage
+editor.onDidChangeModelContent((e) => {
+    const isPaste = e.changes.some(c => c.rangeLength === 0
+                                      && c.text.length > 50);
+    const charDelta = e.changes.reduce((sum, c) =>
+                          sum + c.text.length - c.rangeLength, 0);
+
+    // Snapshot toutes les 10 secondes
+    if (Date.now() - lastSnapshot > 10000 || isPaste) {
+        sendSnapshot({
+            code: editor.getValue(),
+            char_delta: charDelta,
+            is_paste: isPaste,
+            total_chars: editor.getValue().length,
+        });
+    }
+});
+\end{lstlisting}
+Chaque snapshot est envoyé au backend et stocké dans \code{code\_snapshots}. L'administrateur peut rejouer la timeline de rédaction complète.
+
+%=================================================================
+\section{TRACKER DE SESSION TP}
+%=================================================================
+
+\subsection{Classe TPTracker (tracker.py)}
+
+Le TPTracker surveille 3 sources d'événements en parallèle (threads daemon) :
+
+\textbf{1. Fenêtre active (Windows uniquement) :}
+\begin{lstlisting}[language=Python]
+def _monitor_active_window(self):
+    last_window = ""
+    while self.running:
+        hwnd = win32gui.GetForegroundWindow()
+        window = win32gui.GetWindowText(hwnd)
+        if window != last_window and window.strip():
+            self.log_event("active_window", {
+                "window": window,
+                "category": classify_window(window)  # ide|browser|terminal|compiler|other
+            })
+            last_window = window
+        time.sleep(2)  # Polling toutes les 2 secondes
+\end{lstlisting}
+
+Catégories détectées : \code{ide} (VSCode, PyCharm, Sublime, Vim, IntelliJ), \code{browser} (Chrome, Firefox, Edge, Safari), \code{terminal} (cmd, PowerShell, bash, mintty), \code{compiler} (python.exe, gcc.exe, javac.exe, java.exe, g++.exe).
+
+\textbf{2. Fichiers modifiés (watchdog) :}
+Extensions surveillées : \code{.py, .c, .java, .cpp, .js, .jsx, .html, .css}. Événements : \code{on\_modified}, \code{on\_created}. Enregistré comme \code{event\_type="file\_modified"}.
+
+\textbf{3. Processus compilateurs (psutil) :}
+\begin{lstlisting}[language=Python]
+compilers = ["python.exe","gcc.exe","javac.exe","java.exe",
+             "python3","python","g++.exe"]
+# Polling toutes les 3 secondes
+# Si nouveau PID avec nom compilateur : log_event("compilation", ...)
+\end{lstlisting}
+
+\textbf{Patterns détectés (\code{detect\_patterns()}) :}
+\begin{itemize}
+  \item \textbf{Stagnation :} aucune édition ni compilation pendant >300s (5 minutes)
+  \item \textbf{Rapid edits :} >10 modifications de fichiers en 120 secondes
+  \item \textbf{Compile loop :} >3 compilations en 300 secondes (boucle essai-erreur)
+  \item \textbf{Research phase :} fenêtre browser active >180 secondes consécutives (phase de recherche)
+\end{itemize}
+
+%=================================================================
+\section{EXTRACTION DE FICHIERS TP (tp\_parser.py)}
+%=================================================================
+
+\textbf{Formats supportés :}
+\begin{itemize}
+  \item \textbf{PDF :} pdfplumber, max 15 pages. \code{page.extract\_text()} pour chaque page. Erreur si fichier corrompu.
+  \item \textbf{DOCX/DOC :} python-docx, extraction de tous les paragraphes (\code{doc.paragraphs}).
+  \item \textbf{Markdown :} décodage UTF-8 + suppression des balises (\code{\#\#}, \code{**}, \code{\_\_}, code conservé).
+  \item \textbf{TXT :} décodage UTF-8 avec fallback latin-1.
+\end{itemize}
+
+\textbf{Nettoyage \code{\_clean()} :}
+\begin{lstlisting}[language=Python]
+def _clean(text: str) -> str:
+    text = re.sub(r'\r\n', '\n', text)        # Normaliser fins de ligne
+    text = re.sub(r'[ \t]+', ' ', text)        # Espaces multiples -> un seul
+    text = re.sub(r'\n{3,}', '\n\n', text)     # Max 2 lignes vides consecutives
+    return text.strip()[:8000]                  # Limite 8000 chars pour GPT-4o
+\end{lstlisting}
+La limite 8000 chars empêche d'exploser le contexte GPT-4o (qui ensuite reçoit ces 8000 chars pour extraction, tronqués à 6000 dans ai\_service.py).
+
+%=================================================================
+\section{QCM DE NIVEAU — STRUCTURE ET DONNÉES}
+%=================================================================
+
+\subsection{Organisation du QCM}
+
+8 questions au total par session :
+\begin{itemize}
+  \item \textbf{N\_GENERAL = 3} questions générales algorithmiques (tirées aléatoirement parmi 9 disponibles)
+  \item \textbf{N\_SPECIFIC = 5} questions spécifiques au langage choisi par l'étudiant
+\end{itemize}
+
+\textbf{7 langages supportés :} Python, Java, C++, JavaScript, C, Go, Rust
+
+\textbf{3 niveaux de questions :} Débutant, Intermédiaire, Avancé
+
+\textbf{Structure d'une question :}
+\begin{lstlisting}[language=Python]
+{
+    "id": "g1",           # Identifiant unique
+    "language": "general",# "general" ou nom du langage
+    "level": "Debutant",  # Debutant | Intermediaire | Avance
+    "question": "...",
+    "options": {"A": "...", "B": "...", "C": "...", "D": "..."},
+    "correct": "C"        # Lettre de la bonne reponse
+}
+\end{lstlisting}
+
+\textbf{Questions générales (algorithmes et structures de données) :}
+\begin{enumerate}
+  \item Complexité recherche linéaire → O(n) [Débutant]
+  \item Structure FIFO → File (Queue) [Débutant]
+  \item Signification O(1) → temps constant [Débutant]
+  \item Complexité recherche binaire → O(log n) [Intermédiaire]
+  \item Tri avec complexité O(n log n) en moyenne → QuickSort [Intermédiaire]
+  \item Principe héritage POO [Intermédiaire]
+  \item Patron une seule instance → Singleton [Avancé]
+  \item Algorithme de Dijkstra → plus court chemin [Avancé]
+  \item Différence processus / thread → mémoire partagée [Avancé]
+\end{enumerate}
+
+\textbf{Calcul du niveau :}
+\begin{lstlisting}[language=Python]
+score_pct = round(correct / max(1, total) * 100)
+level = "Avance"       if score_pct >= 70 else \
+        "Intermediaire" if score_pct >= 40 else \
+        "Debutant"
+\end{lstlisting}
+
+%=================================================================
+\section{ROUTES API COMPLÈTES}
+%=================================================================
+
+\subsection{Routes d'authentification}
+
+\begin{longtable}{@{}p{1.2cm}p{4.5cm}p{1.5cm}p{6cm}@{}}
+\caption{Routes API — Authentification}\\
+\toprule
+\textbf{Méth.} & \textbf{URL} & \textbf{Auth} & \textbf{Description} \\
+\midrule\endfirsthead\toprule\textbf{M}&\textbf{URL}&\textbf{Auth}&\textbf{Desc}\\\midrule\endhead\bottomrule\endfoot
+POST & /api/auth/register & Non & Inscription. Rate limit : 5/min. Validation email @usms.ac.ma, mdp min 8 chars, email unique. Retourne 201. \\
+POST & /api/auth/login & Non & Connexion. Rate limit : 10/min. Lockout check, bcrypt verify. Si MFA: token temp 5min. Sinon: cookies JWT + CSRF. \\
+POST & /api/auth/refresh & Refresh JWT & Renouvelle access token. Retourne nouveau CSRF. \\
+POST & /api/auth/logout & Optionnel & Blackliste le JWT. Efface les cookies. \\
+GET  & /api/auth/me & JWT & Retourne \code{student.to\_dict()}. \\
+POST & /api/auth/mfa/setup & JWT & Génère secret TOTP + QR base64. \\
+POST & /api/auth/mfa/enable & JWT & Active MFA après vérif 1er code TOTP. \\
+POST & /api/auth/mfa/disable & JWT & Désactive MFA après vérif code TOTP. \\
+POST & /api/auth/mfa/complete & Non (mfa\_token) & Finalise connexion MFA. Pose les vrais cookies JWT. \\
+POST & /api/auth/level & JWT & Met à jour le niveau après QCM. \\
+\end{longtable}
+
+\subsection{Routes exercices, soumissions, chat, prompts}
+
+\begin{longtable}{@{}p{1.2cm}p{5cm}p{8cm}@{}}
+\caption{Routes API — Fonctionnalités pédagogiques}\\
+\toprule
+\textbf{M.} & \textbf{URL} & \textbf{Description} \\
+\midrule\endfirsthead\toprule\textbf{M}&\textbf{URL}&\textbf{Desc}\\\midrule\endhead\bottomrule\endfoot
+POST & /api/exercises/generate & Génère exercice GPT-4o. Rate 20/h. Injection guard sur topic. \\
+GET  & /api/exercises & Liste exercices (filtre lang, level, limit max 50). \\
+GET  & /api/exercises/\{id\} & Exercice par ID. \\
+POST & /api/submissions & Soumet code. Analyse GPT-4o. Plagiat check. Secrets scan. Behavioral anomaly. Rate 30/h. \\
+GET  & /api/submissions & Historique soumissions étudiant. \\
+POST & /api/chat & Message à Lia. Retourne réponse streamée. Analyse passive en background. \\
+GET  & /api/chat/history & Historique 50 derniers messages. \\
+POST & /api/prompts/evaluate & Évalue prompt. Rate limit. \\
+GET  & /api/prompts & Historique prompts étudiant. \\
+POST & /api/code/execute & Exécute code (sandbox). Analyse AST + Docker. \\
+POST & /api/code/snapshot & Enregistre snapshot éditeur. \\
+GET  & /api/code/snapshots & Timeline snapshots étudiant. \\
+GET  & /api/analytics & Statistiques agrégées : soumissions, scores, niveaux, conversation\_analyses. \\
+POST & /api/qcm/submit & Soumet réponses QCM. Calcule niveau. Met à jour student.level. \\
+\end{longtable}
+
+\subsection{Routes TP Session et Guide TP}
+
+\begin{longtable}{@{}p{1.2cm}p{5.5cm}p{7.5cm}@{}}
+\toprule\textbf{M.}&\textbf{URL}&\textbf{Description}\\\midrule\endfirsthead\toprule\textbf{M}&\textbf{URL}&\textbf{Desc}\\\midrule\endhead\bottomrule\endfoot
+POST & /api/tp/start & Démarre session TP. Crée TPSession + TPTracker. \\
+POST & /api/tp/stop/\{session\_id\} & Arrête session. Stop tracker. Status → completed. \\
+GET  & /api/tp/sessions & Liste sessions TP étudiant (avec status). \\
+POST & /api/tp/event & Enregistre événement manuel dans session active. \\
+GET  & /api/tp/timeline/\{session\_id\} & Timeline complète avec patterns détectés. \\
+POST & /api/tp-guide/upload & Upload fichier TP (PDF/DOCX/MD/TXT, max 5 Mo). Extrait texte. \\
+POST & /api/tp-guide/analyze & Analyse texte TP avec GPT-4o. Retourne étapes JSON. \\
+GET  & /api/tp-guide/session/\{id\} & Session guide TP par ID. \\
+POST & /api/tp-guide/chat & Message socratique pour une étape. \\
+POST & /api/tp-guide/hint & Hint niveau 1/2/3 pour une étape. \\
+POST & /api/tp-guide/review & Review code soumis pour une étape. \\
+PUT  & /api/tp-guide/session/\{id\}/step & Avance à l'étape suivante. \\
+\end{longtable}
+
+\subsection{Routes Administration (RBAC admin/instructor)}
+
+\begin{longtable}{@{}p{1.2cm}p{5.5cm}p{7.5cm}@{}}
+\toprule\textbf{M.}&\textbf{URL}&\textbf{Description}\\\midrule\endfirsthead\toprule\textbf{M}&\textbf{URL}&\textbf{Desc}\\\midrule\endhead\bottomrule\endfoot
+GET & /api/admin/students & Liste tous les étudiants + stats. \\
+GET & /api/admin/students/\{id\}/snapshots & Timeline code d'un étudiant. \\
+GET & /api/admin/plagiarism & Tous les flags plagiat non-reviewés. \\
+PUT & /api/admin/plagiarism/\{id\}/review & Marquer un flag comme reviewé. \\
+GET & /api/admin/audit-logs & Logs d'audit (filtrables par action, user, date). \\
+GET & /api/admin/analytics & Statistiques globales cohorte. \\
+GET & /api/admin/timeline & Code timeline tous étudiants. \\
+\end{longtable}
+
+%=================================================================
+\section{DESIGN SYSTÈME FRONTEND}
+%=================================================================
+
+\subsection{Variables CSS (global.css)}
+
+\textbf{Palette de couleurs :}
+\begin{itemize}
+  \item \code{--blue: \#2563EB} — couleur primaire, boutons principaux
+  \item \code{--sky: \#0EA5E9} — exercices IA, secondaire
+  \item \code{--green: \#10B981} — succès, chat Lia, analytics
+  \item \code{--amber: \#F59E0B} — avertissements, suivi TP
+  \item \code{--red: \#EF4444} — erreurs, panneau admin
+  \item \code{--purple: \#8B5CF6} — niveau Avancé, guide TP
+  \item \code{--bg: \#F4F6FA} — fond global
+  \item \code{--surface: \#FFFFFF} — cartes, panels
+  \item \code{--border: \#E5E7EB} — séparateurs
+  \item \code{--text: \#111827} — texte principal
+  \item \code{--text-2: \#374151} — texte secondaire
+  \item \code{--text-muted: \#6B7280} — texte discret
+  \item \code{--sidebar-w: 230px} — largeur sidebar fixe
+\end{itemize}
+
+\textbf{Polices :}
+\begin{itemize}
+  \item Corps : \textbf{Plus Jakarta Sans} (Google Fonts) — weights 400, 500, 600, 700, 800
+  \item Code/IDE : \textbf{JetBrains Mono} (Google Fonts) — weight 400, 500
+\end{itemize}
+
+\textbf{Animations (15+ keyframes) :}
+\begin{itemize}
+  \item \code{float} : translateY sinusoïdal (logo chargement)
+  \item \code{glowPulse} : opacity 0→1 (halo lumineux)
+  \item \code{anim-fade-up} : translateY(16px)→0 + opacity 0→1 (transition page)
+  \item \code{dots-loader} : scale 0.5→1 décalé (3 points de chargement)
+  \item \code{spin-ring} : rotate 360° 2s infini (anneau MFA)
+\end{itemize}
+
+\textbf{Accessibilité :}
+\begin{itemize}
+  \item \code{@media (prefers-reduced-motion: reduce)} : toutes les animations désactivées
+  \item Contraste WCAG 2.1 AA respecté pour tous les textes
+  \item Attributs \code{aria-label} sur les boutons icônes
+\end{itemize}
+
+\subsection{Topbar et navigation}
+\begin{itemize}
+  \item Position sticky, hauteur 52px, backdrop-filter blur(12px) pour effet verre
+  \item Breadcrumb gauche : CodeMentor → [page courante]
+  \item Pilule droite : avatar initiales (2 premières lettres du nom) + prénom + badge niveau coloré
+  \item Couleurs badge : Avancé=\#8B5CF6, Intermédiaire=\#D97706, Débutant=\#059669
+\end{itemize}
+
+%=================================================================
+\section{AUTHENTIFICATION MFA — FLUX COMPLET ET INTERFACE}
+%=================================================================
+
+\subsection{Interface MFASetup.jsx}
+
+\textbf{Étape 1 — Introduction :}
+\begin{itemize}
+  \item Icône shield SVG au centre avec anneau gradient rotatif (animation CSS spin-ring)
+  \item Jauge de sécurité textuelle (3 niveaux : Sans MFA → MFA en cours → MFA activé)
+  \item Bouton "Configurer le MFA" → appel POST /api/auth/mfa/setup → reçoit QR base64 + secret
+\end{itemize}
+
+\textbf{Étape 2 — Scan QR :}
+\begin{itemize}
+  \item QR code affiché avec brackets décoratifs (coins stylisés)
+  \item Secret textuel affiché (pour saisie manuelle)
+  \item Instructions Google/Microsoft Authenticator
+  \item 6 cases OTP individuelles (composant \code{OTPBox})
+  \item Navigation clavier : ArrowLeft/ArrowRight entre cases, Backspace efface et recule, paste auto-split sur 6 chars
+  \item Bouton "Valider" → POST /api/auth/mfa/enable avec code saisi
+\end{itemize}
+
+\textbf{Étape 3 — Confirmation :}
+\begin{itemize}
+  \item Check animé (\checkmark)
+  \item Message de succès
+  \item Fermeture du modal
+\end{itemize}
+
+\subsection{Connexion avec MFA}
+
+\begin{enumerate}
+  \item POST /api/auth/login → \code{\{"mfa\_required": true, "mfa\_token": "eyJ..."\}}
+  \item Auth.jsx affiche un champ TOTP (6 cases OTP)
+  \item POST /api/auth/mfa/complete avec \code{\{mfa\_token, totp\_code\}}
+  \item Si valide : cookies JWT posés + CSRF retourné → session démarrée
+\end{enumerate}
+
+%=================================================================
+\section{ANALYSE CONVERSATIONNELLE PASSIVE}
+%=================================================================
+
+\subsection{Fonctionnement}
+
+À chaque message envoyé à Lia (Chat.jsx) :
+\begin{enumerate}
+  \item Le message est transmis au backend POST /api/chat
+  \item Lia répond (streaming SSE)
+  \item En arrière-plan (threading.Thread daemon), \code{\_analyze\_conversation\_bg()} est appelé
+  \item Si le message fait moins de 15 chars → ignoré (trop court pour être significatif)
+  \item GPT-4o analyse la qualité : 4 dimensions (clarity, specificity, contextualization, structure) + quality\_score global
+  \item Résultat stocké dans \code{conversation\_analyses}
+  \item L'étudiant ne voit rien de cette analyse en temps réel
+\end{enumerate}
+
+\subsection{Visualisation dans Analytics}
+
+La progression mensuelle de la qualité des prompts est calculée en agrégeant les \code{quality\_score} moyens par mois sur les \code{conversation\_analyses}. Un graphique de courbe (Recharts LineChart) montre l'évolution. L'objectif : démontrer que l'utilisation régulière de CodeMentor améliore la compétence de prompting des étudiants.
+
+%=================================================================
+\section{CONFIGURATION ET DÉPLOIEMENT}
+%=================================================================
+
+\subsection{Variables d'environnement (.env)}
+\begin{lstlisting}
+OPENAI_API_KEY=sk-proj-XXXXXXXXXXXXXXXXXXXXXXXX
+OPENAI_MODEL=gpt-4o
+JWT_SECRET_KEY=<cle_aleatoire_MINIMUM_32_caracteres>
+FLASK_SECRET_KEY=<cle_aleatoire>
+DATABASE_URL=sqlite:///codementor.db
+ALLOWED_ORIGINS=http://localhost:5173
+MFA_ISSUER=CodeMentor-ENSABM
+FLASK_ENV=development
+SEED_STUDENT_PASSWORD=<mot_de_passe_etudiant_test>
+\end{lstlisting}
+
+\subsection{Démarrage local}
+\begin{lstlisting}[language=bash]
+# Backend (http://localhost:5000)
+cd codementor/backend
+python -m venv venv
+venv\Scripts\activate          # Windows
+pip install -r requirements.txt
+python app.py
+
+# Frontend (http://localhost:5173)
+cd codementor/frontend
+npm install
+npm run dev
+\end{lstlisting}
+
+\subsection{Métriques de performance}
+
+\begin{tabular}{lll}
+\toprule
+\textbf{Opération} & \textbf{Mesure} & \textbf{Condition} \\
+\midrule
+Chargement SPA initial & 1,2 s & Bundle 822 Ko / 214 Ko gzippé \\
+Réponse API (hors IA) & $<$50 ms & SQLite local \\
+Génération exercice GPT-4o & 3,8 s & Selon charge OpenAI \\
+Premier token streaming chat & 0,8 s & Perception rapide \\
+Exécution Docker Python & 2,1 s & Démarrage conteneur inclus \\
+Pyodide in-browser & 0,3 s & Sans réseau \\
+PDF 5 pages + analyse IA & 7,2 s & pdfplumber + GPT-4o \\
+Build Vite production & 3,4 s & 841 modules \\
+\bottomrule
+\end{tabular}
+
+\subsection{Identifiants de test}
+\begin{tabular}{lll}
+\toprule
+\textbf{Rôle} & \textbf{Email} & \textbf{Mot de passe} \\
+\midrule
+Admin & admin@usms.ac.ma & Admin@ENSA2025! \\
+Étudiant & etudiant.test@usms.ac.ma & CodeMentor2025! \\
+\bottomrule
+\end{tabular}
+
+\subsection{Migration vers production}
+\begin{itemize}
+  \item \code{DATABASE\_URL=postgresql://user:pass@host:5432/codementor} → PostgreSQL
+  \item \code{FLASK\_ENV=production} → active HTTPS forcé, HSTS, cookies Secure
+  \item Docker Compose : conteneur Flask + conteneur PostgreSQL + Nginx reverse proxy
+  \item Variables d'environnement via secrets manager (AWS Secrets Manager, Vault)
+  \item JWT Blacklist → Redis (pour scalabilité multi-instances)
+\end{itemize}
+
+%=================================================================
+\section{TESTS, RÉSULTATS ET DÉFIS TECHNIQUES}
+%=================================================================
+
+\subsection{Tests fonctionnels — 19 scénarios validés}
+
+\begin{longtable}{@{}p{2.5cm}p{5cm}p{2.5cm}p{2cm}@{}}
+\caption{Résultats des tests fonctionnels}\\
+\toprule
+\textbf{Module} & \textbf{Scénario} & \textbf{Attendu} & \textbf{Résultat} \\
+\midrule\endfirsthead\toprule\textbf{Module}&\textbf{Scénario}&\textbf{Attendu}&\textbf{Résultat}\\\midrule\endhead\bottomrule\endfoot
+Auth & Email hors @usms.ac.ma & 400 & OK \\
+Auth & Connexion correcte & Cookies JWT & OK \\
+Auth & MFA code expiré & 401 & OK \\
+Auth & POST sans CSRF & 401 & OK \\
+Auth & 6 tentatives échouées & Lockout 60s & OK \\
+Auth & Token blacklisté après logout & 401 sur reuse & OK \\
+Auth & MFA même code deux fois & 401 replay & OK \\
+Exercice & Génération Python Débutant & JSON valide & OK \\
+Exercice & Topic avec injection prompt & 400 bloqué & OK \\
+Sandbox & Boucle infinie Python & Timeout 10s & OK \\
+Sandbox & \code{os.system("rm -rf /")} & Bloqué AST & OK \\
+Sandbox & \code{import subprocess} & Bloqué AST & OK \\
+Sandbox & Collage 200 caractères & is\_paste=True & OK \\
+Sandbox & API key dans code & Warning + audit & OK \\
+Chat & Réponse sans astérisques (*) & Prose propre & OK \\
+Guide TP & Upload PDF 3 pages & Étapes en <10s & OK \\
+Guide TP & JSON tronqué par GPT-4o & Fallback minimal & OK \\
+Guide TP & Passage étape suivante & IDE remis à zéro & OK \\
+Session & Logout → arrêt TP auto & status=completed & OK \\
+Session & Refresh page → CSRF persisté & Session active & OK \\
+Admin & Étudiant accède route admin & 403 Forbidden & OK \\
+Plagiat & Copie exacte Python (renommée) & ast\_hash flag & OK \\
+Plagiat & Similarité TF-IDF >85\% & tfidf flag & OK \\
+\end{longtable}
+
+\subsection{Défis techniques majeurs et solutions}
+
+\textbf{Défi 1 — CSRF perdu au rafraîchissement de page}
+
+\textit{Cause :} Le token CSRF était stocké uniquement en mémoire JavaScript (variable module). Un rechargement de page \code{(F5)} vidait cette variable. Les requêtes POST suivantes échouaient avec 401 (CSRF manquant) de manière silencieuse.
+
+\textit{Solution :} Persistance dans \code{sessionStorage} (survit au refresh, effacé à la fermeture du navigateur) :
+\begin{lstlisting}[language=JavaScript]
+let _csrfToken = sessionStorage.getItem('_csrf') || null;
+export function setCsrfToken(token) {
+    _csrfToken = token;
+    token ? sessionStorage.setItem('_csrf', token)
+           : sessionStorage.removeItem('_csrf');
+}
+\end{lstlisting}
+
+\textbf{Défi 2 — Session TP non démarrée au login direct}
+
+\textit{Cause :} \code{initTPSession()} n'était appelé que dans \code{checkAuth()} (refresh page), pas dans le callback de login. Résultat : l'étudiant devait naviguer vers "Suivi TP" pour déclencher la session.
+
+\textit{Solution :} \code{onLogin=\{(userData) => \{ setUser(userData); initTPSession(); \}\}} dans Auth.jsx.
+
+\textbf{Défi 3 — Session TP non arrêtée au logout}
+
+\textit{Cause :} Dans Sidebar.jsx, l'ordre était : (1) \code{logout()} → efface le JWT, (2) \code{onLogout()} → tentative d'arrêt de session TP, mais le JWT était déjà invalide → 401, session reste active.
+
+\textit{Solution :} Inversion de l'ordre : \code{await onLogout?.();} d'abord (JWT valide), puis \code{await logout();}.
+
+\textbf{Défi 4 — IDE non vidé entre étapes TP}
+
+\textit{Cause :} React réutilisait le composant \code{CodeIDE} entre les étapes (même position dans le DOM), préservant l'état interne (contenu éditeur).
+
+\textit{Solution :} Prop \code{key=\{`ide-step-\$\{idx\}`\}} sur \code{<CodeIDE>} : React démonte et remonte le composant à chaque changement d'étape, créant un éditeur vide.
+
+\textbf{Défi 5 — Lia affichait des astérisques (*) bruts}
+
+\textit{Cause 1 :} Le system prompt ne spécifiait pas explicitement d'interdire les astérisques. GPT-4o utilise Markdown par défaut.
+\textit{Cause 2 :} Le frontend affichait le texte brut sans rendu Markdown.
+
+\textit{Solution 1 :} Règles explicites dans le system prompt : ``N'utilise JAMAIS d'astérisques (* ou **) [...] N'utilise JAMAIS de dièses (# ## ###)''.
+\textit{Solution 2 :} Composant React \code{RichText} + fonction \code{renderInline()} convertissant \code{**gras**}, \code{*italique*}, \code{`code`} en éléments JSX.
+
+\textbf{Défi 6 — JSON tronqué dans le Guide TP}
+
+\textit{Cause :} Pour des TPs complexes avec beaucoup d'étapes (>6), le JSON de réponse dépassait 4000 tokens. GPT-4o tronquait le JSON → \code{\_parse\_json()} échouait → erreur 500.
+
+\textit{Solution :} (a) Hints limités à 1 phrase max par niveau (réduisant la taille du JSON), (b) Fallback try/except retournant une structure minimale valide :
+\begin{lstlisting}[language=Python]
+try:
+    raw = _call(system, tp_content[:6000], max_tokens=4000, temperature=0.2)
+    return _parse_json(raw)
+except (ValueError, RuntimeError):
+    return {"title": "TP analyse", "requirements": [{...minimal...}]}
+\end{lstlisting}
+
+%=================================================================
+\section{BILAN ET PERSPECTIVES}
+%=================================================================
+
+\subsection{14 fonctionnalités livrées}
+
+\begin{longtable}{@{}p{0.5cm}p{4.5cm}p{9cm}@{}}
+\toprule\textbf{\#}&\textbf{Fonctionnalité}&\textbf{Détail technique}\\\midrule\endfirsthead\toprule\textbf{\#}&\textbf{Fonct.}&\textbf{Détail}\\\midrule\endhead\bottomrule\endfoot
+1 & Auth sécurisée & JWT HttpOnly + CSRF sessionStorage + bcrypt coût 12 + lockout exponentiel + audit log \\
+2 & MFA TOTP & pyotp RFC 6238 + QR code base64 + 6 cases OTP + anti-replay 90s window \\
+3 & QCM adaptatif & 7 langages × 3 niveaux, 3 questions générales + 5 spécifiques, calcul local \\
+4 & Exercices IA & GPT-4o temp=0.3, JSON structuré, injection guard, stockage BDD \\
+5 & Sandbox Docker & AST Python (30 modules bloqués) + Docker 128Mo/0.5vCPU/network=none + fallback local \\
+6 & Analyse code IA & GPT-4o temp=0.3, score 0-100, errors/line/severity, corrections, improvements \\
+7 & Chat Lia & SSE streaming, 10 messages contexte, RichText, analyse passive background \\
+8 & Guide TP socratique & PDF/DOCX/MD/TXT, pdfplumber max 15p, GPT-4o socratique, 3 niveaux hints \\
+9 & IDE TP intégré & Pyodide 0.25 WASM + iframe sandbox="allow-scripts" + reset key prop \\
+10 & Session TP auto & TPTracker watchdog+psutil+win32gui, start au login, stop au logout \\
+11 & Détection plagiat & AST hash SHA-256 + TF-IDF cosinus seuil 0.85 + paste behavioral char\_delta>50 \\
+12 & Prompt Lab & 4 dimensions 0-100 + injection detect + improved\_version + historique BDD \\
+13 & Analytics & conversation\_analyses agrégées, Recharts LineChart/BarChart/RadarChart \\
+14 & Panneau Admin & RBAC admin/instructor, snapshots timeline, plagiat review, audit logs \\
+\end{longtable}
+
+\subsection{Perspectives d'évolution}
+
+\begin{enumerate}
+  \item \textbf{Migration PostgreSQL :} déploiement cloud (Railway, Render, Supabase). Le \code{DATABASE\_URL} permet une migration sans modification de code.
+  \item \textbf{RAG (Retrieval-Augmented Generation) :} indexation vectorielle des cours ENSA (pgvector/Chroma) pour que Lia réponde en contextualisant avec le contenu de formation réel.
+  \item \textbf{Multimodal :} soumission de captures d'écran d'erreurs (GPT-4o Vision) pour analyse visuelle.
+  \item \textbf{Mobile React Native :} accès nomade pour les étudiants. API déjà prête (REST + JWT).
+  \item \textbf{Intégration LTI / Moodle :} intégration native dans l'écosystème pédagogique ENSA.
+  \item \textbf{Fine-tuning :} adapter un modèle open-source (LLaMA 3 ou Mistral) sur les cours et TPs ENSA pour réduire les coûts OpenAI et améliorer la contextualisation.
+  \item \textbf{Support compilés Docker :} Java/C/C++/Go/Rust via images Docker dédiées par langage.
+  \item \textbf{JWT Blacklist Redis :} remplacement de la blacklist en mémoire par Redis pour la scalabilité multi-instances.
+\end{enumerate}
+
+\end{document}

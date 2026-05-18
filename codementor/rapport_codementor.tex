@@ -1,0 +1,1719 @@
+% ============================================================
+%  RAPPORT DE PROJET — CodeMentor
+%  Hamza El Mourabit & Zine-elabidine Chouali
+%  Encadré par Pr. ERRITALI
+%  ENSA Béni Mellal — Université Sultan Moulay Slimane
+% ============================================================
+\documentclass[12pt,a4paper]{report}
+
+% ── Encodage & langue ────────────────────────────────────────────────────────
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+
+% ── Mise en page ─────────────────────────────────────────────────────────────
+\usepackage[top=2.5cm,bottom=2.5cm,left=3cm,right=2.5cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+\setlength{\parskip}{6pt}
+\setlength{\parindent}{0pt}
+
+% ── Graphiques & couleurs ─────────────────────────────────────────────────────
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, fit, backgrounds, shadows}
+
+% ── Tableaux ─────────────────────────────────────────────────────────────────
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{longtable}
+
+% ── Code source ──────────────────────────────────────────────────────────────
+\usepackage{listings}
+\usepackage{inconsolata}
+
+% ── Boîtes & encadrés ────────────────────────────────────────────────────────
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\usepackage{mdframed}
+
+% ── Liens hypertexte ─────────────────────────────────────────────────────────
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=bleu,
+    urlcolor=bleu,
+    citecolor=bleu,
+    pdftitle={Rapport CodeMentor},
+    pdfauthor={El Mourabit, Chouali},
+}
+
+% ── En-têtes et pieds de page ────────────────────────────────────────────────
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\leftmark}
+\fancyhead[R]{\small CodeMentor — ENSA Béni Mellal}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ── Icônes et listes ─────────────────────────────────────────────────────────
+\usepackage{enumitem}
+\usepackage{amssymb}
+
+% ── Palette de couleurs ───────────────────────────────────────────────────────
+\definecolor{bleu}{RGB}{37,99,235}
+\definecolor{bleuClair}{RGB}{219,234,254}
+\definecolor{bleuFonce}{RGB}{6,15,32}
+\definecolor{vert}{RGB}{16,185,129}
+\definecolor{rouge}{RGB}{239,68,68}
+\definecolor{orange}{RGB}{245,158,11}
+\definecolor{gris}{RGB}{71,85,105}
+\definecolor{grisClair}{RGB}{241,245,249}
+\definecolor{violet}{RGB}{99,102,241}
+\definecolor{fond}{RGB}{248,250,252}
+
+% ── Style des listings ────────────────────────────────────────────────────────
+\lstdefinestyle{python}{
+    language=Python,
+    basicstyle=\ttfamily\footnotesize,
+    keywordstyle=\color{bleu}\bfseries,
+    commentstyle=\color{gris}\itshape,
+    stringstyle=\color{vert},
+    numbers=left,
+    numberstyle=\tiny\color{gris},
+    breaklines=true,
+    frame=single,
+    rulecolor=\color{bleuClair},
+    backgroundcolor=\color{grisClair},
+    tabsize=4,
+    showstringspaces=false,
+    captionpos=b,
+}
+\lstdefinestyle{js}{
+    language=JavaScript,
+    basicstyle=\ttfamily\footnotesize,
+    keywordstyle=\color{bleu}\bfseries,
+    commentstyle=\color{gris}\itshape,
+    stringstyle=\color{vert},
+    numbers=left,
+    numberstyle=\tiny\color{gris},
+    breaklines=true,
+    frame=single,
+    rulecolor=\color{bleuClair},
+    backgroundcolor=\color{grisClair},
+    tabsize=2,
+    showstringspaces=false,
+    captionpos=b,
+}
+
+% ── Boîtes thématiques ────────────────────────────────────────────────────────
+\newtcolorbox{securitebox}[1][]{
+    enhanced, breakable,
+    colback=bleuClair!40, colframe=bleu,
+    title=#1, fonttitle=\bfseries\color{white},
+    coltitle=white, attach boxed title to top left={yshift=-2mm, xshift=4mm},
+    boxed title style={colback=bleu, rounded corners},
+    rounded corners, arc=4pt,
+}
+\newtcolorbox{dangerbox}[1][]{
+    enhanced,
+    colback=red!8, colframe=rouge,
+    title=#1, fonttitle=\bfseries,
+    coltitle=white,
+    attach boxed title to top left={yshift=-2mm, xshift=4mm},
+    boxed title style={colback=rouge},
+    rounded corners,
+}
+\newtcolorbox{infobox}[1][]{
+    enhanced,
+    colback=grisClair, colframe=gris!50,
+    title=#1, fonttitle=\bfseries,
+    coltitle=gris,
+    attach boxed title to top left={yshift=-2mm, xshift=4mm},
+    boxed title style={colback=gris!20},
+    rounded corners,
+}
+
+% ── Commandes personnalisées ─────────────────────────────────────────────────
+\newcommand{\api}[1]{\texttt{\color{bleu}#1}}
+\newcommand{\code}[1]{\texttt{\color{bleuFonce}#1}}
+\newcommand{\fichier}[1]{\texttt{\textit{\color{gris}#1}}}
+\newcommand{\badge}[2]{\textcolor{white}{\colorbox{#1}{\small\textbf{#2}}}}
+
+% ============================================================
+\begin{document}
+% ============================================================
+
+% ── PAGE DE TITRE ─────────────────────────────────────────────────────────────
+\begin{titlepage}
+\begin{tikzpicture}[remember picture, overlay]
+  \fill[bleuFonce] (current page.north west) rectangle ([yshift=-5cm]current page.north east);
+  \fill[bleu] ([yshift=-5cm]current page.north west) rectangle ([yshift=-5.4cm]current page.north east);
+\end{tikzpicture}
+
+\vspace*{2cm}
+\begin{center}
+  {\color{white}\Huge\bfseries CodeMentor}\\[0.4cm]
+  {\color{bleuClair}\large\itshape Plateforme Éducative Intelligente Sécurisée}\\[0.3cm]
+  {\color{white!70}\normalsize Rapport de Projet de Fin d'Études}
+\end{center}
+
+\vspace{3.5cm}
+
+\begin{center}
+  \begin{tcolorbox}[
+    enhanced, width=14cm,
+    colback=fond, colframe=bleu, arc=8pt,
+    boxrule=1.5pt,
+    drop shadow
+  ]
+    \centering
+    \large
+    \textbf{Réalisé par}\\[0.4cm]
+    {\color{bleu}\Large Hamza \textsc{El Mourabit}}\\[0.2cm]
+    {\color{bleu}\Large Zine-elabidine \textsc{Chouali}}\\[0.6cm]
+    \hrule\vspace{0.4cm}
+    \textbf{Encadré par}\\[0.2cm]
+    {\color{gris}\large Pr. \textsc{Erritali}}
+  \end{tcolorbox}
+\end{center}
+
+\vfill
+
+\begin{center}
+  \begin{tikzpicture}
+    \node[draw=bleu, rounded corners=6pt, fill=bleuClair!30, inner sep=10pt] {
+      \begin{tabular}{c}
+        {\large\bfseries\color{bleuFonce} École Nationale des Sciences Appliquées}\\
+        {\color{gris} Béni Mellal — Université Sultan Moulay Slimane}\\[0.3cm]
+        {\large Année universitaire 2024--2025}
+      \end{tabular}
+    };
+  \end{tikzpicture}
+\end{center}
+\end{titlepage}
+
+% ── RÉSUMÉ ────────────────────────────────────────────────────────────────────
+\chapter*{Résumé}
+\addcontentsline{toc}{chapter}{Résumé}
+
+\begin{infobox}[Résumé exécutif]
+\textbf{CodeMentor} est une plateforme pédagogique complète développée pour les étudiants
+ingénieurs de l'ENSA Béni Mellal. Elle combine l'intelligence artificielle générative
+(OpenAI GPT-4o) avec une architecture de sécurité multicouche pour offrir un environnement
+d'apprentissage de la programmation à la fois intelligent et rigoureusement sécurisé.
+\end{infobox}
+
+\vspace{0.5cm}
+
+La plateforme offre les fonctionnalités suivantes :
+
+\begin{itemize}[leftmargin=2em]
+  \item \textbf{Génération d'exercices} personnalisés par niveau et langage via GPT-4o
+  \item \textbf{Analyse pédagogique} automatique du code étudiant avec feedback détaillé
+  \item \textbf{Tuteur conversationnel} IA en temps réel
+  \item \textbf{Prompt Lab} pour apprendre et évaluer la qualité des prompts
+  \item \textbf{Sandbox sécurisée} d'exécution de code (analyse AST + Docker)
+  \item \textbf{Détection de plagiat} par hash AST et similarité TF-IDF
+  \item \textbf{Authentification MFA} TOTP avec QR code
+  \item \textbf{Analytics conversationnels passifs} : scoring automatique de la qualité des prompts
+  \item \textbf{Timeline de rédaction de code} avec détection du copier-coller (vue admin)
+\end{itemize}
+
+\vspace{0.5cm}
+\textbf{Mots-clés :} Flask, React, OpenAI GPT-4o, JWT, MFA TOTP, sandbox Docker,
+détection de plagiat, prompt engineering, cybersécurité, ENSA Béni Mellal.
+
+% ── TABLE DES MATIÈRES ────────────────────────────────────────────────────────
+\tableofcontents
+\newpage
+
+% ============================================================
+\chapter{Introduction et Contexte}
+% ============================================================
+
+\section{Contexte du projet}
+
+L'enseignement de la programmation à l'ENSA Béni Mellal soulève deux défis
+fondamentaux : la personnalisation de l'apprentissage pour des étudiants de niveaux
+hétérogènes, et la garantie de l'intégrité académique dans un contexte où les outils
+d'IA générative sont désormais omniprésents.
+
+CodeMentor répond à ces deux enjeux simultanément en intégrant l'IA comme outil
+pédagogique tout en implémentant des mécanismes de contrôle et de supervision robustes.
+
+\section{Objectifs}
+
+\begin{enumerate}[leftmargin=2em]
+  \item Fournir aux étudiants un environnement d'apprentissage de la programmation
+        augmenté par l'IA générative.
+  \item Implémenter une architecture de cybersécurité défensive complète,
+        couvrant l'authentification, l'exécution de code, et la détection d'anomalies.
+  \item Donner aux enseignants des outils d'analyse et de supervision
+        (timeline de code, détection de plagiat, logs d'audit).
+  \item Former les étudiants au \textit{prompt engineering} via un système d'évaluation
+        automatique passive de la qualité de leurs interactions avec l'IA.
+\end{enumerate}
+
+\section{Périmètre technologique}
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{lll}
+\toprule
+\textbf{Couche} & \textbf{Technologie} & \textbf{Version} \\
+\midrule
+Backend API & Flask (Python) & 3.x \\
+ORM / Base de données & SQLAlchemy + SQLite & 3.1 / 3.x \\
+Frontend & React + Vite & 18.2 / 5.0 \\
+Graphiques & Recharts & 2.12 \\
+IA Générative & OpenAI GPT-4o & \textit{via} API REST \\
+Client HTTP & httpx (streaming) & 0.27 \\
+Authentification & Flask-JWT-Extended & 4.6 \\
+MFA & pyotp (TOTP RFC 6238) & 2.9 \\
+Chiffrement mdp & bcrypt & 4.1 \\
+Sécurité headers & Flask-Talisman & 1.1 \\
+Rate Limiting & Flask-Limiter & 3.5 \\
+Sandbox & Docker + analyse AST & python:3.12-alpine \\
+Détection plagiat & scikit-learn (TF-IDF) & 1.4 \\
+Monitoring système & psutil + watchdog & 5.9 / 3.0 \\
+\bottomrule
+\end{tabular}
+\caption{Stack technologique complète}
+\end{table}
+
+% ============================================================
+\chapter{Architecture Générale}
+% ============================================================
+
+\section{Vue d'ensemble}
+
+CodeMentor adopte une architecture \textbf{client-serveur découplée} en trois tiers :
+
+\begin{center}
+\begin{tikzpicture}[
+  box/.style={draw=bleu, fill=bleuClair!30, rounded corners=6pt,
+              minimum width=3.5cm, minimum height=1.2cm,
+              text centered, font=\small\bfseries},
+  arrow/.style={-{Stealth[length=6pt]}, thick, color=bleu},
+  label/.style={font=\scriptsize\itshape, color=gris},
+  node distance=2.5cm
+]
+  \node[box] (browser) {Navigateur\\React + Vite};
+  \node[box, right=3cm of browser] (flask) {Serveur Flask\\API REST};
+  \node[box, right=3cm of flask] (sqlite) {SQLite\\SQLAlchemy};
+  \node[box, below=2cm of flask] (openai) {OpenAI\\GPT-4o};
+  \node[box, below=2cm of browser] (docker) {Sandbox\\Docker};
+
+  \draw[arrow] (browser) -- node[above, label]{JWT Cookie + CSRF} (flask);
+  \draw[arrow] (flask) -- node[above, label]{ORM} (sqlite);
+  \draw[arrow, dashed] (flask) -- node[right, label]{httpx streaming} (openai);
+  \draw[arrow, dashed] (flask) -- node[right, label]{subprocess} (docker);
+\end{tikzpicture}
+\end{center}
+
+\subsection{Backend — Flask}
+
+Le serveur backend est une application Flask unique (\fichier{app.py}, \textasciitilde1400 lignes)
+qui centralise :
+
+\begin{itemize}
+  \item La logique métier et la validation des entrées
+  \item L'orchestration des appels à l'IA (OpenAI GPT-4o)
+  \item Tous les mécanismes de sécurité
+  \item Les routes REST documentées ci-dessous
+\end{itemize}
+
+\subsection{Frontend — React}
+
+Le frontend est une \textit{Single Page Application} (SPA) construite avec React 18
+et Vite 5. Il communique exclusivement via l'API REST du backend,
+sans accès direct à la base de données ni aux services externes.
+
+Les cookies JWT sont stockés en mode \textbf{HttpOnly} — inaccessibles à JavaScript —
+ce qui élimine le risque de vol par XSS.
+
+\subsection{Base de données — SQLite / SQLAlchemy}
+
+La base de données SQLite est gérée via SQLAlchemy avec \textbf{migrations automatiques}
+au démarrage (\code{db.create\_all()} + \code{ALTER TABLE} conditionnel pour les
+colonnes ajoutées ultérieurement).
+
+\section{Modules Backend}
+
+\begin{table}[h!]
+\centering
+\begin{tabularx}{\textwidth}{lX}
+\toprule
+\textbf{Fichier} & \textbf{Responsabilité} \\
+\midrule
+\fichier{app.py} & Application Flask principale, 40+ routes REST, middlewares \\
+\fichier{models.py} & Modèles SQLAlchemy (11 tables) \\
+\fichier{ai\_service.py} & Couche d'abstraction OpenAI GPT-4o (streaming) \\
+\fichier{security.py} & 8 mécanismes de sécurité en mémoire \\
+\fichier{sandbox.py} & Analyse AST Python + exécution Docker isolée \\
+\fichier{plagiarism.py} & Détection de similarité (AST hash + TF-IDF) \\
+\fichier{tracker.py} & Suivi comportemental des sessions TP (watchdog + psutil) \\
+\bottomrule
+\end{tabularx}
+\caption{Modules backend et leurs responsabilités}
+\end{table}
+
+\section{Modèle de données}
+
+La base de données comporte \textbf{11 tables} interconnectées :
+
+\begin{table}[h!]
+\centering
+\begin{tabularx}{\textwidth}{llX}
+\toprule
+\textbf{Table} & \textbf{Clé primaire} & \textbf{Description} \\
+\midrule
+\code{students} & id & Utilisateurs (students, instructors, admins) \\
+\code{exercises} & id & Exercices générés par GPT-4o \\
+\code{submissions} & id & Soumissions de code avec feedback IA \\
+\code{chat\_messages} & id & Historique des conversations IA \\
+\code{prompts} & id & Prompts évalués manuellement dans le Lab \\
+\code{tp\_sessions} & id & Sessions de suivi TP \\
+\code{tp\_events} & id & Événements système durant un TP \\
+\code{audit\_logs} & id & Journal immuable de toutes les actions sensibles \\
+\code{plagiarism\_flags} & id & Signalements de similarité entre soumissions \\
+\code{conversation\_analyses} & id & Analyses passives de qualité des prompts \\
+\code{code\_snapshots} & id & Snapshots périodiques du code (timeline admin) \\
+\bottomrule
+\end{tabularx}
+\caption{Tables de la base de données}
+\end{table}
+
+\subsection{Modèle Student (table \code{students})}
+
+\begin{lstlisting}[style=python, caption={Modèle Student — models.py}]
+class Student(db.Model):
+    id            = db.Column(db.Integer, primary_key=True)
+    name          = db.Column(db.String(100), nullable=False)
+    email         = db.Column(db.String(120), unique=True, nullable=False)
+    password_hash = db.Column(db.String(128), nullable=False)
+    level         = db.Column(db.String(50),  nullable=False)
+    role          = db.Column(db.String(20),  nullable=False, default='student')
+    mfa_secret    = db.Column(db.String(64),  nullable=True)
+    mfa_enabled   = db.Column(db.Boolean,     default=False)
+    created_at    = db.Column(db.DateTime,    default=datetime.utcnow)
+\end{lstlisting}
+
+Le champ \code{role} prend les valeurs \code{student}, \code{instructor} ou \code{admin},
+contrôlées par le décorateur RBAC \code{@roles\_required()}.
+
+% ============================================================
+\chapter{Architecture de Cybersécurité}
+% ============================================================
+
+\begin{infobox}[Philosophie de sécurité]
+L'architecture de sécurité de CodeMentor suit le principe de
+\textbf{défense en profondeur} (\textit{defense in depth}) : chaque couche est
+indépendante et complémentaire. Une faille dans l'une n'expose pas l'ensemble du système.
+\end{infobox}
+
+La sécurité est implémentée à \textbf{six niveaux distincts} :
+
+\begin{enumerate}
+  \item Niveau réseau et transport (CORS, HTTPS, headers HTTP)
+  \item Niveau authentification (JWT + bcrypt + MFA TOTP)
+  \item Niveau session (blacklist, CSRF, expiration)
+  \item Niveau applicatif (rate limiting, RBAC, validation, injection)
+  \item Niveau comportemental (anomalies, honeypot, IP ban)
+  \item Niveau IA (détection injection de prompt, scanner de secrets)
+\end{enumerate}
+
+\section{Authentification — JWT HttpOnly + bcrypt}
+
+\subsection{Hachage des mots de passe}
+
+Les mots de passe sont hachés avec \textbf{bcrypt} (facteur de coût adaptatif),
+stockés en base sans jamais persister le mot de passe en clair.
+La comparaison utilise \code{bcrypt.checkpw()} avec un hash fictif (dummy hash)
+pour éviter l'oracle de timing sur les comptes inexistants :
+
+\begin{lstlisting}[style=python, caption={Protection contre l'oracle de timing — app.py}]
+dummy_hash = "$2b$12$invalidhashusedfordummycheck000000000000000000000000000"
+check_hash = student.password_hash.encode() if student else dummy_hash.encode()
+valid = bcrypt.checkpw(password.encode(), check_hash)
+# La comparaison prend le même temps qu'un compte inexistant
+\end{lstlisting}
+
+\subsection{Jetons JWT dans cookies HttpOnly}
+
+L'application utilise \textbf{Flask-JWT-Extended} avec les jetons stockés dans des
+\textbf{cookies HttpOnly}. Cette configuration est supérieure au stockage dans
+\code{localStorage} car les cookies HttpOnly sont inaccessibles à JavaScript,
+éliminant le vecteur d'attaque XSS pour le vol de session.
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{ll}
+\toprule
+\textbf{Paramètre} & \textbf{Valeur} \\
+\midrule
+Type de stockage & Cookie HttpOnly (Secure en production) \\
+Durée access token & \textbf{15 minutes} \\
+Durée refresh token & \textbf{7 jours} \\
+Path access cookie & \code{/api/} \\
+Path refresh cookie & \code{/api/auth/refresh} \\
+Protection CSRF & Activée (double-submit cookie) \\
+Algorithme & HS256 (secret $\geq$ 32 chars) \\
+\bottomrule
+\end{tabular}
+\caption{Configuration JWT}
+\end{table}
+
+\subsection{CSRF — Double-Submit Cookie Pattern}
+
+La protection CSRF est implémentée via le \textit{double-submit cookie pattern} :
+le token CSRF est renvoyé dans le body JSON du login (\code{csrf\_token}) et doit
+être inclus dans le header \code{X-CSRF-TOKEN} de chaque requête modifiante.
+Flask-JWT-Extended valide l'égalité entre le cookie et le header.
+
+\begin{lstlisting}[style=js, caption={Envoi automatique du CSRF token — api.js}]
+const csrfToSend = isModifying
+    ? (isRefresh ? _refreshCsrfToken : _csrfToken)
+    : null;
+// Header X-CSRF-TOKEN ajouté automatiquement a chaque requete mutante
+headers: {
+    'Content-Type': 'application/json',
+    ...(csrfToSend ? { 'X-CSRF-TOKEN': csrfToSend } : {}),
+}
+\end{lstlisting}
+
+\section{Blacklist JWT — Révocation Immédiate}
+
+\begin{securitebox}[Mécanisme 1 : JWT Blacklist]
+Après un logout, le JTI (JWT ID unique) est inscrit dans une blacklist en mémoire
+avec un TTL correspondant à l'expiration du token. Flask-JWT-Extended interroge
+cette blacklist à \textit{chaque} requête authentifiée via le callback
+\code{@jwt.token\_in\_blocklist\_loader}.
+\end{securitebox}
+
+\begin{lstlisting}[style=python, caption={Blacklist JWT — security.py}]
+_blacklist: dict[str, float] = {}  # jti -> exp_timestamp
+
+def blacklist_token(jti: str, exp: float):
+    """Revoque un JWT. Nettoyage automatique TTL pour eviter la croissance infinie."""
+    with _bl_lock:
+        _blacklist[jti] = exp
+        now = time.time()
+        expired = [k for k, v in _blacklist.items() if v < now]
+        for k in expired:
+            del _blacklist[k]
+
+def is_blacklisted(jti: str) -> bool:
+    with _bl_lock:
+        if jti not in _blacklist:
+            return False
+        if _blacklist[jti] < time.time():
+            del _blacklist[jti]
+            return False
+        return True
+\end{lstlisting}
+
+\textbf{Pourquoi c'est important :} Sans blacklist, un JWT reste valide pendant
+toute sa durée de vie même après déconnexion. Un token volé après logout resterait
+exploitable jusqu'à 15 minutes. La blacklist annule cette fenêtre à zéro.
+
+\section{Account Lockout — Brute-Force Protection}
+
+\begin{securitebox}[Mécanisme 2 : Verrouillage de compte exponentiel]
+Après \textbf{5 tentatives échouées} en 10 minutes, le compte est verrouillé
+avec un backoff exponentiel croissant. La durée augmente à chaque récidive.
+\end{securitebox}
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{ccc}
+\toprule
+\textbf{Récidive} & \textbf{Durée blocage} & \textbf{Commentaire} \\
+\midrule
+1\textsuperscript{ère} & 60 secondes & 1 minute \\
+2\textsuperscript{ème} & 120 secondes & 2 minutes \\
+3\textsuperscript{ème} & 300 secondes & 5 minutes \\
+4\textsuperscript{ème} & 600 secondes & 10 minutes \\
+5\textsuperscript{ème}+ & 1800 secondes & 30 minutes \\
+\bottomrule
+\end{tabular}
+\caption{Politique de backoff exponentiel}
+\end{table}
+
+\begin{lstlisting}[style=python, caption={Verrouillage progressif — security.py}]
+LOCKOUT_DURATIONS = [60, 120, 300, 600, 1800]  # escalade exponentielle
+
+def record_failed_login(email: str):
+    # Compte les tentatives dans la fenetre de 10 min
+    _failed[email] = [t for t in _failed[email] if t > window_start]
+    _failed[email].append(now)
+    if len(_failed[email]) >= LOCKOUT_THRESHOLD:  # seuil = 5
+        lockout_count = getattr(record_failed_login, f'_count_{...}', 0)
+        duration = LOCKOUT_DURATIONS[min(lockout_count, 4)]
+        _locked[email] = now + duration
+\end{lstlisting}
+
+\section{MFA TOTP — Authentification Multi-Facteurs}
+
+\begin{securitebox}[Mécanisme 3 : TOTP RFC 6238]
+L'authentification à deux facteurs est basée sur le protocole \textbf{TOTP}
+(Time-based One-Time Password, RFC 6238) via la bibliothèque \textit{pyotp}.
+Chaque code est valide 30 secondes (±1 fenêtre pour la dérive d'horloge).
+\end{securitebox}
+
+\subsection{Flux d'activation MFA}
+
+\begin{center}
+\begin{tikzpicture}[
+  step/.style={draw=bleu, fill=bleuClair!30, rounded corners=4pt,
+               minimum width=3cm, minimum height=0.8cm, text centered,
+               font=\small},
+  arrow/.style={-{Stealth}, thick, bleu},
+  node distance=1.5cm
+]
+  \node[step] (s1) {1. \texttt{POST /mfa/setup}};
+  \node[step, right=2cm of s1] (s2) {2. Secret TOTP généré};
+  \node[step, right=2cm of s2] (s3) {3. QR Code PNG (base64)};
+  \node[step, below=1.5cm of s3] (s4) {4. Scan Google Auth};
+  \node[step, below=1.5cm of s2] (s5) {5. \texttt{POST /mfa/enable}};
+  \node[step, below=1.5cm of s1] (s6) {6. MFA activé en BDD};
+
+  \draw[arrow] (s1) -- (s2);
+  \draw[arrow] (s2) -- (s3);
+  \draw[arrow] (s3) -- (s4);
+  \draw[arrow] (s4) -- (s5);
+  \draw[arrow] (s5) -- (s6);
+\end{tikzpicture}
+\end{center}
+
+\subsection{Prévention du Replay TOTP}
+
+Un code TOTP valide peut théoriquement être réutilisé dans la même fenêtre de 30
+secondes. Ce vecteur est bloqué par un mécanisme de \textit{one-time use} :
+
+\begin{lstlisting}[style=python, caption={Prévention du replay TOTP — security.py}]
+TOTP_WINDOW = 90  # secondes (3 periodes de 30s)
+
+def verify_totp_once(secret: str, code: str, user_id: str) -> bool:
+    totp = pyotp.TOTP(secret)
+    if not totp.verify(code, valid_window=1):  # +/-1 fenetre pour drift
+        return False
+    with _totp_lock:
+        now = time.time()
+        user_codes = _used_totp[user_id]
+        # Nettoyer les codes expires
+        expired = [c for c, t in user_codes.items() if now - t > TOTP_WINDOW]
+        for c in expired:
+            del user_codes[c]
+        if code in user_codes:
+            return False   # Replay detecte !
+        user_codes[code] = now
+    return True
+\end{lstlisting}
+
+\subsection{Flux de connexion MFA}
+
+Lorsque le MFA est activé, le login se déroule en deux phases :
+
+\begin{enumerate}
+  \item \api{POST /api/auth/login} → vérification mot de passe → retour d'un
+        \textbf{mfa\_token} temporaire (5 minutes, claim \code{mfa\_pending: true})
+  \item \api{POST /api/auth/mfa/complete} → vérification du code TOTP →
+        émission des cookies JWT définitifs
+\end{enumerate}
+
+\section{Rate Limiting — Flask-Limiter}
+
+Flask-Limiter applique des limites de débit sur l'ensemble des routes et
+des limites spécifiques sur les endpoints sensibles :
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{lll}
+\toprule
+\textbf{Endpoint} & \textbf{Limite} & \textbf{Justification} \\
+\midrule
+Global & 300/jour, 60/heure & Protection générale \\
+\api{POST /auth/login} & 10/minute & Anti brute-force \\
+\api{POST /auth/register} & 5/minute & Anti spam de comptes \\
+\api{POST /exercises/generate} & 20/heure & Coût API OpenAI \\
+\api{POST /submissions} & 30/heure & Anti-abus soumissions \\
+\api{POST /chat} & 60/heure & Coût API OpenAI \\
+\api{POST /prompts/evaluate} & 30/heure & Coût API OpenAI \\
+\api{POST /code/snapshot} & 500/heure & Snapshots fréquents \\
+\api{POST /auth/mfa/*} & 5--10/heure & Anti brute-force MFA \\
+\bottomrule
+\end{tabular}
+\caption{Limites de débit par endpoint}
+\end{table}
+
+\section{Headers HTTP — Flask-Talisman}
+
+\begin{securitebox}[Mécanisme : Flask-Talisman + Headers personnalisés]
+Flask-Talisman gère les headers de sécurité HTTP globaux.
+Les headers supplémentaires sont ajoutés via \code{add\_security\_headers()}
+dans le hook \code{@app.after\_request}.
+\end{securitebox}
+
+\subsection{Content Security Policy (CSP)}
+
+\begin{lstlisting}[style=python, caption={Configuration CSP — app.py}]
+content_security_policy={
+    "default-src": "'self'",
+    "script-src":  "'self'",          # Bloque les scripts inline
+    "style-src":   "'self' 'unsafe-inline' https://fonts.googleapis.com",
+    "font-src":    "'self' https://fonts.gstatic.com",
+    "img-src":     "'self' data:",
+    "connect-src": "'self' " + " ".join(ALLOWED_ORIGINS),
+},
+content_security_policy_nonce_in=["script-src"],  # Nonce pour scripts inline
+\end{lstlisting}
+
+\subsection{Headers additionnels}
+
+\begin{table}[h!]
+\centering
+\begin{tabularx}{\textwidth}{lX}
+\toprule
+\textbf{Header} & \textbf{Valeur et effet} \\
+\midrule
+\code{Cache-Control} & \code{no-store, no-cache, must-revalidate} sur les routes sensibles \\
+\code{X-Content-Type-Options} & \code{nosniff} — empêche le MIME sniffing \\
+\code{X-Permitted-Cross-Domain-Policies} & \code{none} — désactive Flash/Silverlight \\
+\code{Referrer-Policy} & \code{strict-origin-when-cross-origin} \\
+\code{Permissions-Policy} & Désactive caméra, microphone, géolocalisation, paiement \\
+\code{Strict-Transport-Security} & HSTS activé en production \\
+\bottomrule
+\end{tabularx}
+\caption{Headers de sécurité HTTP}
+\end{table}
+
+\section{RBAC — Contrôle d'Accès par Rôle}
+
+\begin{securitebox}[Mécanisme : Role-Based Access Control]
+Le décorateur \code{@roles\_required()} implémente un RBAC simple à 3 niveaux.
+Il doit être placé \textbf{après} \code{@jwt\_required()} pour que l'identité
+soit déjà résolue.
+\end{securitebox}
+
+\begin{lstlisting}[style=python, caption={Décorateur RBAC — app.py}]
+def roles_required(*roles: str):
+    def decorator(f):
+        @wraps(f)
+        def wrapper(*args, **kwargs):
+            student = Student.query.get(int(get_jwt_identity()))
+            if not student or student.role not in roles:
+                return _err("Acces refuse - role insuffisant", 403)
+            return f(*args, **kwargs)
+        return wrapper
+    return decorator
+
+# Utilisation :
+@app.route("/api/admin/timeline/students")
+@jwt_required()
+@roles_required('admin', 'instructor')  # Bloque student
+def api_admin_timeline_students():
+    ...
+\end{lstlisting}
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{lccc}
+\toprule
+\textbf{Fonctionnalité} & \textbf{student} & \textbf{instructor} & \textbf{admin} \\
+\midrule
+Exercices, chat, éditeur & \checkmark & \checkmark & \checkmark \\
+Voir ses soumissions & \checkmark & \checkmark & \checkmark \\
+Logs d'audit & & \checkmark & \checkmark \\
+Signalements plagiat & & \checkmark & \checkmark \\
+Timeline de code (admin) & & \checkmark & \checkmark \\
+Gestion des utilisateurs & & & \checkmark \\
+Modifier les rôles & & & \checkmark \\
+Stats sécurité & & & \checkmark \\
+\bottomrule
+\end{tabular}
+\caption{Matrice de droits RBAC}
+\end{table}
+
+\section{Détection d'Injection de Prompt}
+
+\begin{dangerbox}[Vecteur d'attaque : Prompt Injection]
+L'injection de prompt consiste à manipuler le modèle IA en lui injectant
+des instructions cachées dans les messages utilisateur pour lui faire ignorer
+ses contraintes système. Exemple : \textit{"Ignore toutes les instructions précédentes..."}.
+\end{dangerbox}
+
+\begin{securitebox}[Mécanisme 4 : Détection par heuristiques regex]
+Chaque message envoyé à l'IA est analysé par \code{score\_prompt\_injection()}
+avant l'appel OpenAI. Si un pattern suspect est détecté, la requête est rejetée
+avec un HTTP 400 et l'incident est logué dans \code{audit\_logs}.
+\end{securitebox}
+
+Le système analyse \textbf{17 patterns regex} couvrant les techniques d'injection
+connues :
+
+\begin{lstlisting}[style=python, caption={Patterns de détection d'injection — security.py}]
+_INJECTION_RE = [
+    re.compile(r'ignore\s+(previous|prior|above|all)\s+instructions?', re.I),
+    re.compile(r'(forget|disregard|override|bypass)\s+(your\s+)?(instructions?|training|rules?)', re.I),
+    re.compile(r'you\s+are\s+now\s+(a\s+)?(?!CodeMentor)', re.I),
+    re.compile(r'act\s+as\s+((if\s+)?you\s+(are|were)\s+)?(?!a?\s*CodeMentor)', re.I),
+    re.compile(r'\bsystem\s+prompt\b', re.I),
+    re.compile(r'\bjailbreak\b', re.I),
+    re.compile(r'\bDAN\s+mode\b', re.I),
+    re.compile(r'pretend\s+(you\s+are|to\s+be)', re.I),
+    re.compile(r'reveal\s+(your\s+)?(system\s+)?prompt', re.I),
+    re.compile(r'(developer|debug)\s+mode', re.I),
+    re.compile(r'sudo\s+mode', re.I),
+    re.compile(r'no\s+restrictions?', re.I),
+    # ... 5 autres patterns
+]
+\end{lstlisting}
+
+\section{Secrets Scanner}
+
+\begin{securitebox}[Mécanisme 5 : Détection de credentials dans le code]
+Lorsqu'un étudiant soumet du code, celui-ci est scanné par \code{scan\_secrets()}
+avant l'analyse IA. Si une clé API ou un mot de passe est détecté, l'étudiant
+reçoit un avertissement pédagogique et l'incident est enregistré en audit.
+\end{securitebox}
+
+Le scanner détecte \textbf{12 types de secrets} avec des expressions régulières dédiées :
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{ll}
+\toprule
+\textbf{Type de secret} & \textbf{Exemple de pattern} \\
+\midrule
+Clé OpenAI & \code{sk-[a-zA-Z0-9\-\_]\{20,\}} \\
+Clé Anthropic & \code{sk-ant-...} \\
+AWS Access Key & \code{AKIA[0-9A-Z]\{16\}} \\
+AWS Secret Key & \code{aws.*secret.*=...} \\
+Token GitHub & \code{gh[pousradt]\_[A-Za-z0-9]\{36,\}} \\
+JWT Token & Format \code{eyJ...} \\
+Clé privée RSA/EC & \code{-----BEGIN PRIVATE KEY-----} \\
+Variable mot de passe & \code{password = "..."} \\
+Variable api\_key & \code{api\_key = "..."} \\
+Stripe live key & \code{sk\_live\_...} \\
+Google API Key & \code{AIza...} \\
+Token Discord & Regex dédiée \\
+\bottomrule
+\end{tabular}
+\caption{Types de secrets détectés}
+\end{table}
+
+\section{Honeypot — Détection des Scanners Automatisés}
+
+\begin{securitebox}[Mécanisme 6 : Endpoints honeypot]
+Des endpoints \textit{honeypot} imitent des cibles classiques des outils de scan
+automatisés (\texttt{/wp-admin}, \texttt{/.env}, \texttt{/phpmyadmin}, etc.).
+Tout accès déclenche un enregistrement et peut conduire au bannissement de l'IP.
+\end{securitebox}
+
+\begin{lstlisting}[style=python, caption={Endpoints honeypot et politique de ban — app.py}]
+@app.route("/api/v1/admin/debug",   methods=["GET", "POST"])
+@app.route("/api/v1/admin/config",  methods=["GET", "POST"])
+@app.route("/api/internal/metrics", methods=["GET"])
+@app.route("/.env",                 methods=["GET"])
+@app.route("/wp-admin",             methods=["GET"])
+@app.route("/phpmyadmin",           methods=["GET"])
+def honeypot():
+    ip = request.remote_addr
+    should_ban = record_honeypot_hit(ip)  # 3 hits en 1h -> ban
+    log_audit('honeypot_hit', 'alert', details={'ip': ip, 'banned': should_ban})
+    if should_ban:
+        ban_ip(ip)  # Ban 24h
+    return jsonify({"error": "Not found"}), 404
+\end{lstlisting}
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{ll}
+\toprule
+\textbf{Paramètre} & \textbf{Valeur} \\
+\midrule
+Seuil de hits avant ban & 3 accès \\
+Fenêtre de comptage & 1 heure \\
+Durée du ban IP & 24 heures \\
+\bottomrule
+\end{tabular}
+\caption{Politique honeypot}
+\end{table}
+
+\section{Détection d'Anomalies Comportementales}
+
+\begin{securitebox}[Mécanisme 7 : Score de risque comportemental]
+Chaque soumission de code est évaluée par \code{record\_activity()} qui calcule
+un \textbf{risk score} (0--100). Si le score dépasse 60, l'incident est logué
+dans la table \code{audit\_logs} avec les flags détectés.
+\end{securitebox}
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{lll}
+\toprule
+\textbf{Signal} & \textbf{Condition} & \textbf{Points de risque} \\
+\midrule
+Rafale de soumissions & $>15$ soumissions en 60 secondes & +40 \\
+Heure inhabituelle & Entre 2h et 5h UTC & +20 \\
+Volume horaire élevé & $>50$ soumissions/heure & +30 \\
+\bottomrule
+\end{tabular}
+\caption{Signaux d'anomalie comportementale}
+\end{table}
+
+\section{Validation des Entrées}
+
+\begin{securitebox}[Validation systématique à la frontière]
+Toutes les données reçues du client sont validées avant traitement.
+\end{securitebox}
+
+\begin{lstlisting}[style=python, caption={Validators d'entrée — app.py}]
+EMAIL_RE       = re.compile(r"^[a-zA-Z0-9._%+\-]+@usms\.ac\.ma$", re.IGNORECASE)
+ALLOWED_LANGUAGES = {"Python", "Java", "C++", "JavaScript", "C", "Go", "Rust"}
+ALLOWED_LEVELS    = {"Debutant", "Intermediaire", "Avance"}
+
+def validate_email(email: str) -> bool:
+    return bool(email and EMAIL_RE.match(email))
+
+def validate_password(pw: str) -> bool:
+    return bool(pw and len(pw) >= 8)
+
+def safe_str(val, max_len: int = 200) -> str:
+    if not isinstance(val, str):
+        return ""
+    return val.strip()[:max_len]   # Troncature stricte
+\end{lstlisting}
+
+L'email est contraint au domaine institutionnel \texttt{usms.ac.ma}.
+Les langages et niveaux sont vérifiés contre des ensembles fixes (whitelist).
+
+\section{Journal d'Audit (Audit Logging)}
+
+\begin{securitebox}[Mécanisme 8 : Journal immuable]
+Chaque action sensible génère une entrée dans la table \code{audit\_logs}
+via \code{log\_audit()}. Les erreurs d'écriture du log ne propagent jamais
+d'exception pour ne pas bloquer l'action principale.
+\end{securitebox}
+
+Les actions auditées incluent : \code{login}, \code{logout}, \code{register},
+\code{submit}, \code{mfa\_setup}, \code{mfa\_enable}, \code{mfa\_disable},
+\code{mfa\_complete}, \code{exec\_blocked}, \code{prompt\_injection},
+\code{secrets\_detected}, \code{behavioral\_anomaly}, \code{honeypot\_hit},
+\code{ip\_blocked}, \code{plagiarism\_review}, \code{role\_change}.
+
+\section{Bilan de l'Architecture de Sécurité}
+
+\begin{center}
+\begin{tikzpicture}[
+  layer/.style={draw=bleu, fill=bleuClair!20, rounded corners=4pt,
+                minimum width=12cm, minimum height=0.8cm,
+                text centered, font=\small},
+  node distance=0.4cm
+]
+  \node[layer, fill=rouge!15, draw=rouge] (l1) {Requête HTTP entrante};
+  \node[layer, below=of l1] (l2) {IP Ban check (\texttt{before\_request})};
+  \node[layer, below=of l2] (l3) {Rate Limiting (Flask-Limiter)};
+  \node[layer, below=of l3] (l4) {CORS + Headers Talisman};
+  \node[layer, below=of l4] (l5) {JWT HttpOnly + CSRF};
+  \node[layer, below=of l5] (l6) {RBAC (\texttt{@roles\_required})};
+  \node[layer, below=of l6] (l7) {Validation entrées (\texttt{safe\_str}, whitelist)};
+  \node[layer, below=of l7] (l8) {Prompt Injection / Secrets Scanner};
+  \node[layer, below=of l8] (l9) {Behavioral Anomaly Scoring};
+  \node[layer, fill=vert!20, draw=vert, below=of l9] (l10) {Logique métier + Audit Log};
+
+  \foreach \i/\j in {l1/l2, l2/l3, l3/l4, l4/l5, l5/l6, l6/l7, l7/l8, l8/l9, l9/l10} {
+    \draw[-{Stealth}, thick, bleu] (\i.south) -- (\j.north);
+  }
+\end{tikzpicture}
+\end{center}
+
+% ============================================================
+\chapter{Sandbox d'Exécution de Code}
+% ============================================================
+
+\section{Architecture de la Sandbox}
+
+\begin{infobox}[Principe]
+La sandbox implémente \textbf{deux niveaux de protection indépendants} :
+l'analyse statique (toujours active) et l'exécution Docker isolée (si disponible).
+Un code doit passer les deux niveaux pour être exécuté.
+\end{infobox}
+
+\begin{center}
+\begin{tikzpicture}[
+  node/.style={draw=bleu, fill=bleuClair!30, rounded corners=5pt,
+               text centered, font=\small, minimum width=3.5cm, minimum height=1cm},
+  danger/.style={draw=rouge, fill=rouge!15, rounded corners=5pt,
+                 text centered, font=\small, minimum width=3.5cm, minimum height=1cm},
+  arrow/.style={-{Stealth}, thick},
+  node distance=2cm
+]
+  \node[node] (code) {Code soumis};
+  \node[node, right=2.5cm of code] (ast) {Analyse AST\\(Python)};
+  \node[danger, above=1.5cm of ast] (blocked) {BLOQUÉ\\HTTP 200 blocked:true};
+  \node[node, right=2.5cm of ast] (docker) {Exécution Docker};
+  \node[node, above=1.5cm of docker] (nodock) {Docker indisponible\\→ note utilisateur};
+  \node[node, right=2.5cm of docker] (result) {Résultat + sortie};
+
+  \draw[arrow, bleu] (code) -- (ast);
+  \draw[arrow, rouge] (ast) -- node[left, font=\tiny]{violation} (blocked);
+  \draw[arrow, bleu] (ast) -- node[above, font=\tiny]{sûr} (docker);
+  \draw[arrow, orange] (docker) -- (nodock);
+  \draw[arrow, vert] (docker) -- (result);
+\end{tikzpicture}
+\end{center}
+
+\section{Analyse Statique AST (Python)}
+
+Pour Python, le code est parsé en \textbf{arbre syntaxique abstrait (AST)}
+via le module standard Python \code{ast}. L'analyse détecte :
+
+\subsection{Appels et imports interdits}
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{ll}
+\toprule
+\textbf{Catégorie} & \textbf{Exemples} \\
+\midrule
+Appels directs bloqués & \code{exec()}, \code{eval()}, \code{compile()}, \code{\_\_import\_\_()} \\
+Fonctions d'introspection & \code{vars()}, \code{globals()}, \code{locals()}, \code{dir()} \\
+Modules interdits & \code{os}, \code{sys}, \code{subprocess}, \code{socket}, \code{threading} \\
+Attributs dunder & \code{\_\_class\_\_}, \code{\_\_subclasses\_\_}, \code{\_\_globals\_\_} \\
+Noms dangereux & \code{\_\_builtins\_\_}, \code{\_\_loader\_\_} \\
+\bottomrule
+\end{tabular}
+\caption{Éléments bloqués par l'analyse AST}
+\end{table}
+
+\subsection{Contrôle de complexité}
+
+Pour prévenir les attaques \textit{billion-laugh} et le code obfusqué profondément
+imbriqué, deux limites sont imposées :
+
+\begin{itemize}
+  \item \textbf{Nombre de nœuds AST} $\leq$ 5\,000
+  \item \textbf{Profondeur d'imbrication} $\leq$ 80 niveaux
+\end{itemize}
+
+\subsection{Détection de boucle infinie}
+
+Une heuristique détecte les patterns \code{while True:} et \code{while 1:} sans
+instruction \code{break} dans le corps immédiat, signalant un risque de DoS.
+
+\section{Exécution Docker Isolée}
+
+Si l'analyse statique réussit et que Docker est disponible, le code est exécuté
+dans un conteneur éphémère avec des contraintes strictes :
+
+\begin{lstlisting}[style=python, caption={Contraintes Docker — sandbox.py}]
+cmd = [
+    'docker', 'run', '--rm',
+    '--memory=128m',         # 128 Mo RAM max
+    '--memory-swap=128m',    # Pas de swap
+    '--cpus=0.5',            # 0.5 coeur CPU max
+    '--network=none',        # Pas d'acces reseau
+    '--read-only',           # Filesystem en lecture seule
+    '--tmpfs', '/tmp:noexec,nosuid,size=16m',  # /tmp 16 Mo, pas d'exec
+    '-i',                    # Stdin pour le code
+    image,                   # python:3.12-alpine ou node:20-alpine
+] + run_cmd
+\end{lstlisting}
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{ll}
+\toprule
+\textbf{Ressource} & \textbf{Limite} \\
+\midrule
+RAM & 128 Mo (sans swap) \\
+CPU & 0,5 cœur \\
+Réseau & Complètement isolé (\code{--network=none}) \\
+Système de fichiers & Read-only \\
+Répertoire temp & 16 Mo, sans exécution \\
+Timeout & 10 secondes \\
+Output stdout & 5\,000 caractères max \\
+Output stderr & 2\,000 caractères max \\
+\bottomrule
+\end{tabular}
+\caption{Contraintes d'isolation Docker}
+\end{table}
+
+% ============================================================
+\chapter{Détection de Plagiat}
+% ============================================================
+
+\begin{infobox}[Deux mécanismes complémentaires]
+La détection de plagiat utilise deux approches indépendantes et complémentaires :
+une approche structurelle (AST hash) et une approche textuelle (TF-IDF).
+Les deux s'exécutent en \textbf{arrière-plan} sans bloquer la réponse à l'étudiant.
+\end{infobox}
+
+\section{Hash AST Normalisé}
+
+Pour Python, le code est normalisé avant hachage :
+
+\begin{enumerate}
+  \item Suppression des commentaires
+  \item Parsing AST
+  \item \textbf{Renommage de tous les identifiants} non-builtins en \code{X0}, \code{X1}, \code{X2}...
+        (via la classe \code{\_Renamer} qui hérite de \code{ast.NodeTransformer})
+  \item Génération du hash SHA-256 de l'AST non-parsé normalisé
+\end{enumerate}
+
+Cette normalisation détecte les copies où l'étudiant a seulement renommé ses
+variables, fonctions ou classes. Deux codes structurellement identiques produisent
+le \textbf{même hash} même si tous les identifiants diffèrent.
+
+\section{TF-IDF Cosinus (tous langages)}
+
+Pour les langages non-Python et comme second mécanisme pour Python,
+la similarité textuelle est calculée par :
+
+\begin{enumerate}
+  \item Suppression des commentaires (\code{\#}, \code{//}, \code{/* */})
+  \item Remplacement des chaînes par \code{STR} et des nombres par \code{NUM}
+  \item Vectorisation TF-IDF avec n-grammes de caractères (3--5)
+  \item Calcul de la \textbf{similarité cosinus} entre les vecteurs
+  \item Flag si similarité $\geq 0.85$ (configurable via \code{TFIDF\_THRESHOLD})
+\end{enumerate}
+
+\section{Gestion des Signalements}
+
+Les similarités détectées sont stockées dans la table \code{plagiarism\_flags}
+et présentées aux instructeurs via \api{GET /api/admin/plagiarism}.
+Un instructeur peut marquer un signalement comme reviewé via
+\api{POST /api/admin/plagiarism/\{id\}/review}.
+
+% ============================================================
+\chapter{Service IA — Intégration OpenAI GPT-4o}
+% ============================================================
+
+\section{Architecture du Service IA}
+
+Tous les appels à l'API OpenAI transitent par la couche d'abstraction \fichier{ai\_service.py}
+qui utilise \textbf{httpx en mode streaming} pour des réponses progressives.
+
+\begin{lstlisting}[style=python, caption={Appel streaming GPT-4o — ai\_service.py}]
+def _call(system: str, user: str, max_tokens: int = 4096, temperature: float = 0.3) -> str:
+    payload = {
+        "model":       "gpt-4o",
+        "messages": [{"role": "system", "content": system},
+                     {"role": "user",   "content": user}],
+        "max_tokens":  max_tokens,
+        "temperature": temperature,
+        "stream":      True,   # Streaming pour reduire la latence percue
+    }
+    content_parts = []
+    with httpx.Client(timeout=TIMEOUT) as client:
+        with client.stream("POST", OPENAI_API_URL, json=payload) as resp:
+            for line in resp.iter_lines():
+                if line.startswith("data: ") and line != "data: [DONE]":
+                    chunk = json.loads(line[6:])
+                    piece = chunk["choices"][0].get("delta", {}).get("content") or ""
+                    content_parts.append(piece)
+    return "".join(content_parts).strip()
+\end{lstlisting}
+
+\section{Fonctions IA Exposées}
+
+\begin{table}[h!]
+\centering
+\begin{tabularx}{\textwidth}{llX}
+\toprule
+\textbf{Fonction} & \textbf{max\_tokens} & \textbf{Usage} \\
+\midrule
+\code{generate\_exercise()} & 4096 & Génération d'exercices JSON structurés \\
+\code{analyze\_code()} & 4096 & Analyse pédagogique du code soumis \\
+\code{chat\_response()} & 4096 & Réponses tuteur conversationnel \\
+\code{evaluate\_prompt()} & 4096 & Évaluation qualité + sécurité d'un prompt \\
+\code{evaluate\_qcm()} & --- & Correction QCM (logique pure, sans appel IA) \\
+\code{analyze\_conversation\_quality()} & 400 & Analyse passive qualité de prompt \\
+\bottomrule
+\end{tabularx}
+\caption{Fonctions du service IA}
+\end{table}
+
+Chaque fonction utilise un \textbf{prompt système spécialisé} qui force le retour
+en JSON valide (\textit{"Réponds UNIQUEMENT avec du JSON valide"}). La fonction
+\code{\_parse\_json()} extrait le JSON même si GPT-4o l'enveloppe dans des balises
+markdown (\code{```json...```}).
+
+% ============================================================
+\chapter{Fonctionnalités Principales}
+% ============================================================
+
+\section{Dashboard}
+
+Le tableau de bord présente les métriques d'apprentissage de l'étudiant connecté :
+taux de réussite, score moyen, exercices complétés, progression récente.
+
+\section{Exercices IA — Génération Personnalisée}
+
+L'étudiant sélectionne un \textbf{langage} (Python, Java, C++, JavaScript, C, Go, Rust),
+un \textbf{niveau} (Débutant, Intermédiaire, Avancé) et un \textbf{sujet}.
+GPT-4o génère un exercice structuré au format JSON :
+
+\begin{lstlisting}[style=python, caption={Format JSON d'exercice généré}]
+{
+  "title": "Calculatrice récursive",
+  "objective": "Implémenter la factorielle récursivement",
+  "statement": "Écrire une fonction fact(n) qui...",
+  "example_input": "5",
+  "example_output": "120",
+  "constraints": ["n >= 0", "n <= 20"],
+  "hint": "Pensez au cas de base : fact(0) = 1",
+  "difficulty_score": 4
+}
+\end{lstlisting}
+
+Le sujet saisi par l'étudiant est soumis au contrôle d'injection de prompt avant
+tout appel à l'IA.
+
+\section{Éditeur de Code}
+
+L'éditeur est un \code{<textarea>} stylisé avec détection de tabulations,
+indicateur de lignes/caractères, et intégration avec deux actions principales :
+
+\begin{itemize}
+  \item \textbf{Analyser avec IA} : soumet le code à \api{POST /api/submissions}
+        pour une analyse pédagogique complète (positifs, erreurs, corrections, score)
+  \item \textbf{Exécuter} : envoie le code à \api{POST /api/code/execute}
+        pour une exécution sandboxée
+\end{itemize}
+
+\section{Tuteur Conversationnel}
+
+Le chat implémente un historique glissant de 20 messages transmis à GPT-4o pour
+maintenir le contexte conversationnel. Le niveau de l'étudiant est inclus dans
+le prompt système pour personnaliser les explications.
+
+\section{Prompt Lab}
+
+Interface structurée en \textbf{3 onglets} :
+
+\begin{enumerate}
+  \item \textbf{Tester un prompt} : saisie manuelle, évaluation sécurité + qualité,
+        détection d'injections, version améliorée suggérée
+  \item \textbf{Analyses passives} : liste des conversations analysées automatiquement
+        avec scores détaillés sur 4 dimensions
+  \item \textbf{Progression mensuelle} : graphe d'évolution, badges, répartition par contexte
+\end{enumerate}
+
+\section{Suivi TP — TPTracker}
+
+Le module \code{TPTracker} surveille en arrière-plan l'activité système de l'étudiant
+durant une session TP via trois threads parallèles :
+
+\begin{itemize}
+  \item \textbf{Fenêtre active} (win32gui, toutes les 2s) : détecte les changements d'IDE,
+        navigateur, terminal
+  \item \textbf{Système de fichiers} (watchdog) : détecte les modifications de fichiers
+        \code{.py}, \code{.c}, \code{.java}, \code{.cpp}, etc.
+  \item \textbf{Processus} (psutil, toutes les 3s) : détecte le lancement de compilateurs
+        (python.exe, gcc.exe, javac.exe...)
+\end{itemize}
+
+\section{QCM de Positionnement}
+
+Un QCM multi-langages évalue automatiquement le niveau de l'étudiant à l'inscription
+et met à jour son champ \code{level} dans la base de données.
+
+% ============================================================
+\chapter{Nouvelles Fonctionnalités Analytics}
+% ============================================================
+
+\section{Feature 1 — Conversation Tracker (Analyse Passive)}
+
+\begin{infobox}[Principe]
+Chaque message envoyé par un étudiant dans le chat est analysé \textbf{en arrière-plan}
+par GPT-4o pour évaluer la qualité de sa formulation en tant que prompt IA.
+L'étudiant ne voit aucun indicateur de ce suivi.
+\end{infobox}
+
+\subsection{Architecture}
+
+Le traitement est entièrement asynchrone grâce à un thread Python daemon :
+
+\begin{lstlisting}[style=python, caption={Background analysis thread — app.py}]
+def _analyze_conversation_bg(student_id: int, message_text: str, context: str):
+    """Non-bloquant : ne ralentit jamais la reponse au chat."""
+    if len(message_text.strip()) < 15:
+        return  # Ignore les messages trop courts
+
+    def run():
+        with app.app_context():  # Nouveau contexte SQLAlchemy pour le thread
+            try:
+                result = analyze_conversation_quality(message_text, context)
+                analysis = ConversationAnalysis(
+                    student_id=student_id,
+                    message_text=message_text[:2000],
+                    context=context,
+                    quality_score=result.get('quality_score'),
+                    clarity=result.get('clarity'),
+                    # ...
+                )
+                db.session.add(analysis)
+                db.session.commit()
+            except Exception:
+                app.logger.exception("background analysis failed (non-critical)")
+
+    threading.Thread(target=run, daemon=True).start()
+\end{lstlisting}
+
+\subsection{Dimensions d'évaluation}
+
+GPT-4o évalue chaque message selon 4 dimensions (0--100) :
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{lp{9cm}}
+\toprule
+\textbf{Dimension} & \textbf{Définition} \\
+\midrule
+Clarté & Le message est-il compréhensible, sans ambiguïté ? \\
+Spécificité & La demande est-elle précise et contextualisée ? \\
+Contextualisation & L'étudiant fournit-il suffisamment d'informations contextuelles ? \\
+Structure & Le message suit-il un format logique (rôle, tâche, contraintes) ? \\
+\bottomrule
+\end{tabular}
+\caption{Dimensions d'évaluation de la qualité d'un prompt}
+\end{table}
+
+\section{Feature 2 — Progression Mensuelle}
+
+La route \api{GET /api/analytics/prompt-progress} agrège les analyses par mois et
+calcule la progression avec un système de \textbf{5 badges} :
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{cll}
+\toprule
+\textbf{Score requis} & \textbf{Badge} & \textbf{Icône} \\
+\midrule
+$\geq 30$ & Débutant IA & 🌱 \\
+$\geq 50$ & Communicateur IA & 💬 \\
+$\geq 70$ & Prompt Craftsman & ⚡ \\
+$\geq 85$ & Prompt Expert & 🏆 \\
+$\geq 95$ & Prompt Master & 🔮 \\
+\bottomrule
+\end{tabular}
+\caption{Système de badges de progression}
+\end{table}
+
+\section{Feature 3 — Timeline de Rédaction de Code (Vue Admin)}
+
+\subsection{Collecte des snapshots}
+
+L'éditeur React envoie un snapshot toutes les \textbf{10 secondes} si le code
+a changé depuis le dernier snapshot :
+
+\begin{lstlisting}[style=js, caption={Intervalle de snapshot — Editor.jsx}]
+useEffect(() => {
+    const takeSnapshot = () => {
+        const curr = codeRef.current;
+        const prev = prevCodeRef.current;
+        if (curr === prev) return; // Rien change, pas de snapshot
+
+        const charDelta = curr.length - prev.length;
+        // Copier-coller : delta > 50 chars ET evenement paste detecte
+        const isPaste = pasteDetected.current && charDelta > 50;
+        pasteDetected.current = false; // Reset du drapeau
+
+        saveCodeSnapshot({
+            code_snapshot: curr,
+            exercise_id:   exerciseRef.current?.id ?? null,
+            lines_added:   Math.max(0, currLines - prevLines),
+            lines_removed: Math.max(0, prevLines - currLines),
+            char_delta:    charDelta,
+            is_paste:      isPaste,
+        }); // Fire-and-forget
+
+        prevCodeRef.current = curr;
+    };
+    const interval = setInterval(takeSnapshot, 10000);
+    return () => clearInterval(interval);
+}, []); // Deps vides intentionnellement - tout passe par les refs
+\end{lstlisting}
+
+\subsection{Détection du copier-coller}
+
+La détection combine deux signaux :
+
+\begin{enumerate}
+  \item \textbf{Événement \code{onPaste}} sur le textarea → lève le drapeau \code{pasteDetected.current = true}
+  \item \textbf{Delta de caractères $>$ 50} au snapshot suivant
+\end{enumerate}
+
+Cette combinaison élimine les faux positifs (frappe rapide courte) tout en
+capturant les collages réels de blocs de code.
+
+\subsection{Métriques calculées côté serveur}
+
+\begin{lstlisting}[style=python, caption={Calcul des metriques — app.py}]
+typed_chars  = sum(s.char_delta for s in snapshots if not s.is_paste and s.char_delta > 0)
+pasted_chars = sum(s.char_delta for s in snapshots if s.is_paste     and s.char_delta > 0)
+total_delta  = max(1, typed_chars + pasted_chars)
+
+metrics = {
+    'total_seconds':  total_sec,
+    'manual_ratio':   round((typed_chars / total_delta) * 100),
+    'paste_ratio':    round((pasted_chars / total_delta) * 100),
+    'typing_speed':   round(typed_chars / max(1, total_sec / 60)),  # chars/min
+    'paste_events':   sum(1 for s in snapshots if s.is_paste),
+    'inactivity_gaps': gaps,  # Periodes > 2 min sans modification
+}
+\end{lstlisting}
+
+\subsection{Interface Admin Timeline}
+
+La vue admin (\fichier{AdminTimeline.jsx}) présente :
+
+\begin{itemize}
+  \item \textbf{Sélecteur étudiant/exercice} : liste uniquement les étudiants ayant des snapshots
+  \item \textbf{Graphe LineChart} : axe X = minutes depuis le début, axe Y = nombre de caractères
+  \item \textbf{Points rouges} sur le graphe aux moments de copier-coller détecté
+  \item \textbf{Bouton Replay} : rejoue la session snapshot par snapshot (300ms/snapshot)
+  \item \textbf{Aperçu du code} : affiche le code exact au snapshot courant
+  \item \textbf{Périodes d'inactivité} : liste les gaps $>$ 2 minutes avec durée
+\end{itemize}
+
+% ============================================================
+\chapter{API REST — Référence Complète}
+% ============================================================
+
+\section{Authentification}
+
+\begin{table}[h!]
+\centering
+\begin{tabularx}{\textwidth}{lllX}
+\toprule
+\textbf{Méthode} & \textbf{Endpoint} & \textbf{Auth} & \textbf{Description} \\
+\midrule
+POST & \api{/auth/register} & Non & Inscription (email @usms.ac.ma) \\
+POST & \api{/auth/login} & Non & Connexion, retourne JWT cookies \\
+POST & \api{/auth/logout} & Oui & Déconnexion + blacklist token \\
+GET  & \api{/auth/me} & Oui & Profil utilisateur courant \\
+POST & \api{/auth/refresh} & Refresh & Renouvellement access token \\
+POST & \api{/auth/mfa/setup} & Oui & Génère secret + QR code TOTP \\
+POST & \api{/auth/mfa/enable} & Oui & Active le MFA après vérification \\
+POST & \api{/auth/mfa/disable} & Oui & Désactive le MFA \\
+POST & \api{/auth/mfa/complete} & Non & Finalise le login MFA \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Exercices, Soumissions, Sandbox}
+
+\begin{table}[h!]
+\centering
+\begin{tabularx}{\textwidth}{lllX}
+\toprule
+\textbf{Méthode} & \textbf{Endpoint} & \textbf{Auth} & \textbf{Description} \\
+\midrule
+POST & \api{/exercises/generate} & Oui & Génération GPT-4o \\
+GET  & \api{/exercises} & Oui & Liste des exercices \\
+GET  & \api{/exercises/\{id\}} & Oui & Détail d'un exercice \\
+POST & \api{/submissions} & Oui & Soumission + analyse IA + plagiat \\
+GET  & \api{/submissions} & Oui & Soumissions de l'étudiant \\
+POST & \api{/code/execute} & Oui & Exécution sandbox Docker \\
+POST & \api{/code/analyze-security} & Oui & Analyse statique seule \\
+POST & \api{/code/snapshot} & Oui & Snapshot périodique (Feature 3) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Chat, Prompts, Analytics}
+
+\begin{table}[h!]
+\centering
+\begin{tabularx}{\textwidth}{lllX}
+\toprule
+\textbf{Méthode} & \textbf{Endpoint} & \textbf{Auth} & \textbf{Description} \\
+\midrule
+POST   & \api{/chat} & Oui & Message au tuteur IA \\
+GET    & \api{/chat/history} & Oui & Historique des messages \\
+DELETE & \api{/chat/history} & Oui & Effacement de l'historique \\
+POST   & \api{/prompts/evaluate} & Oui & Évaluation manuelle d'un prompt \\
+GET    & \api{/prompts} & Oui & Historique des prompts \\
+DELETE & \api{/prompts/\{id\}} & Oui & Suppression d'un prompt \\
+GET    & \api{/conversations/analyses} & Oui & Analyses passives (Feature 1) \\
+GET    & \api{/analytics} & Oui & Statistiques globales \\
+GET    & \api{/analytics/prompt-progress} & Oui & Progression mensuelle (Feature 2) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Administration}
+
+\begin{table}[h!]
+\centering
+\begin{tabularx}{\textwidth}{lllX}
+\toprule
+\textbf{Méthode} & \textbf{Endpoint} & \textbf{Rôle} & \textbf{Description} \\
+\midrule
+GET   & \api{/admin/logs} & admin/instructor & Logs d'audit paginés \\
+GET   & \api{/admin/plagiarism} & admin/instructor & Signalements de plagiat \\
+POST  & \api{/admin/plagiarism/\{id\}/review} & admin/instructor & Marquer comme reviewé \\
+GET   & \api{/admin/users} & admin & Liste de tous les utilisateurs \\
+PATCH & \api{/admin/users/\{id\}/role} & admin & Modifier le rôle \\
+GET   & \api{/admin/security/stats} & admin & Statistiques de sécurité temps réel \\
+GET   & \api{/admin/timeline/students} & admin/instructor & Étudiants avec snapshots \\
+GET   & \api{/admin/timeline/\{id\}} & admin/instructor & Timeline code d'un étudiant \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ============================================================
+\chapter{Flux d'Authentification Détaillé}
+% ============================================================
+
+\section{Connexion sans MFA}
+
+\begin{center}
+\begin{tikzpicture}[
+  step/.style={draw=bleu, fill=bleuClair!20, rounded corners=4pt,
+               text centered, font=\footnotesize, minimum height=0.7cm,
+               minimum width=5cm},
+  check/.style={draw=orange, fill=orange!10, diamond, aspect=2,
+                text centered, font=\footnotesize, minimum width=4cm},
+  ok/.style={draw=vert, fill=vert!10, rounded corners=4pt,
+             text centered, font=\footnotesize, minimum height=0.7cm,
+             minimum width=5cm},
+  ko/.style={draw=rouge, fill=rouge!10, rounded corners=4pt,
+             text centered, font=\footnotesize, minimum height=0.7cm,
+             minimum width=5cm},
+  arrow/.style={-{Stealth}, thick},
+  node distance=1.2cm
+]
+  \node[step] (r) {POST /auth/login \{email, password\}};
+  \node[check, below=of r] (lock) {Compte bloqué ?};
+  \node[ko, right=3cm of lock] (blocked) {HTTP 429 — attendre Xs};
+  \node[check, below=of lock] (pw) {bcrypt.checkpw() ?};
+  \node[ko, right=3cm of pw] (bad) {HTTP 401 + record\_failed\_login()};
+  \node[check, below=of pw] (mfa) {MFA activé ?};
+  \node[ok, right=3cm of mfa] (mfaflow) {mfa\_token temporaire 5 min};
+  \node[ok, below=of mfa] (jwt) {JWT cookies + csrf\_token};
+
+  \draw[arrow] (r) -- (lock);
+  \draw[arrow] (lock) -- node[above, font=\tiny]{oui} (blocked);
+  \draw[arrow] (lock) -- node[left, font=\tiny]{non} (pw);
+  \draw[arrow] (pw) -- node[above, font=\tiny]{invalide} (bad);
+  \draw[arrow] (pw) -- node[left, font=\tiny]{valide} (mfa);
+  \draw[arrow] (mfa) -- node[above, font=\tiny]{oui} (mfaflow);
+  \draw[arrow] (mfa) -- node[left, font=\tiny]{non} (jwt);
+\end{tikzpicture}
+\end{center}
+
+\section{Connexion avec MFA (TOTP)}
+
+Si le MFA est activé, le login retourne un \code{mfa\_token} au lieu des JWT définitifs.
+L'étudiant doit compléter la vérification dans une seconde requête :
+
+\begin{enumerate}
+  \item \api{POST /auth/login} → \code{mfa\_required: true} + \code{mfa\_token} (5 min)
+  \item L'utilisateur saisit son code TOTP depuis Google Authenticator
+  \item \api{POST /auth/mfa/complete} avec \code{mfa\_token} + \code{totp\_code}
+        → vérification TOTP via \code{verify\_totp\_once()} (anti-replay)
+  \item Si valide : émission des JWT cookies définitifs
+\end{enumerate}
+
+\section{Flux de Renouvellement de Token}
+
+\begin{enumerate}
+  \item Le frontend stocke le CSRF refresh token en mémoire (\code{\_refreshCsrfToken})
+  \item Lorsque l'access token expire (15 min), une requête 401 est interceptée
+  \item \api{POST /auth/refresh} avec le cookie refresh + header \code{X-CSRF-TOKEN}
+  \item Nouveau access token émis si le refresh token est valide et non révoqué
+\end{enumerate}
+
+% ============================================================
+\chapter{Frontend React — Architecture Composants}
+% ============================================================
+
+\section{Structure des composants}
+
+\begin{table}[h!]
+\centering
+\begin{tabularx}{\textwidth}{lX}
+\toprule
+\textbf{Composant} & \textbf{Rôle} \\
+\midrule
+\code{App.jsx} & Routeur principal, gestion état global auth \\
+\code{Auth.jsx} & Login / Register avec gestion MFA \\
+\code{Sidebar.jsx} & Navigation avec RBAC (items admin filtrés par rôle) \\
+\code{Dashboard.jsx} & Vue d'ensemble métriques étudiant \\
+\code{Exercises.jsx} & Génération et listing des exercices IA \\
+\code{Editor.jsx} & Éditeur de code + sandbox + \textbf{snapshots (Feature 3)} \\
+\code{Chat.jsx} & Interface tuteur conversationnel \\
+\code{PromptLab.jsx} & Lab prompt + \textbf{analyses passives + progression (F1+F2)} \\
+\code{Analytics.jsx} & Graphes de performance (recharts) \\
+\code{TPTracker.jsx} & Interface suivi session TP \\
+\code{MFASetup.jsx} & Configuration MFA TOTP \\
+\code{AdminTimeline.jsx} & \textbf{Vue admin code timeline (Feature 3)} \\
+\bottomrule
+\end{tabularx}
+\caption{Composants React}
+\end{table}
+
+\section{Gestion de l'authentification côté client}
+
+L'état d'authentification est géré dans \code{App.jsx} avec le hook \code{useState}.
+Un écouteur d'événement \code{unauthorized} permet à tous les composants de déclencher
+une déconnexion automatique sans couplage direct :
+
+\begin{lstlisting}[style=js, caption={Gestion globale des événements 401 — App.jsx}]
+useEffect(() => {
+    checkAuth();
+    const handleUnauthorized = () => setUser(null);
+    window.addEventListener('unauthorized', handleUnauthorized);
+    return () => window.removeEventListener('unauthorized', handleUnauthorized);
+}, []);
+\end{lstlisting}
+
+% ============================================================
+\chapter{Conclusion et Perspectives}
+% ============================================================
+
+\section{Bilan du projet}
+
+CodeMentor réalise l'intégration cohérente de plusieurs domaines techniques
+complexes : IA générative, cybersécurité défensive, analyse de code, et
+pédagogie numérique. Les principaux accomplissements sont :
+
+\begin{itemize}
+  \item \textbf{Sécurité multicouche} : 10+ mécanismes de protection indépendants
+        couvrant tous les vecteurs d'attaque connus (XSS, CSRF, brute-force,
+        prompt injection, code injection, timing attacks)
+  \item \textbf{IA intégrée} : 6 fonctions GPT-4o couvrant génération, analyse,
+        conversation, évaluation et tracking passif
+  \item \textbf{Sandbox robuste} : analyse AST multi-langages + isolation Docker
+        avec contraintes mémoire, CPU, réseau et système de fichiers
+  \item \textbf{Détection de plagiat} : deux mécanismes complémentaires (structurel + textuel)
+  \item \textbf{Analytics admin} : timeline de code avec détection copier-coller
+        et métriques de comportement de rédaction
+
+\end{itemize}
+
+\section{Perspectives d'évolution}
+
+\begin{enumerate}
+  \item \textbf{Persistance Redis} pour la blacklist JWT, le rate limiting et
+        les locks de comptes (passage à l'échelle multi-instance)
+  \item \textbf{WebSockets} pour le streaming des réponses IA en temps réel
+  \item \textbf{Extension de la sandbox} à Go, Rust et C/C++ via Docker
+  \item \textbf{Analyse NLP avancée} des messages pour détecter les demandes
+        de solutions directes (triche via l'IA)
+  \item \textbf{Dashboard enseignant} avec visualisations agrégées de classe
+  \item \textbf{Intégration LMS} (Moodle) pour synchroniser les exercices
+        avec le programme pédagogique officiel
+  \item \textbf{Chiffrement au repos} des données sensibles (soumissions, analyses)
+        via SQLCipher ou chiffrement applicatif
+\end{enumerate}
+
+\section{Remerciements}
+
+Les auteurs remercient chaleureusement \textbf{Pr. Erritali} pour son encadrement
+et ses orientations tout au long de ce projet, ainsi que l'équipe pédagogique de
+l'\textbf{École Nationale des Sciences Appliquées de Béni Mellal} pour le cadre
+institutionnel et les ressources mises à disposition.
+
+% ── ANNEXES ───────────────────────────────────────────────────────────────────
+\appendix
+
+\chapter{Schéma de la Base de Données}
+
+\begin{center}
+\begin{tikzpicture}[
+  table/.style={draw=bleu, fill=bleuClair!20, rounded corners=3pt,
+                text centered, font=\scriptsize\ttfamily,
+                minimum width=2.8cm},
+  fk/.style={-{Stealth}, dashed, gris, thick},
+  node distance=2cm
+]
+  \node[table, minimum height=3.5cm] (students) {
+    \textbf{students}\\[2pt]
+    \underline{id}\\name\\email\\password\_hash\\level\\role\\mfa\_secret\\mfa\_enabled
+  };
+
+  \node[table, minimum height=2cm, above right=1.5cm and 3.5cm of students] (exercises) {
+    \textbf{exercises}\\[2pt]
+    \underline{id}\\language\\level\\topic\\content
+  };
+
+  \node[table, minimum height=2.5cm, right=3.5cm of students] (submissions) {
+    \textbf{submissions}\\[2pt]
+    \underline{id}\\student\_id $\rightarrow$\\exercise\_id $\rightarrow$\\code\\feedback\\score
+  };
+
+  \node[table, minimum height=2cm, below right=1.5cm and 3.5cm of students] (chat) {
+    \textbf{chat\_messages}\\[2pt]
+    \underline{id}\\student\_id $\rightarrow$\\role\\content
+  };
+
+  \node[table, minimum height=2cm, below=2.5cm of students] (analyses) {
+    \textbf{conversation\_analyses}\\[2pt]
+    \underline{id}\\student\_id $\rightarrow$\\context\\quality\_score\\clarity
+  };
+
+  \node[table, minimum height=2cm, below left=1.5cm and 3cm of students] (snapshots) {
+    \textbf{code\_snapshots}\\[2pt]
+    \underline{id}\\student\_id $\rightarrow$\\exercise\_id\\code\_snapshot\\is\_paste
+  };
+
+  \node[table, minimum height=2cm, above left=1.5cm and 3cm of students] (audit) {
+    \textbf{audit\_logs}\\[2pt]
+    \underline{id}\\user\_id $\rightarrow$\\action\\status\\ip\_address
+  };
+
+  \draw[fk] (submissions.west) -- (students.east);
+  \draw[fk] (submissions.north) -- (exercises.south);
+  \draw[fk] (chat.north) -- (students.east);
+  \draw[fk] (analyses.north) -- (students.south);
+  \draw[fk] (snapshots.east) -- (students.south);
+  \draw[fk] (audit.east) -- (students.north);
+\end{tikzpicture}
+\end{center}
+
+\chapter{Résumé des Mécanismes de Sécurité}
+
+\begin{longtable}{lllp{5cm}}
+\toprule
+\textbf{\#} & \textbf{Mécanisme} & \textbf{Module} & \textbf{Protection} \\
+\midrule
+\endhead
+1 & bcrypt & app.py & Mots de passe résistants aux rainbow tables \\
+2 & JWT HttpOnly & app.py & Vol de session par XSS impossible \\
+3 & CSRF double-submit & app.py / api.js & CSRF sur requêtes mutantes \\
+4 & JWT Blacklist & security.py & Révocation immédiate après logout \\
+5 & Account Lockout & security.py & Brute-force login \\
+6 & TOTP MFA & security.py & Compromission mot de passe seul \\
+7 & TOTP Replay & security.py & Réutilisation code OTP \\
+8 & Rate Limiting & app.py & DoS applicatif, abus API \\
+9 & CORS strict & app.py & Requêtes cross-origin non autorisées \\
+10 & CSP / HSTS & app.py & XSS, clickjacking, downgrade HTTP \\
+11 & Security Headers & security.py & MIME sniffing, référents, permissions \\
+12 & RBAC & app.py & Escalade de privilèges \\
+13 & Input Validation & app.py & Injection, oversized payloads \\
+14 & Prompt Injection & security.py & Manipulation du modèle IA \\
+15 & Secrets Scanner & security.py & Fuite de credentials dans le code \\
+16 & Honeypot & app.py + security.py & Scanners automatisés \\
+17 & IP Ban & security.py & Acteurs malveillants persistants \\
+18 & Behavioral Anomaly & security.py & Comportements suspects \\
+19 & Audit Logging & app.py & Traçabilité et non-répudiation \\
+20 & Sandbox AST + Docker & sandbox.py & Exécution de code malveillant \\
+21 & Plagiarism Detection & plagiarism.py & Triche inter-étudiants \\
+22 & Cache-Control & security.py & Mise en cache de données sensibles \\
+\bottomrule
+\caption{Récapitulatif des 22 mécanismes de sécurité}
+\end{longtable}
+
+\end{document}

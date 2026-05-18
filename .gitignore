@@ -1,0 +1,88 @@
+# ==========================
+# Environnement & Secrets
+# ==========================
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+secrets/
+
+# ==========================
+# Python
+# ==========================
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+*.egg
+.venv/
+venv/
+env/
+.eggs/
+*.so
+*.db
+*.sqlite3
+instance/
+migrations/
+
+# ==========================
+# Node.js / Frontend
+# ==========================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.npm
+.yarn/
+dist/
+.next/
+out/
+
+# ==========================
+# IDE & Editeurs
+# ==========================
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# ==========================
+# Logs
+# ==========================
+*.log
+logs/
+
+# ==========================
+# Fichiers temporaires
+# ==========================
+*.tmp
+*.bak
+*.orig
+
+# ==========================
+# LaTeX (fichiers générés)
+# ==========================
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.gz
+*.out
+*.synctex.gz
+*.toc
+*.lof
+*.lot
+*.idx
+*.ilg
+*.ind
+*.nav
+*.snm
+*.vrb

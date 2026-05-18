@@ -1,0 +1,33 @@
+% ============================================================
+%  INTRODUCTION GÉNÉRALE
+% ============================================================
+\chapter*{Introduction générale}
+\addcontentsline{toc}{chapter}{Introduction générale}
+\markboth{Introduction générale}{Introduction générale}
+
+\hspace{1cm}L'apprentissage de la programmation occupe une place centrale dans la formation des ingénieurs en \gls{ia} et en cybersécurité. Pourtant, les étudiants se heurtent souvent à des difficultés récurrentes : diversité des niveaux, blocages techniques, manque de feedback immédiat, et absence d'outils suffisamment robustes pour concilier accompagnement pédagogique et maîtrise des risques liés à l'exécution de code.
+
+Dans le contexte actuel, les grands modèles de langage ouvrent des perspectives nouvelles pour le tutorat, la génération de contenu et l'aide contextualisée. Toutefois, leur intégration dans une plateforme éducative ne peut être envisagée sans un effort de conception rigoureux sur les plans logiciel, pédagogique et sécuritaire. Il ne suffit pas d'ajouter une interface conversationnelle ; il faut également encadrer les usages, tracer les interactions, sécuriser les sessions et isoler l'exécution du code étudiant.
+
+Le projet \textbf{CodeMentor} répond à cette ambition. Il s'agit d'une plateforme web full-stack pensée pour l'ENSA Béni Mellal, qui réunit dans un même environnement :
+\begin{itemize}
+  \item un espace d'authentification et de gestion des rôles ;
+  \item un test de niveau initial ;
+  \item un générateur d'exercices piloté par IA ;
+  \item un éditeur avec analyse de sécurité et exécution contrôlée ;
+  \item un tuteur conversationnel intelligent ;
+  \item un laboratoire d'analyse de prompts ;
+  \item un assistant TP guidé ;
+  \item des outils d'analytics et d'administration.
+\end{itemize}
+
+Au-delà des fonctionnalités pédagogiques, le cœur du projet réside dans l'architecture de défense en profondeur : cookies JWT \texttt{HttpOnly}, protection \gls{csrf}, verrouillage de compte, \gls{mfa} par \gls{totp}, détection d'injection de prompt, scanner de secrets, endpoints honeypot, journaux d'audit, détection comportementale et sandbox d'exécution multicouche.
+
+Le présent rapport est structuré en trois chapitres :
+\begin{itemize}
+  \item \textbf{Chapitre I} : contexte général, problématique, objectifs et exigences du projet ;
+  \item \textbf{Chapitre II} : état de l'art autour des plateformes d'apprentissage, des systèmes tutoriels intelligents, des \gls{llm} et de l'exécution sécurisée ;
+  \item \textbf{Chapitre III} : conception, réalisation, sécurité, sandbox, validation et résultats.
+\end{itemize}
+
+L'objectif de ce mémoire est donc double : présenter la réalisation technique de \textbf{CodeMentor} et montrer en quoi cette plateforme constitue une réponse cohérente, réaliste et sécurisée aux besoins pédagogiques d'une filière d'ingénierie orientée IA et cybersécurité.

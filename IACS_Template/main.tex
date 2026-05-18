@@ -1,0 +1,358 @@
+% ============================================================
+%  RAPPORT APP — CODEMENTOR
+%  Filière IACS — ENSA Béni Mellal
+% ============================================================
+\documentclass[12pt, a4paper, oneside]{report}
+
+\input{config/packages}
+\addbibresource{references.bib}
+\input{config/glossary}
+
+\hypersetup{
+  pdftitle={CodeMentor — Rapport APP IACS},
+  pdfauthor={Hamza EL MOURABIT et Zine-elabidine CHOUALI},
+  pdfsubject={Mémoire de Projet - Module Apprentissage Par Projet},
+  pdfkeywords={CodeMentor, IACS, ENSA Béni Mellal, GPT-4o, sandbox, sécurité}
+}
+
+\begin{document}
+
+% ============================================================
+%  PAGE DE GARDE
+% ============================================================
+\begin{titlepage}
+\begin{tikzpicture}[remember picture, overlay]
+
+  \fill[iacsPrimary]
+    ([yshift=-2mm]current page.north west) rectangle ([yshift=-5mm]current page.north east);
+  \fill[iacsPrimary]
+    ([yshift=5mm]current page.south west) rectangle ([yshift=2mm]current page.south east);
+
+  \node[anchor=north west] at ([xshift=1.5cm, yshift=-1.2cm]current page.north west) {
+    \includegraphics[height=2.5cm]{figures/logo_ensa.png}
+  };
+
+  \node[anchor=north east] at ([xshift=-5cm, yshift=-1.6cm]current page.north east) {
+    \begin{minipage}{9cm}
+      \centering
+      \textcolor{black}{\small\bfseries Université Sultan Moulay Slimane}\\
+      \textcolor{iacsTeal}{\large\bfseries École Nationale des Sciences Appliquées}\\
+      \textcolor{iacsTeal}{\small\bfseries Béni Mellal}
+    \end{minipage}
+  };
+
+  \draw[iacsPrimary, line width=1.2pt]
+    ([xshift=1.5cm, yshift=-4cm]current page.north west) --
+    ([xshift=-1.5cm, yshift=-4cm]current page.north east);
+
+  \node[anchor=north, text width=14cm, align=center]
+    at ([yshift=-5.8cm]current page.north) {
+    {\fontsize{14}{16}\selectfont\color{iacsDark}
+      \textbf{Mémoire de Projet - Module Apprentissage Par Projet}}\\[8pt]
+    {\fontsize{16}{20}\selectfont\bfseries\sffamily\color{iacsPrimary}
+      Filière :}\\[4pt]
+    {\fontsize{18}{22}\selectfont\bfseries\sffamily\color{iacsPrimary}
+      Intelligence Artificielle et Cybersécurité}
+  };
+
+  \draw[iacsAccent, line width=1pt]
+    ([xshift=4cm, yshift=-9.2cm]current page.north west) --
+    ([xshift=-4cm, yshift=-9.2cm]current page.north east);
+
+  \node[anchor=north, font=\large\itshape\color{iacsGray}]
+    at ([yshift=-9.7cm]current page.north) {Sous le thème :};
+
+  \node[
+    anchor=north,
+    draw=iacsPrimary,
+    line width=1.5pt,
+    rounded corners=5pt,
+    fill=iacsLight!40,
+    inner xsep=20pt,
+    inner ysep=14pt,
+    text width=13cm,
+    align=center,
+    drop shadow={shadow xshift=1.5pt, shadow yshift=-1.5pt, opacity=0.12}
+  ] at ([yshift=-10.5cm]current page.north) {
+    {\fontsize{18}{24}\selectfont\bfseries\sffamily\color{iacsPrimary}
+      CodeMentor : Plateforme pédagogique intelligente et sécurisée\\
+      pour l'apprentissage de la programmation}
+  };
+
+  \node[anchor=north, text width=14cm, align=center]
+    at ([yshift=-13.95cm]current page.north) {
+    {\normalsize\color{iacsDark} Réalisé par :}\\[4pt]
+    {\large\bfseries\color{iacsPrimary} Hamza EL MOURABIT}\\[2pt]
+    {\large\bfseries\color{iacsPrimary} Zine-elabidine CHOUALI}\\[12pt]
+    {\normalsize\color{iacsDark} Encadré par :}\\[4pt]
+    {\normalsize\bfseries\color{iacsSecondary}
+      Pr. ERRITALI Mohammed (ENSA Béni Mellal)}
+  };
+
+  \node[anchor=north, text width=14cm]
+    at ([yshift=-18.1cm]current page.north) {
+    \centering
+    {\normalsize\bfseries\color{iacsPrimary}
+      Soutenu le 22 mai 2026 devant le jury composé de :}\\[8pt]
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{>{\raggedright}p{4.8cm} >{\raggedright}p{4.8cm} >{\raggedright\arraybackslash}p{3.2cm}}
+      \rowcolor{iacsPrimary!12}
+      \textbf{Membre} & \textbf{Établissement} & \textbf{Qualité} \\
+      \hline
+      Pr. OUNACHAD & ENSA Béni Mellal & Rapporteur \\
+      Pr. GOUSKIR & ENSA Béni Mellal & Rapporteur \\
+      Pr. ERRITALI Mohammed & ENSA Béni Mellal & Encadrant \\
+    \end{tabular}
+  };
+
+  \node[anchor=south, font=\large\bfseries\sffamily\color{iacsPrimary}]
+    at ([yshift=1.2cm]current page.south) {
+    Année universitaire : 2025--2026
+  };
+
+\end{tikzpicture}
+\end{titlepage}
+
+\pagenumbering{roman}
+
+% ============================================================
+%  AVANT-PROPOS
+% ============================================================
+\chapter*{Avant-propos}
+\addcontentsline{toc}{chapter}{Avant-propos}
+\markboth{Avant-propos}{Avant-propos}
+
+Ce rapport présente le travail réalisé dans le cadre du module \textbf{Apprentissage Par Projet (APP)} de la filière \textbf{Intelligence Artificielle et Cybersécurité (IACS)} à l'École Nationale des Sciences Appliquées de Béni Mellal.
+
+Le projet a été mené au sein de l'ENSA Béni Mellal durant le semestre de printemps de l'année universitaire \textbf{2025--2026}, sous l'encadrement de \textbf{Pr. ERRITALI Mohammed}. Notre objectif était de concevoir une plateforme pédagogique complète, capable d'aider les étudiants à apprendre la programmation à travers un accompagnement intelligent, personnalisé et sécurisé.
+
+Le présent mémoire expose la problématique pédagogique et technique adressée, les choix d'architecture retenus, les mécanismes de sécurité mis en place, la conception du sandbox d'exécution, ainsi que les résultats obtenus sur le prototype final \textbf{CodeMentor}.
+
+\vfill
+
+% ============================================================
+%  RÉSUMÉ
+% ============================================================
+\chapter*{Résumé}
+\addcontentsline{toc}{chapter}{Résumé}
+\markboth{Résumé}{Résumé}
+
+\begin{tcolorbox}[colback=iacsLight!30, colframe=iacsPrimary, boxrule=0.5pt, arc=3pt]
+  \textbf{Résumé ---}
+  L'enseignement de la programmation en cycle ingénieur se heurte fréquemment à trois difficultés majeures : l'hétérogénéité des niveaux, le manque de feedback individualisé et la difficulté à encadrer l'intégrité académique lorsque les étudiants manipulent du code et des outils d'intelligence artificielle. Afin de répondre à ces enjeux, nous avons conçu et réalisé \textbf{CodeMentor}, une plateforme web pédagogique intelligente destinée aux étudiants de l'ENSA Béni Mellal.
+
+  L'application repose sur une architecture trois-tiers combinant un frontend React 18, un backend Flask 3 et une base de données SQLite gérée par SQLAlchemy. La plateforme intègre plusieurs modules complémentaires : authentification sécurisée, test de niveau par QCM, génération d'exercices adaptés, éditeur de code avec analyse de sécurité et exécution contrôlée, tuteur conversationnel IA, laboratoire d'analyse de prompts, assistant TP guidé, suivi des sessions de travaux pratiques, analytics de progression et panneau d'administration.
+
+  L'apport principal du projet réside dans la combinaison de fonctionnalités pédagogiques avancées avec une approche de sécurité en profondeur. Le code soumis par l'étudiant est d'abord inspecté statiquement par un analyseur AST pour Python et par des règles textuelles pour les autres langages. Si l'exécution est autorisée, elle s'effectue dans un sandbox Docker limité en mémoire, CPU, système de fichiers et accès réseau. En parallèle, la plateforme applique des protections complémentaires : JWT en cookies HttpOnly, jetons CSRF, MFA TOTP avec prévention du rejeu, verrouillage progressif des comptes, détection d'injection de prompt, scanner de secrets, honeypots, journaux d'audit et détection de plagiat par hash AST et similarité TF-IDF.
+
+  Le prototype obtenu démontre qu'il est possible de proposer un environnement d'apprentissage plus personnalisé, mieux instrumenté et plus sûr, tout en conservant une expérience fluide pour l'étudiant et des outils de supervision utiles pour l'administration pédagogique.
+
+  \vspace{6pt}
+  \textbf{Mots-clés :} IA, \gls{llm}, sandbox, sécurité applicative, prompt engineering, anti-plagiat, apprentissage de la programmation
+\end{tcolorbox}
+
+\vspace{1cm}
+
+% ============================================================
+%  ABSTRACT
+% ============================================================
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+\markboth{Abstract}{Abstract}
+
+\begin{tcolorbox}[colback=iacsLight!30, colframe=iacsPrimary, boxrule=0.5pt, arc=3pt]
+  \textbf{Abstract ---}
+  Programming education in engineering schools faces three recurring challenges: uneven student skill levels, limited access to personalized feedback, and growing concerns about academic integrity in an era of AI-assisted coding. To address these issues, we designed and implemented \textbf{CodeMentor}, an intelligent educational web platform dedicated to programming learning at ENSA Béni Mellal.
+
+  The platform is built on a three-tier architecture combining a React 18 frontend, a Flask 3 backend, and an SQLite database handled through SQLAlchemy. It provides several integrated modules: secure authentication, placement quizzes, adaptive exercise generation, a code editor with security analysis and controlled execution, an AI tutor, a prompt analysis laboratory, a guided practical-work assistant, session tracking, learning analytics, and an administrative dashboard.
+
+  The main contribution of this project lies in coupling advanced pedagogical services with a defense-in-depth security strategy. Student code is first inspected through static AST analysis for Python and rule-based pattern detection for other languages. When execution is allowed, the code runs inside a Docker sandbox with strict limits on memory, CPU, filesystem, and networking. Additional layers include HttpOnly JWT cookies, CSRF protection, TOTP-based MFA with replay prevention, progressive account lockout, prompt injection detection, secret scanning, honeypot endpoints, audit logs, and plagiarism detection using normalized AST hashing and TF-IDF similarity.
+
+  The resulting prototype shows that a modern educational platform can deliver adaptive learning support while preserving operational security, traceability, and academic supervision.
+
+  \vspace{6pt}
+  \textbf{Keywords:} artificial intelligence, sandboxing, application security, prompt engineering, learning analytics
+\end{tcolorbox}
+
+\newpage
+
+% ============================================================
+%  DÉDICACE
+% ============================================================
+\chapter*{Dédicace}
+\addcontentsline{toc}{chapter}{Dédicace}
+\thispagestyle{empty}
+
+\vspace*{4cm}
+\begin{flushright}
+  \begin{minipage}{0.6\textwidth}
+    \begin{flushright}
+      {\large\itshape\color{iacsSecondary}
+        À nos parents et à nos familles,\\[4pt]
+        pour leur soutien constant,\\[4pt]
+        leur confiance et leurs encouragements.\\[20pt]
+      }
+    \end{flushright}
+  \end{minipage}
+\end{flushright}
+
+\newpage
+
+% ============================================================
+%  REMERCIEMENTS
+% ============================================================
+\chapter*{Remerciements}
+\addcontentsline{toc}{chapter}{Remerciements}
+\markboth{Remerciements}{Remerciements}
+
+Nous adressons nos sincères remerciements à la direction de l'École Nationale des Sciences Appliquées de Béni Mellal ainsi qu'à l'ensemble de l'équipe pédagogique de la filière IACS pour le cadre académique et scientifique offert tout au long de ce module APP.
+
+Nos remerciements les plus appuyés vont à notre encadrant, \textbf{Pr. ERRITALI Mohammed}, pour la pertinence du sujet proposé, la qualité de ses orientations, sa disponibilité et l'attention portée à la dimension scientifique aussi bien qu'à la robustesse technique du projet.
+
+Nous remercions également les membres du jury, \textbf{Pr. OUNACHAD} et \textbf{Pr. GOUSKIR}, pour le temps consacré à l'évaluation de ce travail et pour les remarques qui permettront d'en améliorer les prolongements.
+
+Enfin, nous exprimons notre gratitude à toutes les personnes qui ont contribué, de près ou de loin, à la réalisation de \textbf{CodeMentor}, par leur soutien, leurs conseils et leurs retours d'usage.
+
+\newpage
+
+% ============================================================
+%  TABLES
+% ============================================================
+\tableofcontents
+\newpage
+
+\listoffigures
+\addcontentsline{toc}{chapter}{Liste des figures}
+\newpage
+
+\listoftables
+\addcontentsline{toc}{chapter}{Liste des tableaux}
+\newpage
+
+\listofalgorithms
+\addcontentsline{toc}{chapter}{Liste des algorithmes}
+\newpage
+
+\printglossary[type=\acronymtype, title={Liste des abréviations}, toctitle={Liste des abréviations}]
+\newpage
+
+% ============================================================
+%  CORPS DU DOCUMENT
+% ============================================================
+\pagenumbering{arabic}
+
+\input{chapters/introduction}
+\input{chapters/chapter1}
+\input{chapters/chapter2}
+\input{chapters/chapter3}
+\input{chapters/conclusion}
+
+% ============================================================
+%  BIBLIOGRAPHIE
+% ============================================================
+\printbibliography[heading=bibintoc, title={Bibliographie}]
+
+% ============================================================
+%  ANNEXES
+% ============================================================
+\appendix
+\chapter*{Annexes}
+\addcontentsline{toc}{chapter}{Annexes}
+\markboth{Annexes}{Annexes}
+
+\section*{Annexe A : Variables d'environnement et exécution locale}
+\addcontentsline{toc}{section}{Annexe A : Variables d'environnement et exécution locale}
+
+\begin{table}[H]
+  \centering
+  \caption{Principales variables d'environnement utilisées}
+  \renewcommand{\arraystretch}{1.35}
+  \small
+  \begin{tabularx}{\textwidth}{|>{\bfseries}p{4.2cm}|>{\raggedright\arraybackslash}X|}
+    \hline
+    \rowcolor{iacsTableHead}
+    \textcolor{white}{Variable} & \textcolor{white}{Rôle} \\
+    \hline
+    \texttt{JWT\_SECRET\_KEY} & Secret cryptographique des jetons JWT ; doit être long et aléatoire. \\
+    \hline
+    \texttt{OPENAI\_API\_KEY} & Clé d'accès aux services d'IA utilisés pour le tutorat, l'évaluation et le guidage TP. \\
+    \hline
+    \texttt{OPENAI\_MODEL} & Modèle de langage utilisé par défaut pour les appels IA. \\
+    \hline
+    \texttt{DATABASE\_URL} & Chaîne de connexion vers SQLite en développement, ou PostgreSQL en production. \\
+    \hline
+    \texttt{ALLOWED\_ORIGINS} & Origines frontend autorisées côté backend pour le CORS avec cookies. \\
+    \hline
+    \texttt{MFA\_ISSUER} & Nom affiché dans l'application d'authentification TOTP. \\
+    \hline
+    \texttt{SEED\_STUDENT\_PASSWORD} & Mot de passe du compte étudiant de démonstration lors du seeding initial. \\
+    \hline
+    \texttt{FLASK\_ENV} & Active le mode production pour HTTPS forcé, HSTS et cookies \texttt{Secure}. \\
+    \hline
+  \end{tabularx}
+\end{table}
+
+\begin{lstlisting}[language=bash, caption={Commandes de démarrage local de la plateforme}]
+cd codementor/backend
+python app.py
+
+cd codementor/frontend
+npm start
+\end{lstlisting}
+
+\section*{Annexe B : Captures d'écran de l'application}
+\addcontentsline{toc}{section}{Annexe B : Captures d'écran de l'application}
+
+\begin{figure}[H]
+  \centering
+  \begin{subfigure}[t]{0.48\textwidth}
+    \includegraphics[width=\textwidth]{figures/screenshots/00-login.png}
+    \caption{Écran de connexion}
+  \end{subfigure}\hfill
+  \begin{subfigure}[t]{0.48\textwidth}
+    \includegraphics[width=\textwidth]{figures/screenshots/01-dashboard.png}
+    \caption{Tableau de bord étudiant}
+  \end{subfigure}
+  \caption{Authentification et accueil de l'étudiant}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \begin{subfigure}[t]{0.48\textwidth}
+    \includegraphics[width=\textwidth]{figures/screenshots/02-editor.png}
+    \caption{Éditeur de code avec sandbox}
+  \end{subfigure}\hfill
+  \begin{subfigure}[t]{0.48\textwidth}
+    \includegraphics[width=\textwidth]{figures/screenshots/03-analytics.png}
+    \caption{Vue analytics de progression}
+  \end{subfigure}
+  \caption{Modules pédagogiques principaux}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \begin{subfigure}[t]{0.48\textwidth}
+    \includegraphics[width=\textwidth]{figures/screenshots/04-prompt-lab.png}
+    \caption{Prompt Lab et analyse qualitative}
+  \end{subfigure}\hfill
+  \begin{subfigure}[t]{0.48\textwidth}
+    \includegraphics[width=\textwidth]{figures/screenshots/05-mfa-modal.png}
+    \caption{Assistant visuel d'activation du MFA}
+  \end{subfigure}
+  \caption{Aide IA et sécurité du compte}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \begin{subfigure}[t]{0.48\textwidth}
+    \includegraphics[width=\textwidth]{figures/screenshots/06-admin-panel.png}
+    \caption{Panneau d'administration}
+  \end{subfigure}\hfill
+  \begin{subfigure}[t]{0.48\textwidth}
+    \includegraphics[width=\textwidth]{figures/screenshots/07-security-tab.png}
+    \caption{Vue sécurité côté administration}
+  \end{subfigure}
+  \caption{Supervision et observabilité administrative}
+\end{figure}
+
+\end{document}
